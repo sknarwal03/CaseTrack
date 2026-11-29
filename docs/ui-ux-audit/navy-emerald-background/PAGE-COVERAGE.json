@@ -1,0 +1,174 @@
+{
+  "operatorPages": {
+    "dashboard.html": {
+      "path": "/CaseTrack/pages/dashboard.html",
+      "page": "dashboard",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "fir-register.html": {
+      "path": "/CaseTrack/pages/fir-register.html",
+      "page": "fir-register",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "cases.html": {
+      "path": "/CaseTrack/pages/cases.html",
+      "page": "cases",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgba(19, 132, 95, 0.06) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "fir-statusmap.html": {
+      "path": "/CaseTrack/pages/fir-statusmap.html",
+      "page": "fir-register",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "register-diary.html": {
+      "path": "/CaseTrack/pages/register-diary.html",
+      "page": "register-diary",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "po-cases.html": {
+      "path": "/CaseTrack/pages/po-cases.html",
+      "page": "po-cases",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "disposed-cases.html": {
+      "path": "/CaseTrack/pages/disposed-cases.html",
+      "page": "disposed-cases",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "report.html": {
+      "path": "/CaseTrack/pages/report.html",
+      "page": "report",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "settings.html": {
+      "path": "/CaseTrack/pages/settings.html",
+      "page": "settings",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    },
+    "fir-index.html": {
+      "path": "/CaseTrack/pages/fir-index.html",
+      "page": "fir-index",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "darkRestored": true
+    }
+  },
+  "adminPages": {
+    "admin-panel.html": {
+      "path": "/CaseTrack/pages/admin-panel.html",
+      "page": "admin-panel",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)"
+    },
+    "all-judges.html": {
+      "path": "/CaseTrack/pages/all-judges.html",
+      "page": "all-judges",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)"
+    },
+    "manage-io.html": {
+      "path": "/CaseTrack/pages/manage-io.html",
+      "page": "manage-io",
+      "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+      "scrollWidth": 1366,
+      "width": 1366,
+      "lightImage": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)"
+    }
+  },
+  "mobileOverflowProbe": {
+    "width": 390,
+    "withBackground": {
+      "body": 486,
+      "document": 390
+    },
+    "withoutBackground": {
+      "body": 486,
+      "document": 390
+    },
+    "backgroundImage": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+    "overflowOwner": [
+      {
+        "tag": "TABLE",
+        "cls": "fir-index-table",
+        "right": 737
+      },
+      {
+        "tag": "THEAD",
+        "cls": "",
+        "right": 737
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 737
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 737
+      },
+      {
+        "tag": "TBODY",
+        "cls": "",
+        "right": 737
+      },
+      {
+        "tag": "TR",
+        "cls": "",
+        "right": 737
+      },
+      {
+        "tag": "TD",
+        "cls": "fir-index-table-message",
+        "right": 737
+      },
+      {
+        "tag": "TH",
+        "cls": "",
+        "right": 648.421875
+      }
+    ]
+  }
+}

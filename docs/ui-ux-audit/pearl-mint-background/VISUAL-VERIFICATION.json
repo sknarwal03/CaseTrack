@@ -1,0 +1,982 @@
+{
+  "visualViewportRows": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/360x800-light.png",
+      "asset": "background-light-mobile.webp",
+      "assetNaturalDimensions": [
+        1080,
+        1920
+      ],
+      "assetBytes": 52444,
+      "renderingLayer": [
+        360,
+        800
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        450,
+        800
+      ],
+      "centerCropPerEdge": [
+        45,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 469,
+      "documentViewportWidth": 360,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-mobile.webp",
+      "themeSwitchAsset": "background-light-mobile.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/375x812-light.png",
+      "asset": "background-light-mobile.webp",
+      "assetNaturalDimensions": [
+        1080,
+        1920
+      ],
+      "assetBytes": 52444,
+      "renderingLayer": [
+        375,
+        812
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        456.75,
+        812
+      ],
+      "centerCropPerEdge": [
+        40.88,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 469,
+      "documentViewportWidth": 375,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-mobile.webp",
+      "themeSwitchAsset": "background-light-mobile.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/390x844-light.png",
+      "asset": "background-light-mobile.webp",
+      "assetNaturalDimensions": [
+        1080,
+        1920
+      ],
+      "assetBytes": 52444,
+      "renderingLayer": [
+        390,
+        844
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        474.75,
+        844
+      ],
+      "centerCropPerEdge": [
+        42.38,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 486,
+      "documentViewportWidth": 390,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-mobile.webp",
+      "themeSwitchAsset": "background-light-mobile.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/412x915-light.png",
+      "asset": "background-light-mobile.webp",
+      "assetNaturalDimensions": [
+        1080,
+        1920
+      ],
+      "assetBytes": 52444,
+      "renderingLayer": [
+        412,
+        915
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        514.69,
+        915
+      ],
+      "centerCropPerEdge": [
+        51.34,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 486,
+      "documentViewportWidth": 412,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-mobile.webp",
+      "themeSwitchAsset": "background-light-mobile.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/430x932-light.png",
+      "asset": "background-light-mobile.webp",
+      "assetNaturalDimensions": [
+        1080,
+        1920
+      ],
+      "assetBytes": 52444,
+      "renderingLayer": [
+        430,
+        932
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        524.25,
+        932
+      ],
+      "centerCropPerEdge": [
+        47.13,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 486,
+      "documentViewportWidth": 430,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-mobile.webp",
+      "themeSwitchAsset": "background-light-mobile.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        600,
+        800
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/600x800-light.png",
+      "asset": "background-light-tablet-portrait.webp",
+      "assetNaturalDimensions": [
+        800,
+        1280
+      ],
+      "assetBytes": 31700,
+      "renderingLayer": [
+        600,
+        800
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        600,
+        960
+      ],
+      "centerCropPerEdge": [
+        0,
+        80
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 600,
+      "documentViewportWidth": 600,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-tablet-portrait.webp",
+      "themeSwitchAsset": "background-light-tablet-portrait.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/768x1024-light.png",
+      "asset": "background-light-tablet-portrait.webp",
+      "assetNaturalDimensions": [
+        800,
+        1280
+      ],
+      "assetBytes": 31700,
+      "renderingLayer": [
+        768,
+        1024
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        768,
+        1228.8
+      ],
+      "centerCropPerEdge": [
+        0,
+        102.4
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 768,
+      "documentViewportWidth": 768,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-tablet-portrait.webp",
+      "themeSwitchAsset": "background-light-tablet-portrait.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        768,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/768x577-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        768,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        923.2,
+        577
+      ],
+      "centerCropPerEdge": [
+        77.6,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 768,
+      "documentViewportWidth": 768,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        779,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/779x577-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        779,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        923.2,
+        577
+      ],
+      "centerCropPerEdge": [
+        72.1,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 779,
+      "documentViewportWidth": 779,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        780,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/780x577-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        780,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        923.2,
+        577
+      ],
+      "centerCropPerEdge": [
+        71.6,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 780,
+      "documentViewportWidth": 780,
+      "scrolling": "vertical page scroll; background remains fixed to viewport",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        781,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/781x577-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        781,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        923.2,
+        577
+      ],
+      "centerCropPerEdge": [
+        71.1,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 781,
+      "documentViewportWidth": 781,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        800,
+        1280
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/800x1280-light.png",
+      "asset": "background-light-tablet-portrait.webp",
+      "assetNaturalDimensions": [
+        800,
+        1280
+      ],
+      "assetBytes": 31700,
+      "renderingLayer": [
+        800,
+        1280
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        800,
+        1280
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 800,
+      "documentViewportWidth": 800,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-portrait.webp",
+      "themeSwitchAsset": "background-light-tablet-portrait.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        820,
+        1180
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/820x1180-light.png",
+      "asset": "background-light-tablet-portrait.webp",
+      "assetNaturalDimensions": [
+        800,
+        1280
+      ],
+      "assetBytes": 31700,
+      "renderingLayer": [
+        820,
+        1180
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        820,
+        1312
+      ],
+      "centerCropPerEdge": [
+        0,
+        66
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 820,
+      "documentViewportWidth": 820,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-portrait.webp",
+      "themeSwitchAsset": "background-light-tablet-portrait.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1024x768-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        1024,
+        768
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1228.8,
+        768
+      ],
+      "centerCropPerEdge": [
+        102.4,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1024,
+      "documentViewportWidth": 1024,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1280x800-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        1280,
+        800
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1280,
+        800
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1280,
+      "documentViewportWidth": 1280,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1366x768-light.png",
+      "asset": "background-light-laptop.webp",
+      "assetNaturalDimensions": [
+        1366,
+        768
+      ],
+      "assetBytes": 30670,
+      "renderingLayer": [
+        1366,
+        768
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1366,
+        768
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1366,
+      "documentViewportWidth": 1366,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-laptop.webp",
+      "themeSwitchAsset": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1440x900-light.png",
+      "asset": "background-light-laptop.webp",
+      "assetNaturalDimensions": [
+        1366,
+        768
+      ],
+      "assetBytes": 30670,
+      "renderingLayer": [
+        1440,
+        900
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1600.78,
+        900
+      ],
+      "centerCropPerEdge": [
+        80.39,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1440,
+      "documentViewportWidth": 1440,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-laptop.webp",
+      "themeSwitchAsset": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1536,
+        864
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1536x864-light.png",
+      "asset": "background-light-laptop.webp",
+      "assetNaturalDimensions": [
+        1366,
+        768
+      ],
+      "assetBytes": 30670,
+      "renderingLayer": [
+        1536,
+        864
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1536.75,
+        864
+      ],
+      "centerCropPerEdge": [
+        0.38,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1536,
+      "documentViewportWidth": 1536,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-laptop.webp",
+      "themeSwitchAsset": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1920x1080-light.png",
+      "asset": "background-light-desktop.webp",
+      "assetNaturalDimensions": [
+        1920,
+        1080
+      ],
+      "assetBytes": 49864,
+      "renderingLayer": [
+        1920,
+        1080
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1920,
+        1080
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1920,
+      "documentViewportWidth": 1920,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-desktop.webp",
+      "themeSwitchAsset": "background-light-desktop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/2560x1440-light.png",
+      "asset": "background-light-4k.webp",
+      "assetNaturalDimensions": [
+        3840,
+        2160
+      ],
+      "assetBytes": 152870,
+      "renderingLayer": [
+        2560,
+        1440
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        2560,
+        1440
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 2560,
+      "documentViewportWidth": 2560,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-4k.webp",
+      "themeSwitchAsset": "background-light-4k.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/3840x2160-light.png",
+      "asset": "background-light-4k.webp",
+      "assetNaturalDimensions": [
+        3840,
+        2160
+      ],
+      "assetBytes": 152870,
+      "renderingLayer": [
+        3840,
+        2160
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        3840,
+        2160
+      ],
+      "centerCropPerEdge": [
+        0,
+        0
+      ],
+      "cropped": false,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 3840,
+      "documentViewportWidth": 3840,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-4k.webp",
+      "themeSwitchAsset": "background-light-4k.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1366,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/1366x577-light.png",
+      "asset": "background-light-laptop.webp",
+      "assetNaturalDimensions": [
+        1366,
+        768
+      ],
+      "assetBytes": 30670,
+      "renderingLayer": [
+        1366,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        1366,
+        768
+      ],
+      "centerCropPerEdge": [
+        0,
+        95.5
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 1366,
+      "documentViewportWidth": 1366,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-laptop.webp",
+      "themeSwitchAsset": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        872,
+        577
+      ],
+      "dpr": 1,
+      "screenshot": "screenshots/after/872x577-light.png",
+      "asset": "background-light-tablet-landscape.webp",
+      "assetNaturalDimensions": [
+        1280,
+        800
+      ],
+      "assetBytes": 29982,
+      "renderingLayer": [
+        872,
+        577
+      ],
+      "backgroundSize": "cover",
+      "backgroundPosition": "50% 50%",
+      "renderedImageDimensions": [
+        923.2,
+        577
+      ],
+      "centerCropPerEdge": [
+        25.6,
+        0
+      ],
+      "cropped": true,
+      "distorted": false,
+      "leftGlassCurve": "visible",
+      "rightGlassCurve": "visible",
+      "contentReadability": "pass; translucent content panels remain legible",
+      "horizontalOverflow": "no document-level overflow",
+      "bodyContentScrollWidth": 872,
+      "documentViewportWidth": 872,
+      "scrolling": "vertical page scroll; background uses the page canvas",
+      "darkRegression": "background-tablet-landscape.webp",
+      "themeSwitchAsset": "background-light-tablet-landscape.webp",
+      "result": "PASS"
+    }
+  ],
+  "highDprChecks": [
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 2,
+      "selected": "background-light-laptop.webp",
+      "expected": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1536,
+        864
+      ],
+      "dpr": 2,
+      "selected": "background-light-laptop.webp",
+      "expected": "background-light-laptop.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1600,
+        900
+      ],
+      "dpr": 2,
+      "selected": "background-light-4k.webp",
+      "expected": "background-light-4k.webp",
+      "result": "PASS"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 2,
+      "selected": "background-light-4k.webp",
+      "expected": "background-light-4k.webp",
+      "result": "PASS"
+    }
+  ],
+  "breakpointReview": {
+    "779x577": "tablet-landscape image; fixed background; both curves visible",
+    "780x577": "tablet-landscape image; fixed background; both curves visible",
+    "781x577": "tablet-landscape image; attachment returns to scroll; both curves visible"
+  },
+  "scrolledMobileCheck": {
+    "viewport": [
+      390,
+      844
+    ],
+    "scrollTop": 700,
+    "attachment": "fixed",
+    "backgroundImage": "background-light-mobile.webp",
+    "result": "PASS",
+    "screenshot": "screenshots/after/scroll/390x844-scrolled.png"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "dark": {
+    "default": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(111, 185, 187, 0.28)",
+      "border": "rgba(66, 143, 151, 0.44)",
+      "shadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "hover": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(111, 185, 187, 0.36)",
+      "border": "rgba(54, 135, 144, 0.58)",
+      "shadow": "rgba(255, 255, 255, 0.82) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.12) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "focus": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(124, 196, 196, 0.4)",
+      "border": "rgba(36, 132, 142, 0.72)",
+      "shadow": "rgba(45, 153, 158, 0.13) 0px 0px 0px 3px, rgba(255, 255, 255, 0.86) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.13) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "contrast": {
+      "background": [
+        127,
+        168,
+        173
+      ],
+      "placeholder": [
+        36,
+        58,
+        64
+      ],
+      "ratio": 4.62
+    }
+  },
+  "light": {
+    "default": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(104, 176, 178, 0.17)",
+      "border": "rgba(66, 143, 151, 0.38)",
+      "shadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "hover": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(104, 176, 178, 0.25)",
+      "border": "rgba(54, 135, 144, 0.52)",
+      "shadow": "rgba(255, 255, 255, 0.82) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.12) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "focus": {
+      "rect": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "bg": "rgba(104, 176, 178, 0.3)",
+      "border": "rgba(36, 132, 142, 0.66)",
+      "shadow": "rgba(45, 153, 158, 0.13) 0px 0px 0px 3px, rgba(255, 255, 255, 0.86) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.13) 0px -1px 0px 0px inset",
+      "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+      "placeholder": "rgb(36, 58, 64)",
+      "icon": "rgb(7, 83, 91)",
+      "iconDisplay": "grid"
+    },
+    "contrast": {
+      "background": [
+        211,
+        230,
+        236
+      ],
+      "placeholder": [
+        36,
+        58,
+        64
+      ],
+      "ratio": 9.29
+    }
+  }
+}

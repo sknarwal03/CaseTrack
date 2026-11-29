@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">PO Cases icon concept</title>
+  <defs><linearGradient id="ink" x1="10" y1="7" x2="55" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#00BDAE"/><stop offset=".52" stop-color="#00A99B"/><stop offset="1" stop-color="#20A977"/></linearGradient></defs>
+  <path d="M32 8 51 15v13c0 12-7.6 21.3-19 27-11.4-5.7-19-15-19-27V15L32 8Z" stroke="url(#ink)" stroke-width="3.5" stroke-linejoin="round"/>
+  <circle cx="32" cy="25" r="5" stroke="url(#ink)" stroke-width="3.5"/>
+  <path d="M23 41c1.1-5 4.5-8 9-8s7.9 3 9 8M32 14v3M22 20l2 2M42 20l-2 2" stroke="url(#ink)" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

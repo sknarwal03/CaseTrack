@@ -17,10 +17,74 @@ let casesLoadError = null;
 let casesLoaded = false;
 const rowCaseItems = new WeakMap();
 const REGISTER_DIARY_FILE_STATUS_KEY = 'register-diary-file-statuses';
+const requestedKpiYear = new URLSearchParams(window.location.search).get('year') || '';
+const requestedKpiStatus = new URLSearchParams(window.location.search).get('kpiStatus') || '';
+const multiCaseFilterIds = ['caseYearFilter', 'caseStationFilter', 'caseStatusFilter', 'caseSectionFilter', 'caseCourtFilter'];
+const activeCaseFilters = Object.fromEntries([...multiCaseFilterIds, 'caseDateFromFilter', 'caseDateToFilter'].map(id => [id, '']));
+const allCaseFilterIds = [...multiCaseFilterIds, 'caseDateFromFilter', 'caseDateToFilter'];
+
+function syncCaseFilterControls(values = activeCaseFilters) {
+    allCaseFilterIds.forEach(id => {
+        const control = document.getElementById(id);
+        if (control) control.value = values[id] || '';
+    });
+}
+
+function updateCaseFilterCount() {
+    const count = Object.values(activeCaseFilters).filter(Boolean).length;
+    const badge = document.getElementById('caseFilterCount');
+    if (badge) {
+        badge.textContent = String(count);
+        badge.hidden = count === 0;
+    }
+}
+
+function caseFilterValue(caseItem, filterId) {
+    const values = {
+        caseYearFilter: caseItem.firYear,
+        caseStationFilter: caseItem.policeStationName || caseItem.stationName || caseItem.policeStation || caseItem.station,
+        caseStatusFilter: caseItem.status,
+        caseSectionFilter: caseItem.underSection || caseItem.section,
+        caseCourtFilter: caseItem.courtName || caseItem.courtNumber
+    };
+    return String(values[filterId] || '').trim();
+}
+
+function caseDateTimestamp(value) {
+    const isoDate = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || '').trim());
+    const parsedDate = isoDate
+        ? new Date(Number(isoDate[1]), Number(isoDate[2]) - 1, Number(isoDate[3]))
+        : parseCaseDate(value);
+    return parsedDate && !Number.isNaN(parsedDate.getTime())
+        ? new Date(parsedDate.getFullYear(), parsedDate.getMonth(), parsedDate.getDate()).getTime()
+        : null;
+}
+
+function populateCaseFilterOptions() {
+    multiCaseFilterIds.forEach(filterId => {
+        const select = document.getElementById(filterId);
+        if (!select) return;
+        const selected = select.value;
+        const values = [...new Set(casesCache.map(item => caseFilterValue(item, filterId)).filter(Boolean))]
+            .sort((left, right) => left.localeCompare(right, undefined, { numeric: true, sensitivity: 'base' }));
+        const firstOption = select.options[0];
+        select.replaceChildren(firstOption);
+        values.forEach(value => {
+            const option = document.createElement('option');
+            option.value = value;
+            option.textContent = value;
+            select.appendChild(option);
+        });
+        select.value = values.includes(selected) ? selected : '';
+    });
+}
 
 function applyCaseFilters() {
     const filter = document.querySelector('.case-filter.active')?.dataset.filter || 'all';
     const query = document.getElementById('globalSearch')?.value.trim().toLowerCase() || '';
+    const selectedFilters = activeCaseFilters;
+    const fromDate = activeCaseFilters.caseDateFromFilter;
+    const toDate = activeCaseFilters.caseDateToFilter;
     const isPoFilter = filter === 'po';
     const isDisposedFilter = filter === 'disposed';
     const hearingHeader = document.querySelector('[data-sort="nextDate"]');
@@ -60,13 +124,28 @@ function applyCaseFilters() {
         }
 
         const matchesSearch = !query || row.textContent.toLowerCase().includes(query);
-        const visible = matchesFilter && matchesSearch;
+        const matchesYear = !/^\d{4}$/.test(requestedKpiYear) || row.dataset.firyear === requestedKpiYear;
+        const rowStatus = String(row.dataset.status || '').trim().toLocaleLowerCase();
+        const matchesKpiStatus = requestedKpiStatus === 'UT'
+            ? ['ut', 'under trial'].includes(rowStatus)
+            : requestedKpiStatus === 'Disposed' ? rowStatus === 'disposed' : true;
+        const caseItem = rowCaseItems.get(row);
+        const matchesFacets = caseItem && multiCaseFilterIds.every(id => !selectedFilters[id]
+            || caseFilterValue(caseItem, id).toLocaleLowerCase() === selectedFilters[id].toLocaleLowerCase());
+        const firTime = caseItem ? caseDateTimestamp(caseItem.firDate) : null;
+        const fromTime = fromDate ? caseDateTimestamp(fromDate) : null;
+        const toTime = toDate ? caseDateTimestamp(toDate) + 86400000 - 1 : null;
+        const matchesDateRange = (!fromDate && !toDate) || (firTime !== null
+            && (fromTime === null || firTime >= fromTime)
+            && (toTime === null || firTime <= toTime));
+        const visible = matchesFilter && matchesSearch && matchesYear && matchesKpiStatus && matchesFacets && matchesDateRange;
         row.style.display = visible ? '' : 'none';
         if (visible) visibleCount++;
     });
 
     const total = document.getElementById('caseTotalCount');
     if (total) total.textContent = `Total Records: ${visibleCount}`;
+    updateCaseFilterCount();
 }
 
 function getCaseSortValue(caseItem, key) {
@@ -250,6 +329,7 @@ const renderCaseTable = () => {
         applyCaseFilters();
         return;
     }
+    populateCaseFilterOptions();
     tableBody.innerHTML = '';
     const casesToRender = [...casesCache];
     if (activeCaseSort.key) {
@@ -761,6 +841,29 @@ document.querySelectorAll('.case-filter').forEach(button => {
         applyCaseFilters();
     });
 });
+
+const caseFiltersDialog = document.getElementById('caseFiltersDialog');
+document.getElementById('openCaseFilters')?.addEventListener('click', () => {
+    syncCaseFilterControls();
+    caseFiltersDialog?.showModal();
+});
+document.getElementById('applyCaseFilters')?.addEventListener('click', () => {
+    allCaseFilterIds.forEach(id => { activeCaseFilters[id] = document.getElementById(id)?.value || ''; });
+    applyCaseFilters();
+    caseFiltersDialog?.close();
+});
+document.getElementById('clearCaseFilters')?.addEventListener('click', () => {
+    allCaseFilterIds.forEach(id => { activeCaseFilters[id] = ''; });
+    syncCaseFilterControls();
+    document.querySelector('.case-filter[data-filter="all"]')?.click();
+    const search = document.getElementById('globalSearch');
+    if (search) search.value = '';
+    applyCaseFilters();
+    caseFiltersDialog?.close();
+});
+document.getElementById('cancelCaseFilters')?.addEventListener('click', () => caseFiltersDialog?.close());
+document.getElementById('closeCaseFilters')?.addEventListener('click', () => caseFiltersDialog?.close());
+caseFiltersDialog?.addEventListener('close', () => syncCaseFilterControls());
 
 document.querySelectorAll('.cases-table th.sortable[data-sort]').forEach(header => {
     header.addEventListener('click', () => {

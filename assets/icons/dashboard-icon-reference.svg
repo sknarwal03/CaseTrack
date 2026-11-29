@@ -1,0 +1,21 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Dashboard bar-chart icon</title>
+  <desc id="desc">A rounded transparent dashboard window with status dots and four vertical bars.</desc>
+  <defs>
+    <linearGradient id="frame" x1="9" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00BDAE"/>
+      <stop offset=".52" stop-color="#00A99B"/>
+      <stop offset="1" stop-color="#20A977"/>
+    </linearGradient>
+    <linearGradient id="bars" x1="18" y1="28" x2="49" y2="52" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00C8B5"/>
+      <stop offset="1" stop-color="#12A987"/>
+    </linearGradient>
+  </defs>
+  <rect x="8.5" y="8.5" width="47" height="47" rx="11" stroke="url(#frame)" stroke-width="3.5"/>
+  <path d="M10.5 24h43" stroke="url(#frame)" stroke-width="3"/>
+  <circle cx="17" cy="16.5" r="1.8" fill="#00B9A9"/>
+  <circle cx="24" cy="16.5" r="1.8" fill="#00B9A9" fill-opacity=".82"/>
+  <circle cx="31" cy="16.5" r="1.8" fill="#00B9A9" fill-opacity=".65"/>
+  <path d="M19 43v7m9-14v14m9-19v19m9-12v12" stroke="url(#bars)" stroke-width="4.2" stroke-linecap="round"/>
+</svg>

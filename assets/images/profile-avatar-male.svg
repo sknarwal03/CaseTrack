@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Male profile avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#dcecff"/><stop offset="1" stop-color="#bad3ed"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3475ad"/><stop offset="1" stop-color="#244d78"/></linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="48" fill="url(#bg)"/>
+  <path d="M14 96c2-19 14-29 34-29s32 10 34 29" fill="url(#shirt)"/>
+  <path d="M36 62h24v17c-7 8-17 8-24 0z" fill="#a9674e"/>
+  <ellipse cx="48" cy="43" rx="18" ry="22" fill="#c98263"/>
+  <path d="M29 38c0-17 8-25 20-25 13 0 19 9 19 24-6-2-10-6-13-11-6 6-14 10-26 12z" fill="#28262a"/>
+  <path d="M31 53c4 5 8 8 17 8s14-3 18-8c-2 12-9 19-18 19S33 65 31 53z" fill="#493034"/>
+  <path d="M39 45h.5m17 0h.5" stroke="#34252a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M39 38q4-3 8 0m7 0q4-3 8 0" fill="none" stroke="#34252a" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

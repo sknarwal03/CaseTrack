@@ -1,0 +1,180 @@
+{
+  "rows": [
+    {
+      "viewport": "360x800",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2581.046875,
+        "viewport": [
+          360,
+          800
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2581.046875,
+        "viewport": [
+          360,
+          800
+        ]
+      }
+    },
+    {
+      "viewport": "390x844",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2556.90625,
+        "viewport": [
+          390,
+          844
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2556.90625,
+        "viewport": [
+          390,
+          844
+        ]
+      }
+    },
+    {
+      "viewport": "430x932",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2523.90625,
+        "viewport": [
+          430,
+          932
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "bodyHeight": 2523.90625,
+        "viewport": [
+          430,
+          932
+        ]
+      }
+    },
+    {
+      "viewport": "600x900",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2487.015625,
+        "viewport": [
+          600,
+          900
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2487.015625,
+        "viewport": [
+          600,
+          900
+        ]
+      }
+    },
+    {
+      "viewport": "720x900",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2444.015625,
+        "viewport": [
+          720,
+          900
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2444.015625,
+        "viewport": [
+          720,
+          900
+        ]
+      }
+    },
+    {
+      "viewport": "768x1024",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          768,
+          1024
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          768,
+          1024
+        ]
+      }
+    },
+    {
+      "viewport": "779x900",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          779,
+          900
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          779,
+          900
+        ]
+      }
+    },
+    {
+      "viewport": "780x900",
+      "before": {
+        "attachment": "scroll",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          780,
+          900
+        ]
+      },
+      "after": {
+        "attachment": "fixed",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-tablet-portrait.webp\")",
+        "bodyHeight": 2328.015625,
+        "viewport": [
+          780,
+          900
+        ]
+      }
+    }
+  ],
+  "beforeScroll": {
+    "scrollY": 900,
+    "attachment": "scroll"
+  },
+  "afterScroll": {
+    "scrollY": 900,
+    "attachment": "fixed"
+  }
+}

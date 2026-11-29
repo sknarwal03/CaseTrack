@@ -48,7 +48,7 @@ The dedicated select-only regression test edits only a synthetic existing-case f
 
 ## Visual evidence
 
-Sixteen real Chromium screenshots are stored in `docs/ui-ux-audit/evidence/phase-5g/`. Two 320 px captures make the sticky footer overlap visible: [light](evidence/phase-5g/add-case-320-light.png), [dark](evidence/phase-5g/add-case-320-dark.png). At 375 px the section strip is horizontally scrolled and its leftmost label is clipped: [light](evidence/phase-5g/add-case-375-light.png). All image files in the evidence folder are actual test browser screenshots, not generated mockups.
+Sixteen real Chromium screenshots are stored in `docs/ui-ux-audit/evidence/phase-5g/`. Two 320 px captures make the sticky footer overlap visible: [light](../testing/evidence/visual-witness-320-light.png), [dark](../testing/evidence/visual-witness-320-dark.png). At 375 px the section strip is horizontally scrolled and its leftmost label is clipped: [light](evidence/phase-5g/add-case-375-light.png). All image files in the evidence folder are actual test browser screenshots, not generated mockups.
 
 ## Changed files
 

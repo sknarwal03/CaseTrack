@@ -1,0 +1,1178 @@
+[
+  {
+    "dark": {
+      "viewport": [
+        320,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 320,
+        "height": 56,
+        "right": 320
+      },
+      "brand": {
+        "x": 52,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 185.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 189.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 210.2
+      },
+      "controls": {
+        "x": 214.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 469.3
+      },
+      "documentWidth": 320,
+      "bodyScrollWidth": 469,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        320,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": -149,
+        "y": 0,
+        "width": 320,
+        "height": 56,
+        "right": 171
+      },
+      "brand": {
+        "x": -97,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 36.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 40.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 61.2
+      },
+      "controls": {
+        "x": 65.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 320.3
+      },
+      "documentWidth": 320,
+      "bodyScrollWidth": 469,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        360,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": -109,
+        "y": 0,
+        "width": 360,
+        "height": 56,
+        "right": 251
+      },
+      "brand": {
+        "x": -57,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 76.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 80.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 101.2
+      },
+      "controls": {
+        "x": 105.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 360.3
+      },
+      "documentWidth": 360,
+      "bodyScrollWidth": 469,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        360,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": -109,
+        "y": 0,
+        "width": 360,
+        "height": 56,
+        "right": 251
+      },
+      "brand": {
+        "x": -57,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 76.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 80.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 101.2
+      },
+      "controls": {
+        "x": 105.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 360.3
+      },
+      "documentWidth": 360,
+      "bodyScrollWidth": 469,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        390,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": -96,
+        "y": 0,
+        "width": 390,
+        "height": 56,
+        "right": 294
+      },
+      "brand": {
+        "x": -33,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 100.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 107.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 128.2
+      },
+      "controls": {
+        "x": 135.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 390.3
+      },
+      "documentWidth": 390,
+      "bodyScrollWidth": 486,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        390,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": -96,
+        "y": 0,
+        "width": 390,
+        "height": 56,
+        "right": 294
+      },
+      "brand": {
+        "x": -33,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 100.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 107.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 128.2
+      },
+      "controls": {
+        "x": 135.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 390.3
+      },
+      "documentWidth": 390,
+      "bodyScrollWidth": 486,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        480,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": -6,
+        "y": 0,
+        "width": 480,
+        "height": 56,
+        "right": 474
+      },
+      "brand": {
+        "x": 57,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 190.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 197.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 218.2
+      },
+      "controls": {
+        "x": 225.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 480.3
+      },
+      "documentWidth": 480,
+      "bodyScrollWidth": 486,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        480,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": -6,
+        "y": 0,
+        "width": 480,
+        "height": 56,
+        "right": 474
+      },
+      "brand": {
+        "x": 57,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 190.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 197.2,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 218.2
+      },
+      "controls": {
+        "x": 225.2,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 480.3
+      },
+      "documentWidth": 480,
+      "bodyScrollWidth": 486,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        560,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 56,
+        "right": 560
+      },
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 196.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 203.2,
+        "y": 6,
+        "width": 82.7,
+        "height": 43,
+        "right": 285.9
+      },
+      "controls": {
+        "x": 292.9,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 548
+      },
+      "documentWidth": 560,
+      "bodyScrollWidth": 560,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        560,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 560,
+        "height": 56,
+        "right": 560
+      },
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 196.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 203.2,
+        "y": 6,
+        "width": 82.7,
+        "height": 43,
+        "right": 285.9
+      },
+      "controls": {
+        "x": 292.9,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 548
+      },
+      "documentWidth": 560,
+      "bodyScrollWidth": 560,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        768,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 56,
+        "right": 768
+      },
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 196.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 203.2,
+        "y": 6,
+        "width": 290.7,
+        "height": 43,
+        "right": 493.9
+      },
+      "controls": {
+        "x": 500.9,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 756
+      },
+      "documentWidth": 768,
+      "bodyScrollWidth": 768,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        768,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 56,
+        "right": 768
+      },
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 133.2,
+        "height": 55,
+        "right": 196.2
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 203.2,
+        "y": 6,
+        "width": 290.7,
+        "height": 43,
+        "right": 493.9
+      },
+      "controls": {
+        "x": 500.9,
+        "y": 5.5,
+        "width": 255.1,
+        "height": 44,
+        "right": 756
+      },
+      "documentWidth": 768,
+      "bodyScrollWidth": 768,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        820,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 820,
+        "height": 56,
+        "right": 820
+      },
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 248.9,
+        "height": 43,
+        "right": 496.9
+      },
+      "controls": {
+        "x": 506.9,
+        "y": 5.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 806
+      },
+      "documentWidth": 820,
+      "bodyScrollWidth": 820,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        820,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 820,
+        "height": 56,
+        "right": 820
+      },
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 248.9,
+        "height": 43,
+        "right": 496.9
+      },
+      "controls": {
+        "x": 506.9,
+        "y": 5.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 806
+      },
+      "documentWidth": 820,
+      "bodyScrollWidth": 820,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        980,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 980,
+        "height": 56,
+        "right": 980
+      },
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 408.9,
+        "height": 43,
+        "right": 656.9
+      },
+      "controls": {
+        "x": 666.9,
+        "y": 5.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 966
+      },
+      "documentWidth": 980,
+      "bodyScrollWidth": 980,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        980,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 980,
+        "height": 56,
+        "right": 980
+      },
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 408.9,
+        "height": 43,
+        "right": 656.9
+      },
+      "controls": {
+        "x": 666.9,
+        "y": 5.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 966
+      },
+      "documentWidth": 980,
+      "bodyScrollWidth": 980,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 60,
+        "right": 1024
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 420.9,
+        "height": 43,
+        "right": 684.9
+      },
+      "controls": {
+        "x": 704.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1004
+      },
+      "documentWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1024,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1024,
+        "height": 60,
+        "right": 1024
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 420.9,
+        "height": 43,
+        "right": 684.9
+      },
+      "controls": {
+        "x": 704.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1004
+      },
+      "documentWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1200,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 60,
+        "right": 1200
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 596.9,
+        "height": 43,
+        "right": 860.9
+      },
+      "controls": {
+        "x": 880.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1180
+      },
+      "documentWidth": 1200,
+      "bodyScrollWidth": 1200,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1200,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 60,
+        "right": 1200
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 596.9,
+        "height": 43,
+        "right": 860.9
+      },
+      "controls": {
+        "x": 880.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1180
+      },
+      "documentWidth": 1200,
+      "bodyScrollWidth": 1200,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 60,
+        "right": 1366
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 762.9,
+        "height": 43,
+        "right": 1026.9
+      },
+      "controls": {
+        "x": 1046.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1346
+      },
+      "documentWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1366,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 60,
+        "right": 1366
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 762.9,
+        "height": 43,
+        "right": 1026.9
+      },
+      "controls": {
+        "x": 1046.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1346
+      },
+      "documentWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1440,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 60,
+        "right": 1440
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 836.9,
+        "height": 43,
+        "right": 1100.9
+      },
+      "controls": {
+        "x": 1120.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1420
+      },
+      "documentWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1440,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 60,
+        "right": 1440
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 836.9,
+        "height": 43,
+        "right": 1100.9
+      },
+      "controls": {
+        "x": 1120.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1420
+      },
+      "documentWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1536,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 60,
+        "right": 1536
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 932.9,
+        "height": 43,
+        "right": 1196.9
+      },
+      "controls": {
+        "x": 1216.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1516
+      },
+      "documentWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1536,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 60,
+        "right": 1536
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 932.9,
+        "height": 43,
+        "right": 1196.9
+      },
+      "controls": {
+        "x": 1216.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1516
+      },
+      "documentWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  },
+  {
+    "dark": {
+      "viewport": [
+        1920,
+        768
+      ],
+      "theme": "dark",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 60,
+        "right": 1920
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.9,
+        "height": 43,
+        "right": 1580.9
+      },
+      "controls": {
+        "x": 1600.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1900
+      },
+      "documentWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    },
+    "light": {
+      "viewport": [
+        1920,
+        768
+      ],
+      "theme": "light",
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1920,
+        "height": 60,
+        "right": 1920
+      },
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244
+      },
+      "logoSource": "http://127.0.0.1:5185/CaseTrack/icons/casetrack-mark.svg",
+      "wordmarkVisible": true,
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.9,
+        "height": 43,
+        "right": 1580.9
+      },
+      "controls": {
+        "x": 1600.9,
+        "y": 7.5,
+        "width": 299.1,
+        "height": 44,
+        "right": 1900
+      },
+      "documentWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "rootOverflowX": "hidden",
+      "accessibleName": "CaseTrack Dashboard"
+    }
+  }
+]

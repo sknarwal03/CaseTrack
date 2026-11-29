@@ -1,0 +1,28 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">CaseTrack dashboard grid</title>
+  <desc id="desc">A transparent modern blue-green glass dashboard grid icon.</desc>
+  <defs>
+    <linearGradient id="tileGlass" x1="8" y1="7" x2="56" y2="57" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D5FFF6" stop-opacity=".3"/>
+      <stop offset=".52" stop-color="#69D9CA" stop-opacity=".17"/>
+      <stop offset="1" stop-color="#168B84" stop-opacity=".1"/>
+    </linearGradient>
+    <linearGradient id="tileEdge" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78E8D8"/>
+      <stop offset=".5" stop-color="#268E86"/>
+      <stop offset="1" stop-color="#62D4C4"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#tileGlass)" stroke="url(#tileEdge)" stroke-width="3.1" stroke-linejoin="round">
+    <rect x="7.5" y="7.5" width="20" height="20" rx="5.5"/>
+    <rect x="32.5" y="7.5" width="24" height="14" rx="5"/>
+    <rect x="32.5" y="26.5" width="24" height="30" rx="5.5"/>
+    <rect x="7.5" y="32.5" width="20" height="24" rx="5.5"/>
+  </g>
+  <g fill="none" stroke="#F2FFFC" stroke-linecap="round" stroke-opacity=".68" stroke-width="1.6">
+    <path d="M12 12h8"/>
+    <path d="M37 12h11"/>
+    <path d="M37 31h10"/>
+    <path d="M12 37h8"/>
+  </g>
+</svg>

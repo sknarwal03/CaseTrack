@@ -1,15 +1,20 @@
 import { db } from '@config/firebase-config.js';
 import {
     collection,
-    onSnapshot
+    onSnapshot,
+    query,
+    where
 } from 'firebase/firestore';
 import { normalize, officerName, openIoDialog } from './io-dialog.js';
+import { getCaseAccessContext } from './fir-case-model.js';
 
 const ioCollection = collection(db, 'investigatingOfficers');
 const ioList = document.getElementById('ioList');
 const ioStatus = document.getElementById('ioStatus');
+const stationFilter = document.getElementById('ioStationFilter');
 let officers = [];
 let loadingError = false;
+let currentRole = null;
 const rankOrder = ['ACP', 'DSP', 'Insp', 'SI', 'LSI', 'PSI', 'LPSI', 'ASI', 'LASI', 'HC', 'LHC'];
 
 function rankPriority(rank) {
@@ -25,6 +30,7 @@ function setStatus(message, isError = false) {
 function openForm(officer = null) {
     openIoDialog({
         officer,
+        policeStationId: officer?.policeStationId || stationFilter?.value || '',
         getOfficers: () => officers,
         onSaved: ({ mode }) => setStatus(mode === 'edit' ? 'IO updated. Linked cases have been refreshed.' : 'IO added.'),
         onDeleted: ({ deactivated }) => setStatus(
@@ -35,7 +41,10 @@ function openForm(officer = null) {
 
 function renderOfficers() {
     if (loadingError) return;
-    if (!officers.length) {
+    const visibleOfficers = currentRole?.role === 'admin'
+        ? officers.filter(officer => !officer.policeStationId || officer.policeStationId === stationFilter?.value)
+        : officers;
+    if (!visibleOfficers.length) {
         const empty = document.createElement('div');
         empty.className = 'io-empty-state';
         empty.textContent = 'No investigating officers registered yet.';
@@ -43,14 +52,16 @@ function renderOfficers() {
         return;
     }
 
-    ioList.replaceChildren(...officers.map(officer => {
+    ioList.replaceChildren(...visibleOfficers.map(officer => {
         const row = document.createElement('article');
         row.className = 'io-row';
         const content = document.createElement('div');
         content.className = 'io-row-content';
-        content.tabIndex = 0;
-        content.setAttribute('role', 'button');
-        content.setAttribute('aria-label', `Edit ${officerName(officer)}`);
+        if (currentRole?.role === 'admin') {
+            content.tabIndex = 0;
+            content.setAttribute('role', 'button');
+            content.setAttribute('aria-label', `Edit ${officerName(officer)}`);
+        }
         const name = document.createElement('div');
         name.className = 'io-row-name';
         const officerIdentity = [officer.ioRank, officer.ioName].filter(Boolean).join(' ').trim();
@@ -68,20 +79,23 @@ function renderOfficers() {
             name.append(inactive);
         }
         content.append(name);
-        content.addEventListener('click', () => openForm(officer));
-        content.addEventListener('keydown', event => {
-            if (event.key === 'Enter' || event.key === ' ') {
-                event.preventDefault();
-                openForm(officer);
-            }
-        });
+        if (currentRole?.role === 'admin') {
+            content.addEventListener('click', () => openForm(officer));
+            content.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openForm(officer);
+                }
+            });
+        }
 
         row.append(content);
         return row;
     }));
 }
 
-document.getElementById('addIoButton').addEventListener('click', () => openForm());
+const addIoButton = document.getElementById('addIoButton');
+addIoButton.addEventListener('click', () => openForm());
 document.getElementById('closeIoPage').addEventListener('click', () => {
     const hasSameOriginPreviousPage = window.history.length > 1 && document.referrer &&
         new URL(document.referrer).origin === window.location.origin;
@@ -92,8 +106,16 @@ document.getElementById('closeIoPage').addEventListener('click', () => {
     }
 });
 
-setStatus('Loading investigating officers…');
-onSnapshot(ioCollection, snapshot => {
+function subscribeToIoDirectory() {
+    if (currentRole?.role === 'operator') {
+        const stationId = currentRole.policeStationId;
+        onSnapshot(query(ioCollection, where('policeStationId', '==', stationId)), handleSnapshot, handleError);
+        return;
+    }
+    onSnapshot(ioCollection, handleSnapshot, handleError);
+}
+
+function handleSnapshot(snapshot) {
     officers = snapshot.docs.map(officerDocument => ({
         id: officerDocument.id,
         active: true,
@@ -107,7 +129,9 @@ onSnapshot(ioCollection, snapshot => {
     loadingError = false;
     renderOfficers();
     setStatus('');
-}, error => {
+}
+
+function handleError(error) {
     console.error('Error loading IO register:', error);
     loadingError = true;
     const errorState = document.createElement('div');
@@ -115,5 +139,35 @@ onSnapshot(ioCollection, snapshot => {
     errorState.setAttribute('role', 'alert');
     errorState.textContent = 'Investigating officers could not be loaded. Check your connection and permissions, then refresh the register.';
     ioList.replaceChildren(errorState);
-    setStatus('Could not load investigating officers.', true);
-});
+    setStatus('Could not load IOs for the authorized police station.', true);
+}
+
+async function initializeDirectory() {
+    setStatus('Loading investigating officers…');
+    addIoButton.hidden = true;
+    try {
+        const access = await getCaseAccessContext(db);
+        currentRole = access.role;
+        if (!['admin', 'operator'].includes(currentRole?.role)) throw new Error('Unsupported role.');
+        if (stationFilter) {
+            stationFilter.replaceChildren(...access.stations.map(station => new Option(station.name, station.id)));
+            stationFilter.disabled = currentRole.role !== 'admin';
+            stationFilter.hidden = currentRole.role !== 'admin';
+        }
+        if (currentRole.role === 'admin') addIoButton.hidden = false;
+        else {
+            addIoButton.hidden = true;
+            if (stationFilter) {
+                stationFilter.hidden = false;
+                stationFilter.replaceChildren(new Option(access.stations[0].name, currentRole.policeStationId));
+            }
+        }
+        stationFilter?.addEventListener('change', renderOfficers);
+        subscribeToIoDirectory();
+    } catch (error) {
+        console.error('Could not verify IO directory access:', error);
+        handleError(error);
+    }
+}
+
+void initializeDirectory();

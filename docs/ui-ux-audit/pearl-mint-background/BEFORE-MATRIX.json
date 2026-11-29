@@ -1,0 +1,560 @@
+{
+  "rows": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        360,
+        2534.265625
+      ],
+      "doc": [
+        360,
+        2534
+      ],
+      "bodyScrollWidth": 469,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        375,
+        2466.875
+      ],
+      "doc": [
+        375,
+        2467
+      ],
+      "bodyScrollWidth": 469,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        390,
+        2556.90625
+      ],
+      "doc": [
+        390,
+        2557
+      ],
+      "bodyScrollWidth": 486,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        412,
+        2565.90625
+      ],
+      "doc": [
+        412,
+        2566
+      ],
+      "bodyScrollWidth": 486,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        430,
+        2523.90625
+      ],
+      "doc": [
+        430,
+        2524
+      ],
+      "bodyScrollWidth": 486,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        600,
+        800
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        600,
+        2487.015625
+      ],
+      "doc": [
+        600,
+        2487
+      ],
+      "bodyScrollWidth": 600,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        768,
+        2328.015625
+      ],
+      "doc": [
+        768,
+        2328
+      ],
+      "bodyScrollWidth": 768,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        768,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        768,
+        2328.015625
+      ],
+      "doc": [
+        768,
+        2328
+      ],
+      "bodyScrollWidth": 768,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        779,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        779,
+        2328.015625
+      ],
+      "doc": [
+        779,
+        2328
+      ],
+      "bodyScrollWidth": 779,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        780,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        780,
+        2328.015625
+      ],
+      "doc": [
+        780,
+        2328
+      ],
+      "bodyScrollWidth": 780,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        781,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        781,
+        577
+      ],
+      "doc": [
+        781,
+        577
+      ],
+      "bodyScrollWidth": 781,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        800,
+        1280
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        800,
+        1280
+      ],
+      "doc": [
+        800,
+        1280
+      ],
+      "bodyScrollWidth": 800,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        820,
+        1180
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        820,
+        1180
+      ],
+      "doc": [
+        820,
+        1180
+      ],
+      "bodyScrollWidth": 820,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1024,
+        768
+      ],
+      "doc": [
+        1024,
+        768
+      ],
+      "bodyScrollWidth": 1024,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1280,
+        800
+      ],
+      "doc": [
+        1280,
+        800
+      ],
+      "bodyScrollWidth": 1280,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1366,
+        768
+      ],
+      "doc": [
+        1366,
+        768
+      ],
+      "bodyScrollWidth": 1366,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1440,
+        900
+      ],
+      "doc": [
+        1440,
+        900
+      ],
+      "bodyScrollWidth": 1440,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1536,
+        864
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1536,
+        864
+      ],
+      "doc": [
+        1536,
+        864
+      ],
+      "bodyScrollWidth": 1536,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1920,
+        1080
+      ],
+      "doc": [
+        1920,
+        1080
+      ],
+      "bodyScrollWidth": 1920,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        2560,
+        1440
+      ],
+      "doc": [
+        2560,
+        1440
+      ],
+      "bodyScrollWidth": 2560,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        3840,
+        2160
+      ],
+      "doc": [
+        3840,
+        2160
+      ],
+      "bodyScrollWidth": 3840,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        1366,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        1366,
+        577
+      ],
+      "doc": [
+        1366,
+        577
+      ],
+      "bodyScrollWidth": 1366,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    },
+    {
+      "viewport": [
+        872,
+        577
+      ],
+      "dpr": 1,
+      "image": "radial-gradient(circle at 70% -10%, rgb(223, 239, 255) 0px, rgba(0, 0, 0, 0) 32%)",
+      "color": "rgb(243, 246, 250)",
+      "size": "auto",
+      "position": "0% 0%",
+      "repeat": "repeat",
+      "attachment": "scroll",
+      "body": [
+        872,
+        577
+      ],
+      "doc": [
+        872,
+        577
+      ],
+      "bodyScrollWidth": 872,
+      "overflowX": "hidden",
+      "authenticatedPage": "dashboard"
+    }
+  ],
+  "assetRequests": [
+    "http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp",
+    "http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp"
+  ]
+}

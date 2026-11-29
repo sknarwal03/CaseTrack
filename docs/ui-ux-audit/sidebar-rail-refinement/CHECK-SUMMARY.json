@@ -1,0 +1,30 @@
+{
+  "viewports": [
+    "dark-1366x768",
+    "dark-1366x577",
+    "dark-1440x900",
+    "dark-1536x864",
+    "dark-1920x1080",
+    "dark-872x577",
+    "light-1366x768",
+    "light-1366x577",
+    "light-1440x900",
+    "light-1536x864",
+    "light-1920x1080",
+    "light-872x577"
+  ],
+  "mobileTabletRegression": {
+    "width": 780,
+    "before": {
+      "position": "fixed",
+      "left": 0,
+      "open": false
+    },
+    "open": {
+      "position": "fixed",
+      "left": 0,
+      "open": true
+    }
+  },
+  "failedChecks": 0
+}

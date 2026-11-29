@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Reports icon concept</title>
+  <defs><linearGradient id="ink" x1="9" y1="8" x2="55" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#00BDAE"/><stop offset=".52" stop-color="#00A99B"/><stop offset="1" stop-color="#20A977"/></linearGradient></defs>
+  <path d="M16 9h22l10 10v31a5 5 0 0 1-5 5H16a5 5 0 0 1-5-5V14a5 5 0 0 1 5-5ZM38 9v10h10" stroke="url(#ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M20 45V34m8 11V27m8 18V37m8 8V31M19 46h26" stroke="url(#ink)" stroke-width="3.7" stroke-linecap="round"/>
+</svg>

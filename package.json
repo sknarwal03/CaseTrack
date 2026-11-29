@@ -7,6 +7,8 @@
     "dev": "vite",
     "dev:e2e": "vite --config vite.e2e.config.js --mode test",
     "firebase:e2e:emulators": "firebase emulators:start --only auth,firestore --config firebase.e2e.config.json --project demo-casetrack-date-regression --non-interactive",
+    "test:firestore-rules": "firebase emulators:exec --only firestore --project demo-casetrack-rules --config firebase.json --non-interactive \"node --test test/firestore-authorization.rules.test.mjs\"",
+    "test:phase-2d-3:emulator": "firebase emulators:exec --only firestore --project demo-casetrack-phase-2d-3 --config firebase.json --non-interactive \"node --test functions/tests/phase-2d-3.firestore-emulator.test.cjs\"",
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test test/fir-status.test.mjs test/hearing-date.test.mjs test/proceeding-fields.test.mjs test/firebase-project-policy.test.mjs test/fir-statusmap.test.mjs test/data-export.test.mjs test/report-pending-proceedings.test.mjs",
@@ -34,6 +36,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
+    "@firebase/rules-unit-testing": "^5.0.0",
     "@playwright/test": "1.64.1",
     "axe-core": "^4.14.1",
     "firebase-tools": "15.28.1",

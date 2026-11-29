@@ -1,0 +1,582 @@
+{
+  "dark-872": {
+    "viewport": 872,
+    "docWidth": 872,
+    "headerHeight": 56,
+    "brand": {
+      "x": -6,
+      "right": 238,
+      "y": 0,
+      "width": 244,
+      "height": 55
+    },
+    "searchWrap": {
+      "x": 248,
+      "right": 481.265625,
+      "y": 6,
+      "width": 233.265625,
+      "height": 43
+    },
+    "search": {
+      "x": 248,
+      "right": 460.265625,
+      "y": 6,
+      "width": 212.265625,
+      "height": 37
+    },
+    "input": {
+      "x": 291,
+      "right": 448.265625,
+      "y": 15.078125,
+      "width": 157.265625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 491.265625,
+      "right": 858,
+      "y": 3.5,
+      "width": 366.734375,
+      "height": 48
+    },
+    "ai": {
+      "x": 491.265625,
+      "right": 605.5625,
+      "y": 8.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 157,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 460.265625,
+    "aiLeft": 491.265625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(111, 185, 187, 0.2)",
+    "border": "rgba(66, 143, 151, 0.3)"
+  },
+  "dark-1024": {
+    "viewport": 1024,
+    "docWidth": 1024,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 613.0625,
+      "y": 8,
+      "width": 349.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 592.0625,
+      "y": 8,
+      "width": 328.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 580.0625,
+      "y": 17.078125,
+      "width": 273.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 633.0625,
+      "right": 1004,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 633.0625,
+      "right": 747.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 273,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 592.0625,
+    "aiLeft": 633.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(111, 185, 187, 0.2)",
+    "border": "rgba(66, 143, 151, 0.3)"
+  },
+  "dark-1280": {
+    "viewport": 1280,
+    "docWidth": 1280,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 869.0625,
+      "y": 8,
+      "width": 605.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 848.0625,
+      "y": 8,
+      "width": 584.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 836.0625,
+      "y": 17.078125,
+      "width": 529.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 889.0625,
+      "right": 1260,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 889.0625,
+      "right": 1003.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 529,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 848.0625,
+    "aiLeft": 889.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(111, 185, 187, 0.2)",
+    "border": "rgba(66, 143, 151, 0.3)"
+  },
+  "dark-1366": {
+    "viewport": 1366,
+    "docWidth": 1366,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 955.0625,
+      "y": 8,
+      "width": 691.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 934.0625,
+      "y": 8,
+      "width": 670.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 922.0625,
+      "y": 17.078125,
+      "width": 615.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 975.0625,
+      "right": 1346,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 975.0625,
+      "right": 1089.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 615,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 934.0625,
+    "aiLeft": 975.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(111, 185, 187, 0.2)",
+    "border": "rgba(66, 143, 151, 0.3)"
+  },
+  "dark-1536": {
+    "viewport": 1536,
+    "docWidth": 1536,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 1125.0625,
+      "y": 8,
+      "width": 861.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 1104.0625,
+      "y": 8,
+      "width": 840.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 1092.0625,
+      "y": 17.078125,
+      "width": 785.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 1145.0625,
+      "right": 1516,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 1145.0625,
+      "right": 1259.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 785,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 1104.0625,
+    "aiLeft": 1145.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(111, 185, 187, 0.2)",
+    "border": "rgba(66, 143, 151, 0.3)"
+  },
+  "light-872": {
+    "viewport": 872,
+    "docWidth": 872,
+    "headerHeight": 56,
+    "brand": {
+      "x": -6,
+      "right": 238,
+      "y": 0,
+      "width": 244,
+      "height": 55
+    },
+    "searchWrap": {
+      "x": 248,
+      "right": 481.265625,
+      "y": 6,
+      "width": 233.265625,
+      "height": 43
+    },
+    "search": {
+      "x": 248,
+      "right": 460.265625,
+      "y": 6,
+      "width": 212.265625,
+      "height": 37
+    },
+    "input": {
+      "x": 291,
+      "right": 448.265625,
+      "y": 15.078125,
+      "width": 157.265625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 491.265625,
+      "right": 858,
+      "y": 3.5,
+      "width": 366.734375,
+      "height": 48
+    },
+    "ai": {
+      "x": 491.265625,
+      "right": 605.5625,
+      "y": 8.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 157,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 460.265625,
+    "aiLeft": 491.265625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(104, 176, 178, 0.21)",
+    "border": "rgba(36, 132, 142, 0.54)"
+  },
+  "light-1024": {
+    "viewport": 1024,
+    "docWidth": 1024,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 613.0625,
+      "y": 8,
+      "width": 349.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 592.0625,
+      "y": 8,
+      "width": 328.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 580.0625,
+      "y": 17.078125,
+      "width": 273.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 633.0625,
+      "right": 1004,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 633.0625,
+      "right": 747.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 273,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 592.0625,
+    "aiLeft": 633.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(104, 176, 178, 0.21)",
+    "border": "rgba(36, 132, 142, 0.54)"
+  },
+  "light-1280": {
+    "viewport": 1280,
+    "docWidth": 1280,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 869.0625,
+      "y": 8,
+      "width": 605.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 848.0625,
+      "y": 8,
+      "width": 584.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 836.0625,
+      "y": 17.078125,
+      "width": 529.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 889.0625,
+      "right": 1260,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 889.0625,
+      "right": 1003.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 529,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 848.0625,
+    "aiLeft": 889.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(104, 176, 178, 0.21)",
+    "border": "rgba(36, 132, 142, 0.54)"
+  },
+  "light-1366": {
+    "viewport": 1366,
+    "docWidth": 1366,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 955.0625,
+      "y": 8,
+      "width": 691.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 934.0625,
+      "y": 8,
+      "width": 670.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 922.0625,
+      "y": 17.078125,
+      "width": 615.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 975.0625,
+      "right": 1346,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 975.0625,
+      "right": 1089.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 615,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 934.0625,
+    "aiLeft": 975.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(104, 176, 178, 0.21)",
+    "border": "rgba(36, 132, 142, 0.54)"
+  },
+  "light-1536": {
+    "viewport": 1536,
+    "docWidth": 1536,
+    "headerHeight": 60,
+    "brand": {
+      "x": 0,
+      "right": 244,
+      "y": 0,
+      "width": 244,
+      "height": 59
+    },
+    "searchWrap": {
+      "x": 264,
+      "right": 1125.0625,
+      "y": 8,
+      "width": 861.0625,
+      "height": 43
+    },
+    "search": {
+      "x": 264,
+      "right": 1104.0625,
+      "y": 8,
+      "width": 840.0625,
+      "height": 37
+    },
+    "input": {
+      "x": 307,
+      "right": 1092.0625,
+      "y": 17.078125,
+      "width": 785.0625,
+      "height": 18.84375
+    },
+    "profile": {
+      "x": 1145.0625,
+      "right": 1516,
+      "y": 5.5,
+      "width": 370.9375,
+      "height": 48
+    },
+    "ai": {
+      "x": 1145.0625,
+      "right": 1259.359375,
+      "y": 10.5,
+      "width": 114.296875,
+      "height": 38
+    },
+    "placeholder": "Search cases...",
+    "fontSize": "13px",
+    "fontWeight": "500",
+    "inputClientWidth": 785,
+    "placeholderTextWidth": 83.1416015625,
+    "searchRight": 1104.0625,
+    "aiLeft": 1145.0625,
+    "controlsInsideHeader": true,
+    "iconDisplay": "grid",
+    "bg": "rgba(104, 176, 178, 0.21)",
+    "border": "rgba(36, 132, 142, 0.54)"
+  }
+}

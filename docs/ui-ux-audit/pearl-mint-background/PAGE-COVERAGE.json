@@ -1,0 +1,208 @@
+{
+  "operatorPages": {
+    "dashboard.html": {
+      "light": {
+        "path": "/CaseTrack/pages/dashboard.html",
+        "page": "dashboard",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "fir-register.html": {
+      "light": {
+        "path": "/CaseTrack/pages/fir-register.html",
+        "page": "fir-register",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "cases.html": {
+      "light": {
+        "path": "/CaseTrack/pages/cases.html",
+        "page": "cases",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "fir-statusmap.html": {
+      "light": {
+        "path": "/CaseTrack/pages/fir-statusmap.html",
+        "page": "fir-register",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "register-diary.html": {
+      "light": {
+        "path": "/CaseTrack/pages/register-diary.html",
+        "page": "register-diary",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "po-cases.html": {
+      "light": {
+        "path": "/CaseTrack/pages/po-cases.html",
+        "page": "po-cases",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "disposed-cases.html": {
+      "light": {
+        "path": "/CaseTrack/pages/disposed-cases.html",
+        "page": "disposed-cases",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "report.html": {
+      "light": {
+        "path": "/CaseTrack/pages/report.html",
+        "page": "report",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "settings.html": {
+      "light": {
+        "path": "/CaseTrack/pages/settings.html",
+        "page": "settings",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    },
+    "fir-index.html": {
+      "light": {
+        "path": "/CaseTrack/pages/fir-index.html",
+        "page": "fir-index",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-laptop.webp\")",
+        "attachment": "scroll",
+        "docWidth": 1366,
+        "viewport": 1366
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-laptop.webp\")",
+        "attachment": "scroll"
+      }
+    }
+  },
+  "adminPages": {
+    "admin-panel.html": {
+      "light": {
+        "path": "/CaseTrack/pages/admin-panel.html",
+        "page": "admin-panel",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-mobile.webp\")",
+        "attachment": "fixed",
+        "docWidth": 390,
+        "viewport": 390
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "attachment": "fixed"
+      }
+    },
+    "all-judges.html": {
+      "light": {
+        "path": "/CaseTrack/pages/all-judges.html",
+        "page": "all-judges",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-mobile.webp\")",
+        "attachment": "fixed",
+        "docWidth": 390,
+        "viewport": 390
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "attachment": "fixed"
+      }
+    },
+    "manage-io.html": {
+      "light": {
+        "path": "/CaseTrack/pages/manage-io.html",
+        "page": "manage-io",
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-light-mobile.webp\")",
+        "attachment": "fixed",
+        "docWidth": 390,
+        "viewport": 390
+      },
+      "dark": {
+        "image": "url(\"http://127.0.0.1:5185/CaseTrack/assets/images/backgrounds/background-mobile.webp\")",
+        "attachment": "fixed"
+      }
+    }
+  },
+  "authPages": {
+    "login.html": {
+      "page": null,
+      "image": "none"
+    },
+    "admin-login.html": {
+      "page": null,
+      "image": "none"
+    },
+    "password-setup.html": {
+      "page": null,
+      "image": "none",
+      "containsApprovedBackground": false
+    },
+    "password-change.html": {
+      "page": null,
+      "image": "none",
+      "containsApprovedBackground": false
+    }
+  }
+}

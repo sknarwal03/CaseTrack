@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">FIR Register icon, second concept</title>
+  <defs><linearGradient id="ink" x1="10" y1="8" x2="55" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#00BDAE"/><stop offset=".52" stop-color="#00A99B"/><stop offset="1" stop-color="#20A977"/></linearGradient></defs>
+  <rect x="12" y="8.5" width="40" height="47" rx="8" stroke="url(#ink)" stroke-width="3.5"/>
+  <path d="M21 9v46M16 18h10M16 27h10M16 36h10M16 45h10" stroke="url(#ink)" stroke-width="3" stroke-linecap="round"/>
+  <path d="M29 20h15M29 27h11M29 34h15M29 41h9" stroke="url(#ink)" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="44" cy="43" r="6" fill="#00B9A9"/><path d="m41.2 43 1.9 1.9 3.7-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

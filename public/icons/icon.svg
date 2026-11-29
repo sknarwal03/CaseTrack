@@ -1,6 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#173f35"/>
-  <path d="M256 82 92 142v115c0 105 70 169 164 211 94-42 164-106 164-211V142L256 82Z" fill="#f5f7f4"/>
-  <path d="m256 119 126 46v92c0 79-47 132-126 170-79-38-126-91-126-170v-92l126-46Z" fill="#173f35"/>
-  <path d="M204 183h54l-25 75h75l-99 103 27-78h-73l41-100Z" fill="#c9df9e"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none" role="img" aria-labelledby="title">
+  <title id="title">CaseTrack</title>
+  <defs>
+    <linearGradient id="bg" x1="58" y1="30" x2="454" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8E7FF"/>
+      <stop offset=".52" stop-color="#D8E6FF"/>
+      <stop offset="1" stop-color="#AEEFE4"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="150" y1="145" x2="365" y2="375" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A98BFA"/>
+      <stop offset=".48" stop-color="#827FF1"/>
+      <stop offset="1" stop-color="#43BFAF"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="76" y1="64" x2="430" y2="448" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF" stop-opacity=".96"/>
+      <stop offset=".55" stop-color="#FFF" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#74DCCD" stop-opacity=".8"/>
+    </linearGradient>
+    <filter id="shadow" x="22" y="22" width="468" height="488" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/>
+      <feOffset dy="12"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".2"/></feComponentTransfer>
+      <feComposite in2="SourceAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 .29 0 0 0 0 .34 0 0 0 0 .55 0 0 0 .38 0"/>
+      <feBlend in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g filter="url(#shadow)">
+    <rect x="58" y="44" width="396" height="396" rx="126" fill="url(#bg)"/>
+    <rect x="62" y="48" width="388" height="388" rx="122" stroke="url(#edge)" stroke-width="8"/>
+    <path d="M84 164c43-69 108-104 184-104 57 0 110 20 150 59" stroke="#FFF" stroke-opacity=".64" stroke-width="9" stroke-linecap="round"/>
+    <path d="M103 352c46 48 107 73 176 62" stroke="#FFF" stroke-opacity=".3" stroke-width="9" stroke-linecap="round"/>
+  </g>
+  <path d="M327 161a116 116 0 1 0 33 38" stroke="url(#ring)" stroke-width="34" stroke-linecap="round"/>
+  <path d="M326 159c11 1 31 6 44 19 13 13 18 34 19 45" stroke="#FFF" stroke-opacity=".83" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="365" cy="179" r="27" fill="url(#ring)" stroke="#FFF" stroke-width="10"/>
+  <circle cx="228" cy="291" r="12" fill="#FFF" fill-opacity=".92"/>
+  <circle cx="288" cy="359" r="8" fill="#FFF" fill-opacity=".72"/>
 </svg>

@@ -50,11 +50,11 @@ The “before” images are preserved Phase 5G browser screenshots. The “after
 
 | State | Before | After |
 |---|---|---|
-| 320 px light, footer in normal Witness view | [Phase 5G](evidence/phase-5g/add-case-320-light.png) | [Phase 5H Witness view](evidence/phase-5h/add-case-320-light.png) |
+| 320 px light, footer in normal Witness view | [Phase 5G](../testing/evidence/visual-witness-320-light.png) | [Phase 5H Witness view](evidence/phase-5h/add-case-320-light.png) |
 | 320 px light, Add Witness fully clear of footer | — | [Phase 5H clear button](evidence/phase-5h/add-case-witness-footer-clear-320-light.png) |
 | 375 px light, section strip after Witness navigation | [Phase 5G](evidence/phase-5g/add-case-375-light.png) | [Phase 5H](evidence/phase-5h/add-case-375-light.png) |
 | 320 px dark, Accused group | — | [Phase 5H](evidence/phase-5h/add-case-accused-320-dark.png) |
-| 320 px light, Required labels | — | [Phase 5H](evidence/phase-5h/add-case-required-320-light.png) |
+| 320 px light, Required labels | — | [Phase 5H](./evidence/phase-5i/add-case-required-320-light.png) |
 | 1920 px light, desktop Witness layout | — | [Phase 5H](evidence/phase-5h/add-case-1920-light.png) |
 
 The full capture set includes `add-case-required-*`, `add-case-accused-*`, `add-case-*`, and `add-case-witness-footer-clear-*` for 320, 375, 430, 768, 780, 1024, 1366, and 1920 px in both themes. These are evidence captures, not approved golden baselines.

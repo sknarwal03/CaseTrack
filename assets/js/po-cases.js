@@ -1,12 +1,14 @@
 import { db } from '@config/firebase-config.js';
 import { loadCaseRecords } from './fir-case-model.js';
 import { isCourtProceeding } from './fir-status.mjs';
+import { parseKpiDateYear } from './dashboard-kpi-model.mjs';
 
 const filterButtons = [...document.querySelectorAll('.po-filter')];
 const tableBody = document.querySelector('#poCasesTableBody');
 const count = document.querySelector('#poCaseCount');
 let poRows = [];
 let activeFilter = 'all';
+const requestedPoYear = new URLSearchParams(window.location.search).get('poYear') || '';
 
 function caseFilterStatus(caseItem = {}) {
     const status = String(caseItem.status || caseItem.caseStatus || '').trim().toLowerCase();
@@ -26,8 +28,9 @@ function appendCell(row, value) {
 function renderRows() {
     if (!tableBody) return;
     tableBody.replaceChildren();
-    const visibleRows = poRows.filter(item => activeFilter === 'all' || item.filterStatus === activeFilter);
-    if (count) count.textContent = `${visibleRows.length} ${visibleRows.length === 1 ? 'record' : 'records'}`;
+    const visibleRows = poRows.filter(item => (activeFilter === 'all' || item.filterStatus === activeFilter)
+        && (!/^\d{4}$/.test(requestedPoYear) || parseKpiDateYear(item.accused.poDate) === requestedPoYear));
+    if (count) count.textContent = `${visibleRows.length} ${visibleRows.length === 1 ? 'record' : 'records'}${/^\d{4}$/.test(requestedPoYear) ? ` · PO year ${requestedPoYear}` : ''}`;
 
     if (!visibleRows.length) {
         const row = document.createElement('tr');

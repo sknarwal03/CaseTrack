@@ -1,0 +1,176 @@
+{
+  "viewport": 1366,
+  "documentWidth": 1366,
+  "bodyWidth": 1366,
+  "theme": "",
+  "panels": [
+    {
+      "name": "dashboard-hero",
+      "background": "radial-gradient(75% 95% at 3% -18%, rgba(207, 249, 250, 0.24), rgba(0, 0, 0, 0) 70%), radial-gradient(52% 100% at 98% 118%, rgba(53, 194, 177, 0.23), rgba(0, 0, 0, 0) 72%), radial-gradient(42% 100% at 62% 95%, rgba(48, 132, 168, 0.25), rgba(0, 0, 0, 0) 76%), linear-gradient(115deg, rgba(17, 54, 78, 0.83), rgba(9, 42, 61, 0.78) 56%, rgba(8, 64, 65, 0.77))",
+      "rect": {
+        "x": 80,
+        "y": 80,
+        "width": 1278,
+        "height": 178,
+        "top": 80,
+        "right": 1358,
+        "bottom": 258,
+        "left": 80
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 80,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 280.5,
+        "bottom": 377,
+        "left": 80
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 295.5,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 496,
+        "bottom": 377,
+        "left": 295.5
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 511,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 711.5,
+        "bottom": 377,
+        "left": 511
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 726.5,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 927,
+        "bottom": 377,
+        "left": 726.5
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 942,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 1142.5,
+        "bottom": 377,
+        "left": 942
+      }
+    },
+    {
+      "name": "stat dashboard-kpi-card",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 1157.5,
+        "y": 273,
+        "width": 200.5,
+        "height": 104,
+        "top": 273,
+        "right": 1358,
+        "bottom": 377,
+        "left": 1157.5
+      }
+    },
+    {
+      "name": "panel panel-trend",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 80,
+        "y": 392,
+        "width": 842,
+        "height": 359.28125,
+        "top": 392,
+        "right": 922,
+        "bottom": 751.28125,
+        "left": 80
+      }
+    },
+    {
+      "name": "panel panel-status",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 937,
+        "y": 392,
+        "width": 421,
+        "height": 359.28125,
+        "top": 392,
+        "right": 1358,
+        "bottom": 751.28125,
+        "left": 937
+      }
+    },
+    {
+      "name": "hearings",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 80,
+        "y": 766.28125,
+        "width": 462.953125,
+        "height": 320,
+        "top": 766.28125,
+        "right": 542.953125,
+        "bottom": 1086.28125,
+        "left": 80
+      }
+    },
+    {
+      "name": "pc-this-month",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 557.953125,
+        "y": 766.28125,
+        "width": 402.59375,
+        "height": 320,
+        "top": 766.28125,
+        "right": 960.546875,
+        "bottom": 1086.28125,
+        "left": 557.953125
+      }
+    },
+    {
+      "name": "tasks",
+      "background": "radial-gradient(95% 75% at 3% -12%, rgba(192, 239, 245, 0.24), rgba(0, 0, 0, 0) 72%), radial-gradient(80% 85% at 100% 110%, rgba(45, 178, 166, 0.23), rgba(0, 0, 0, 0) 72%), linear-gradient(135deg, rgba(21, 65, 91, 0.78), rgba(7, 38, 55, 0.76) 58%, rgba(8, 69, 67, 0.72))",
+      "rect": {
+        "x": 975.546875,
+        "y": 766.28125,
+        "width": 382.4375,
+        "height": 320,
+        "top": 766.28125,
+        "right": 1357.984375,
+        "bottom": 1086.28125,
+        "left": 975.546875
+      }
+    }
+  ]
+}

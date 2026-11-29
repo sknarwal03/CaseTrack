@@ -45,6 +45,17 @@ body {
     justify-content: center;
 }
 
+.brand-logo {
+    display: block;
+    width: min(280px, 100%);
+    height: auto;
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 255, 255, .6);
+    border-radius: 14px;
+    background: rgba(248, 250, 255, .94);
+    box-shadow: 0 8px 22px rgba(3, 12, 25, .22), inset 0 1px rgba(255,255,255,.95);
+}
+
 
 .brand-mark {
     display: flex;

@@ -6,6 +6,17 @@ import { doc, getDocFromServer } from 'firebase/firestore';
 import { isActiveAdmin } from './admin-access.js';
 import { loadCaseRecords, usesStationScopedAccess } from './fir-case-model.js';
 import { isCourtProceeding } from './fir-status.mjs';
+
+const BRANDING_ASSETS = {
+    dark: {
+        logo: new URL('../images/branding/casetrack-logo-dark.webp', import.meta.url).href,
+        icon: new URL('../images/branding/casetrack-icon-dark.webp', import.meta.url).href
+    },
+    light: {
+        logo: new URL('../images/branding/casetrack-logo-light.webp', import.meta.url).href,
+        icon: new URL('../images/branding/casetrack-icon-light.webp', import.meta.url).href
+    }
+};
 /**
  * shared-layout.js
  * Injects shared sidebar + topbar into every app page.
@@ -22,21 +33,20 @@ import { isCourtProceeding } from './fir-status.mjs';
 const SIDEBAR_HTML = /* html */ `
 <aside class="sidebar" id="appSidebar">
     <a class="brand" href="dashboard.html" aria-label="Go to Dashboard">
-        <div class="brand-mark">⚖</div>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 56" fill="none"><path d="M24 2 44 9v16c0 13-8.5 22.5-20 28C12.5 47.5 4 38 4 25V9L24 2Z"/><path d="M24 12v25m-9-19h18M15 18l-6 11h12L15 18Zm18 0-6 11h12l-6-11ZM19 40h10"/><circle cx="24" cy="11" r="2"/></svg></span>
         <div><strong>CaseTrack</strong><small>Case Management System</small></div>
     </a>
     <nav id="sidebarNav">
-        <a class="nav-item" data-page="dashboard" href="dashboard.html"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/></svg></span>Dashboard</a>
-        <a class="nav-item" data-page="fir-register" href="fir-register.html"><span>&#9638;</span>FIR Register</a>
-        <a class="nav-item" data-page="cases" href="cases.html"><span>&#9633;</span>All Cases</a>
-        <a class="nav-item" data-page="register-diary" href="register-diary.html"><span>&#9998;</span>Register Diary</a>
-        <a class="nav-item" data-page="po-cases" href="po-cases.html"><span><svg class="po-sidebar-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path class="po-speed-lines" d="M5 11h10M3 18h9M6 25h7"/><path d="M26 8c.8-3.8 6.7-5.3 10-2.4l2.2 3.2-3.5 3.1"/><circle class="po-runner-head" cx="29" cy="10" r="3.5"/><path class="po-runner-body" d="m27 14-6 7 6 4 5-2 4-8m-8 2-7-2-6 3m12 9-6 6-6 1-3 4m15-10 7 4-2 6 5 3"/></svg></span>PO <b class="po-nav-label">Cases</b></a>
-        <a class="nav-item" data-page="disposed-cases" href="disposed-cases.html"><span>&#10003;</span>Disposed <b class="disposed-nav-label">Cases</b></a>
-        <a class="nav-item" data-page="report" href="report.html"><span>&#9645;</span>Report</a>
-        <a class="nav-item" data-page="settings" href="settings.html"><span>&#9881;</span>Settings</a>
-        <a class="nav-item" data-page="admin-panel" href="admin-panel.html" id="adminPanelNav" hidden><span>&#9826;</span>Admin Panel</a>
+        <a class="nav-item" data-page="dashboard" href="dashboard.html"><span aria-hidden="true"><img class="dashboard-sidebar-icon" src="../assets/icons/dashboard-icon-reference.svg" alt=""></span>Dashboard</a>
+        <a class="nav-item" data-page="fir-register" href="fir-register.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/fir-register.svg', import.meta.url).href}" alt=""></span>FIR Register</a>
+        <a class="nav-item" data-page="cases" href="cases.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/all-cases.svg', import.meta.url).href}" alt=""></span>All Cases</a>
+        <a class="nav-item" data-page="register-diary" href="register-diary.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/register-diary.svg', import.meta.url).href}" alt=""></span>Register Diary</a>
+        <a class="nav-item" data-page="po-cases" href="po-cases.html"><span><img class="sidebar-nav-icon" src="${new URL('../icons/po-cases.svg', import.meta.url).href}" alt=""></span>PO <b class="po-nav-label">Cases</b></a>
+        <a class="nav-item" data-page="disposed-cases" href="disposed-cases.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/disposed-cases.svg', import.meta.url).href}" alt=""></span>Disposed <b class="disposed-nav-label">Cases</b></a>
+        <a class="nav-item" data-page="report" href="report.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/report.svg', import.meta.url).href}" alt=""></span>Report</a>
+        <a class="nav-item" data-page="settings" href="settings.html"><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/settings.svg', import.meta.url).href}" alt=""></span>Settings</a>
+        <a class="nav-item" data-page="admin-panel" href="admin-panel.html" id="adminPanelNav" hidden><span aria-hidden="true"><img class="sidebar-nav-icon" src="${new URL('../icons/admin-panel.svg', import.meta.url).href}" alt=""></span>Admin Panel</a>
     </nav>
-    <div class="side-quote"><b>⚖</b>"Justice delayed<br>is not justice denied,<br>when it is tracked."</div>
 </aside>
 `;
 
@@ -46,23 +56,29 @@ const SIDEBAR_HTML = /* html */ `
 const TOPBAR_HTML = /* html */ `
 <header class="topbar" id="appTopbar">
     <button class="menu" type="button" aria-label="Open navigation" aria-controls="appSidebar" aria-expanded="false">☰</button>
-    <a class="mobile-brand" href="dashboard.html" aria-label="CaseTrack Dashboard">
-        <span class="brand-mark" aria-hidden="true">⚖</span>
-        <span>CaseTrack</span>
+    <a class="topbar-brand" href="dashboard.html" aria-label="CaseTrack">
+        <picture class="topbar-brand-picture" aria-hidden="true">
+            <source id="topbarBrandCompactSource" media="(max-width: 767px)" srcset="${BRANDING_ASSETS.dark.icon}">
+            <img id="topbarBrandImage" class="topbar-brand-image" src="${BRANDING_ASSETS.dark.logo}" alt="">
+        </picture>
     </a>
     <div class="global-search-wrap">
     <label class="search" for="globalSearch">
-        <span>⌕</span>
-        <input type="search" id="globalSearch" placeholder="Search FIR, complainant, court, officer…" autocomplete="off">
+        <span aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7.2"/><path d="m16 16 5 5"/></svg></span>
+        <input type="search" id="globalSearch" placeholder="Search cases..." autocomplete="off">
     </label>
     <div class="global-search-results" id="globalSearchResults" role="listbox" hidden></div>
     </div>
     <div class="profile">
+        <a class="ai-topbar-button" href="ai-assistant-prototype.html" title="Open the isolated AI Assistant prototype" aria-label="Open AI Assistant prototype">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
+            <span>CaseTrack AI</span>
+        </a>
         <button class="round-btn" id="themeToggle" type="button"
             aria-label="Switch to light theme" aria-pressed="false">☼</button>
         <div class="notification-wrap">
             <button class="round-btn notification" id="notificationToggle" type="button"
-                aria-label="Notifications" data-count="0">♧</button>
+            aria-label="Notifications" data-count="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg></button>
             <div class="notification-panel" id="notificationPanel" aria-live="polite">
                 <div class="notification-header">
                     <strong>Notifications</strong><span id="notificationCount">0</span>
@@ -73,10 +89,6 @@ const TOPBAR_HTML = /* html */ `
             </div>
         </div>
         <div class="avatar" id="userAvatar"></div>
-        <div class="profile-name" id="userProfileName">
-            <strong id="userDisplayName"></strong>
-            <small id="userRole"></small>
-        </div>
     </div>
 </header>
 `;
@@ -93,9 +105,16 @@ function injectLayout() {
         layout.insertAdjacentHTML("afterbegin", SIDEBAR_HTML);
     }
 
-    const main = layout.querySelector(".main");
-    if (main && !document.getElementById("appTopbar")) {
-        main.insertAdjacentHTML("afterbegin", TOPBAR_HTML);
+    if (!document.getElementById("appTopbar")) {
+        const sidebar = layout.querySelector("#appSidebar");
+        if (sidebar) {
+            const isLightTheme = document.documentElement.classList.contains("theme-light") || document.body.classList.contains("light-theme");
+            const logoTheme = isLightTheme ? "light" : "dark";
+            const topbarHtml = TOPBAR_HTML
+                .replaceAll(BRANDING_ASSETS.dark.logo, BRANDING_ASSETS[logoTheme].logo)
+                .replaceAll(BRANDING_ASSETS.dark.icon, BRANDING_ASSETS[logoTheme].icon);
+            sidebar.insertAdjacentHTML("afterend", topbarHtml);
+        }
     }
 
     if (!document.getElementById("mobileNavBackdrop")) {
@@ -112,6 +131,9 @@ function injectLayout() {
 function markActiveNav() {
     const page = document.body.dataset.page || "";
     document.querySelectorAll("#sidebarNav .nav-item").forEach(link => {
+        const label = link.textContent.replace(/\s+/g, " ").trim();
+        link.dataset.sidebarLabel = label;
+        link.setAttribute("aria-label", label);
         const isActive = link.dataset.page === page;
         link.classList.toggle("active", isActive);
         if (isActive) link.setAttribute("aria-current", "page");
@@ -141,7 +163,13 @@ function initTheme() {
 
 function applyTheme(theme) {
     const isLight = theme === "light";
+    document.documentElement.classList.toggle("theme-light", isLight);
     document.body.classList.toggle("light-theme", isLight);
+    const brandLogo = document.getElementById("topbarBrandImage");
+    const compactBrandSource = document.getElementById("topbarBrandCompactSource");
+    const branding = BRANDING_ASSETS[isLight ? "light" : "dark"];
+    if (brandLogo) brandLogo.src = branding.logo;
+    if (compactBrandSource) compactBrandSource.srcset = branding.icon;
 
     const settingsSwitch = document.getElementById("themeSwitch");
     if (settingsSwitch) settingsSwitch.checked = isLight;
@@ -366,29 +394,65 @@ function initNotifications() {
 /* =========================================================
    POPULATE USER INFO FROM FIREBASE AUTH
 ========================================================= */
+const PROFILE_AVATAR_KEY = "casetrack-profile-avatar-gender";
+const PROFILE_IMAGE_KEY = "casetrack-profile-avatar-image";
+const PROFILE_AVATARS = {
+    female: new URL("../images/profile-avatar-female.png", import.meta.url).href,
+    male: new URL("../images/profile-avatar-male.png", import.meta.url).href
+};
+
+function getProfileAvatarGender() {
+    try {
+        return localStorage.getItem(PROFILE_AVATAR_KEY) === "male" ? "male" : "female";
+    } catch {
+        return "female";
+    }
+}
+
+function applyProfileAvatar(gender = getProfileAvatarGender()) {
+    const selection = gender === "male" ? "male" : "female";
+    let imageUrl = PROFILE_AVATARS[selection];
+    try { imageUrl = localStorage.getItem(PROFILE_IMAGE_KEY) || imageUrl; } catch { /* Use the gender avatar. */ }
+    document.querySelectorAll("#userAvatar, .pd-avatar").forEach(container => {
+        const image = document.createElement("img");
+        image.src = imageUrl;
+        image.alt = "";
+        image.setAttribute("aria-hidden", "true");
+        container.replaceChildren(image);
+        container.setAttribute("aria-label", imageUrl === PROFILE_AVATARS[selection] ? `${selection === "female" ? "Female" : "Male"} profile avatar` : "Profile picture");
+        container.removeAttribute("title");
+    });
+    const chooser = document.getElementById("profileAvatarGender");
+    if (chooser) chooser.value = selection;
+}
+
 async function initUserInfo() {
     try {
         const { auth } = await import("@config/firebase-config.js");
         const { onAuthStateChanged, signOut } = await import("firebase/auth");
 
         const updateUI = (name, email, roleName) => {
-            const initials = name.split(" ").map(w => w[0]).join("").substring(0, 2).toUpperCase();
-            
             const avatar = document.getElementById("userAvatar");
-            const displayName = document.getElementById("userDisplayName");
-            const role = document.getElementById("userRole");
-            const pdAvatar = document.querySelector(".pd-avatar");
             const pdName = document.querySelector(".pd-name");
+            const pdRole = document.querySelector(".pd-role");
             const pdEmail = document.querySelector(".pd-email");
+            const hoverName = document.querySelector(".profile-hover-tooltip-name");
+            const hoverRole = document.querySelector(".profile-hover-tooltip-role");
             const dashboardWelcome = document.getElementById("dashboardWelcome");
 
-            if (avatar) avatar.textContent = initials;
-            if (displayName) displayName.textContent = name;
-            if (role) role.textContent = roleName;
-            if (pdAvatar) pdAvatar.textContent = initials;
+            if (avatar) applyProfileAvatar();
             if (pdName) pdName.textContent = name;
+            if (pdRole) pdRole.textContent = roleName;
+            if (hoverName) hoverName.textContent = name;
+            if (hoverRole) hoverRole.textContent = roleName;
             if (pdEmail && email) pdEmail.textContent = email;
-            if (dashboardWelcome) dashboardWelcome.textContent = `Welcome Back, ${name}!`;
+            if (dashboardWelcome && !dashboardWelcome.querySelector(".dashboard-greeting")) {
+                const hour = new Date().getHours();
+                const greeting = hour >= 5 && hour < 12 ? "Good Morning"
+                    : hour >= 12 && hour < 17 ? "Good Afternoon"
+                        : hour >= 17 && hour < 21 ? "Good Evening" : "Good Night";
+                dashboardWelcome.textContent = `${greeting}, ${name}!`;
+            }
         };
 
         onAuthStateChanged(auth, async user => {
@@ -460,31 +524,45 @@ function initProfileDropdown() {
     if (!profile) return;
 
     const avatar      = document.getElementById("userAvatar");
-    const profileName = document.getElementById("userProfileName");
-
-    // Wrap avatar + profileName in clickable trigger
+    // Keep the topbar trigger focused on the avatar only.
     const trigger = document.createElement("div");
     trigger.className = "profile-trigger";
     trigger.setAttribute("role", "button");
     trigger.setAttribute("tabindex", "0");
     trigger.setAttribute("aria-haspopup", "true");
     trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-describedby", "profileHoverTooltip");
 
     if (avatar) trigger.appendChild(avatar);
-    if (profileName) trigger.appendChild(profileName);
+    const hoverTooltip = document.createElement("span");
+    hoverTooltip.className = "profile-hover-tooltip";
+    hoverTooltip.id = "profileHoverTooltip";
+    hoverTooltip.setAttribute("role", "tooltip");
+    hoverTooltip.innerHTML = '<strong class="profile-hover-tooltip-name">Loading…</strong><span class="profile-hover-tooltip-role"></span>';
+    trigger.appendChild(hoverTooltip);
     profile.appendChild(trigger);
 
     // Build dropdown
     const dropdown = document.createElement("div");
     dropdown.className = "profile-dropdown";
-    dropdown.setAttribute("role", "menu");
+    dropdown.setAttribute("role", "group");
+    dropdown.setAttribute("aria-label", "Profile menu");
     dropdown.innerHTML = `
         <div class="profile-dropdown-header">
             <div class="pd-avatar"></div>
             <div class="pd-info">
-                <strong class="pd-name">Loading…</strong>
+                <strong class="pd-name" id="userDisplayName">Loading…</strong>
+                <small class="pd-role" id="userRole"></small>
                 <small class="pd-email"></small>
             </div>
+        </div>
+        <div class="profile-dropdown-divider"></div>
+        <div class="profile-avatar-choice">
+            <label for="profileAvatarGender">Profile avatar</label>
+            <select id="profileAvatarGender" aria-label="Choose profile avatar">
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+            </select>
         </div>
         <div class="profile-dropdown-divider"></div>
         <button class="profile-dropdown-item mobile-only" id="pd-notifications"><span class="pd-icon">🔔</span> Notifications</button>
@@ -495,6 +573,15 @@ function initProfileDropdown() {
         <button class="profile-dropdown-item logout" id="pd-logout"><span class="pd-icon">⎋</span> Logout</button>
     `;
     profile.appendChild(dropdown);
+    applyProfileAvatar();
+    document.getElementById("profileAvatarGender")?.addEventListener("change", event => {
+        const gender = event.currentTarget.value === "male" ? "male" : "female";
+        try { localStorage.setItem(PROFILE_AVATAR_KEY, gender); } catch { /* The selection still applies for this page. */ }
+        applyProfileAvatar(gender);
+    });
+    window.addEventListener("storage", event => {
+        if ([PROFILE_AVATAR_KEY, PROFILE_IMAGE_KEY].includes(event.key)) applyProfileAvatar(getProfileAvatarGender());
+    });
 
     // Toggle
     setupDropdown(trigger, dropdown, "open");

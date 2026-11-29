@@ -17,8 +17,12 @@ service cloud.firestore {
       return /databases/$(database)/documents/firMasters/$(masterId);
     }
 
-    function identityClaimPath(claimId) {
-      return /databases/$(database)/documents/firIdentityClaims/$(claimId);
+    function linkedCasePath(caseId) {
+      return /databases/$(database)/documents/linkedCases/$(caseId);
+    }
+
+    function legacyCasePath(caseId) {
+      return /databases/$(database)/documents/cases/$(caseId);
     }
 
     function hasRoleRecord() {
@@ -52,7 +56,7 @@ service cloud.firestore {
         && callerRole().get('status', '') == 'active'
         && callerRole().get('mustChangePassword', false) != true
         && callerRole().get('policeStationId', '') == stationId
-        && validStationId(callerRole().get('policeStationId', ''));
+        && validStationId(stationId);
     }
 
     function isActiveOperator() {
@@ -63,14 +67,14 @@ service cloud.firestore {
         && validStationId(callerRole().get('policeStationId', ''));
     }
 
+    function canAccessStation(stationId) {
+      return isActiveAdmin() || isActiveOperatorFor(stationId);
+    }
+
     function hasValidStationOwner(data) {
       return data is map
         && data.keys().hasAll(['policeStationId'])
         && validStationId(data.policeStationId);
-    }
-
-    function canAccessStation(stationId) {
-      return isActiveAdmin() || isActiveOperatorFor(stationId);
     }
 
     function hasLinkedMaster(data) {
@@ -89,6 +93,180 @@ service cloud.firestore {
           && (data.firMasterId == '' || hasLinkedMaster(data)));
     }
 
+    function masterIdForRecord(data) {
+      return data.get('firMasterId', data.get('firId', ''));
+    }
+
+    function pointsToSameStationMaster(caseId, data) {
+      return caseId == ''
+        || (existsAfter(linkedCasePath(caseId))
+          && getAfter(linkedCasePath(caseId)).data.policeStationId == data.policeStationId
+          && getAfter(linkedCasePath(caseId)).data.get('firMasterId', '') == masterIdForRecord(data))
+        || (existsAfter(legacyCasePath(caseId))
+          && getAfter(legacyCasePath(caseId)).data.policeStationId == data.policeStationId
+          && masterIdForRecord(getAfter(legacyCasePath(caseId)).data) == masterIdForRecord(data));
+    }
+
+    function validProceedingLinks(data) {
+      return data.get('predecessorCaseId', '') is string
+        && data.get('successorCaseId', '') is string
+        && pointsToSameStationMaster(data.get('predecessorCaseId', ''), data)
+        && pointsToSameStationMaster(data.get('successorCaseId', ''), data);
+    }
+
+    function validProceedingPayload(data) {
+      return data.keys().hasOnly([
+          'firNo', 'firYear', 'fileNo', 'firDate', 'policeStation', 'policeStationId',
+          'underSection', 'crimeHead', 'incidentDate', 'incidentPlace', 'beatDetails',
+          'complainantName', 'complainantFatherName', 'complainantMobile', 'complainantAddress',
+          'ioRank', 'ioName', 'ioId', 'ioBeltno', 'iomobileNo', 'highlighted', 'accused', 'witnesses',
+          'predecessorCaseId', 'successorCaseId', 'recordType', 'status', 'courtType',
+          'regPrefix', 'regNo', 'regYear', 'regDate', 'courtName', 'courtNumber',
+          'judgeCourtType', 'judgeName', 'judgeId', 'judgeDisplayName', 'challanDate',
+          'chargeDate', 'nextDate', 'trialStage', 'hearingDateRecord', 'ucrNumber',
+          'report_type', 'ucr_dod', 'firId', 'firMasterId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'policeStationId', 'firMasterId', 'firId', 'recordType', 'status',
+          'predecessorCaseId', 'successorCaseId', 'createdAt', 'updatedAt'
+        ])
+        && data.firNo is string
+        && data.firYear is string
+        && data.policeStation is string
+        && data.firMasterId is string
+        && data.firId is string
+        && data.recordType is string
+        && data.status is string
+        && data.predecessorCaseId is string
+        && data.successorCaseId is string
+        && data.createdAt is timestamp
+        && data.updatedAt == request.time
+        && (!data.keys().hasAny(['highlighted']) || data.highlighted is bool)
+        && (!data.keys().hasAny(['accused']) || data.accused is list)
+        && (!data.keys().hasAny(['witnesses']) || data.witnesses is list)
+        && (!data.keys().hasAny(['hearingDateRecord']) || data.hearingDateRecord is list)
+        && data.firMasterId == data.firId
+        && hasValidStationOwner(data)
+        && hasLinkedMaster(data);
+    }
+
+    function hasOnlyProceedingChanges() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'fileNo', 'firDate', 'policeStation', 'underSection', 'crimeHead',
+        'incidentDate', 'incidentPlace', 'beatDetails', 'complainantName',
+        'complainantFatherName', 'complainantMobile', 'complainantAddress',
+        'ioRank', 'ioName', 'ioId', 'ioBeltno', 'iomobileNo', 'highlighted',
+        'accused', 'witnesses', 'predecessorCaseId', 'successorCaseId',
+        'status', 'courtType', 'regPrefix', 'regNo', 'regYear', 'regDate',
+        'courtName', 'courtNumber', 'judgeCourtType', 'judgeName', 'judgeId',
+        'judgeDisplayName', 'challanDate', 'chargeDate', 'nextDate', 'trialStage',
+        'hearingDateRecord', 'ucrNumber', 'report_type', 'ucr_dod', 'updatedAt', 'pageNo'
+      ]);
+    }
+
+    function hasOnlyHearingChanges() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'pageNo',
+        'hearingDateRecord',
+        'nextDate',
+        'trialStage',
+        'chargeDate',
+        'registerDiaryDaterecords',
+        'registerDiaryDateRecords'
+      ]);
+    }
+
+    function validHearingFields() {
+      return (!request.resource.data.keys().hasAny(['hearingDateRecord'])
+          || request.resource.data.hearingDateRecord is list)
+        && (!request.resource.data.keys().hasAny(['nextDate'])
+          || request.resource.data.nextDate is string)
+        && (!request.resource.data.keys().hasAny(['trialStage'])
+          || request.resource.data.trialStage is string)
+        && (!request.resource.data.keys().hasAny(['chargeDate'])
+          || request.resource.data.chargeDate is string);
+    }
+
+    function hasOnlyIoSnapshotChanges() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+        'ioId', 'ioRank', 'ioName', 'ioBeltno', 'iomobileNo', 'updatedAt'
+      ]);
+    }
+
+    function protectedProceedingIdentityUnchanged() {
+      return resource.data.get('firMasterId', '') == request.resource.data.get('firMasterId', '')
+        && resource.data.get('firId', '') == request.resource.data.get('firId', '')
+        && resource.data.get('firNo', '') == request.resource.data.get('firNo', '')
+        && resource.data.get('firYear', '') == request.resource.data.get('firYear', '')
+        && resource.data.get('recordType', '') == request.resource.data.get('recordType', '')
+        && resource.data.get('createdAt', null) == request.resource.data.get('createdAt', null);
+    }
+
+    function validUpdateTimestamp() {
+      return !request.resource.data.keys().hasAny(['updatedAt'])
+        || request.resource.data.updatedAt == request.time;
+    }
+
+    function validProceedingLinksIfChanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['predecessorCaseId', 'successorCaseId'])
+        || validProceedingLinks(request.resource.data);
+    }
+
+    function validHearingFieldsIfChanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'hearingDateRecord', 'nextDate', 'trialStage', 'chargeDate'
+        ])
+        || validHearingFields();
+    }
+
+    function validPageNumberIfChanged() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(['pageNo'])
+        || request.resource.data.pageNo is string;
+    }
+
+    function noProtectedProceedingFieldChanges() {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+        'firStatus', 'policeStationId', 'firMasterId', 'firId', 'firNo',
+        'firYear', 'recordType', 'createdAt', 'role', 'statusOwner', 'ownerUid'
+      ]);
+    }
+
+    function canUpdateStationCase() {
+      return hasValidStationOwner(resource.data)
+        && resource.data.policeStationId == request.resource.data.policeStationId
+        && (isActiveAdmin() || isActiveOperatorFor(resource.data.policeStationId))
+        && noProtectedProceedingFieldChanges()
+        && protectedProceedingIdentityUnchanged()
+        && validProceedingLinksIfChanged()
+        && validHearingFieldsIfChanged()
+        && validPageNumberIfChanged()
+        && validUpdateTimestamp()
+        && hasOnlyProceedingChanges();
+    }
+
+    function operatorIoShape(data) {
+      return data is map
+        && data.keys().hasOnly([
+          'policeStationId', 'ioRank', 'ioName', 'ioBeltno', 'iomobileNo',
+          'beltNo', 'mobileNo', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll(['policeStationId', 'ioName', 'active'])
+        && data.policeStationId is string
+        && data.ioName is string
+        && data.ioName.size() > 0
+        && data.active is bool
+        && (!data.keys().hasAny(['ioRank']) || data.ioRank is string)
+        && (!data.keys().hasAny(['ioBeltno']) || data.ioBeltno is string)
+        && (!data.keys().hasAny(['iomobileNo']) || data.iomobileNo is string)
+        && (!data.keys().hasAny(['beltNo']) || data.beltNo is string)
+        && (!data.keys().hasAny(['mobileNo']) || data.mobileNo is string)
+        && (!data.keys().hasAny(['createdAt']) || data.createdAt is timestamp)
+        && (!data.keys().hasAny(['updatedAt']) || data.updatedAt is timestamp);
+    }
+
+    // Role state is trusted only when written by the Admin SDK Functions.
+    // Users may read only their own role record; no client role mutation is allowed.
     match /userRoles/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;
       allow list, create, update, delete: if false;
@@ -98,15 +276,30 @@ service cloud.firestore {
       }
     }
 
+    // Station membership is derived from userRoles and cannot be client-edited.
     match /policeStations/{stationId} {
       allow get: if canAccessStation(stationId);
       allow list: if isActiveAdmin();
       allow create, update, delete: if false;
     }
 
+    // Shared dictionaries remain readable to active CaseTrack users. Only Admins
+    // maintain them; schema and uniqueness enforcement remain in the application.
     match /crimeHeads/{crimeHeadId} {
       allow get, list: if isActiveAdmin() || isActiveOperator();
       allow create: if (isActiveAdmin() || isActiveOperator())
+        && crimeHeadId.matches('^v_[A-Za-z0-9_-]{1,700}$')
+        && request.resource.data.keys().hasOnly(['value', 'label', 'normalized', 'createdAt'])
+        && request.resource.data.keys().hasAll(['value', 'label', 'normalized', 'createdAt'])
+        && request.resource.data.value is string
+        && request.resource.data.value.size() > 0
+        && request.resource.data.value.size() <= 160
+        && request.resource.data.label == request.resource.data.value
+        && request.resource.data.normalized is string
+        && request.resource.data.normalized.size() > 0
+        && request.resource.data.normalized.size() <= 160
+        && request.resource.data.createdAt == request.time;
+      allow update: if isActiveAdmin()
         && request.resource.data.keys().hasAll(['value', 'label', 'normalized'])
         && request.resource.data.value is string
         && request.resource.data.value.size() > 0
@@ -114,7 +307,7 @@ service cloud.firestore {
         && request.resource.data.label.size() > 0
         && request.resource.data.normalized is string
         && request.resource.data.normalized.size() > 0;
-      allow update, delete: if false;
+      allow delete: if isActiveAdmin();
     }
 
     match /judges/{judgeId} {
@@ -122,69 +315,93 @@ service cloud.firestore {
       allow create, update, delete: if isActiveAdmin();
     }
 
+    // Operator reads require a station-constrained query and a minimal schema.
+    // Admins retain the existing shared directory management workflow.
     match /investigatingOfficers/{officerId} {
-      allow get, list: if isActiveAdmin() || isActiveOperator();
-      allow create, update, delete: if isActiveAdmin();
+      allow get, list: if isActiveAdmin()
+        || (resource.data.policeStationId is string
+          && isActiveOperatorFor(resource.data.policeStationId));
+      allow create: if isActiveAdmin()
+        && operatorIoShape(request.resource.data)
+        && validStationId(request.resource.data.policeStationId)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isActiveAdmin()
+        && operatorIoShape(request.resource.data)
+        && validStationId(request.resource.data.policeStationId)
+        && (!resource.data.keys().hasAny(['policeStationId'])
+          || resource.data.policeStationId == request.resource.data.policeStationId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'policeStationId', 'ioRank', 'ioName', 'ioBeltno', 'iomobileNo', 'active', 'updatedAt'
+        ])
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isActiveAdmin();
     }
 
-    match /settings/{settingId} {
-      allow get, list: if signedIn();
-      allow create, update, delete: if isActiveAdmin();
+    // User preferences are isolated by Auth UID and accept only UI preference fields.
+    match /settings/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if false;
+      allow create, update: if signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['notifications', 'autoSave', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['notifications', 'autoSave', 'updatedAt'])
+        && request.resource.data.notifications is bool
+        && request.resource.data.autoSave is bool
+        && request.resource.data.updatedAt is string
+        && request.resource.data.updatedAt.size() <= 64;
+      allow delete: if false;
     }
 
+    // FIR Masters are read by authorized station staff. Writes use saveFirMaster
+    // so Admin SDK validation and uniqueness checks remain mandatory. Operators
+    // may update only the register page number used by the existing FIR index UI.
     match /firMasters/{masterId} {
       allow get, list: if hasValidStationOwner(resource.data)
         && canAccessStation(resource.data.policeStationId);
-      allow create, update, delete: if false;
+      allow update: if hasValidStationOwner(resource.data)
+        && hasValidStationOwner(request.resource.data)
+        && resource.data.policeStationId == request.resource.data.policeStationId
+        && canAccessStation(resource.data.policeStationId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pageNo'])
+        && request.resource.data.pageNo is string;
+      allow create, delete: if false;
     }
 
+    // Identity claims contain sensitive identity/uniqueness data and remain
+    // server-only. The client has no approved direct access workflow.
     match /firIdentityClaims/{claimId} {
-      allow get: if isActiveAdmin()
-        || (isActiveOperator()
-          && (!exists(identityClaimPath(claimId))
-            || canAccessStation(resource.data.policeStationId)));
-      allow list: if isActiveAdmin()
-        || (isActiveOperator() && canAccessStation(resource.data.policeStationId));
+      allow read, write: if false;
+    }
+
+    // Migration audit is append-only through trusted backend code. Only active
+    // Admins can inspect it; all client mutations remain denied.
+    match /firMigrationAudit/{eventId} {
+      allow get, list: if isActiveAdmin();
       allow create, update, delete: if false;
     }
 
     match /linkedCases/{caseId} {
       allow get, list: if hasValidStationOwner(resource.data)
-        && hasLinkedMaster(resource.data)
         && canAccessStation(resource.data.policeStationId);
-      allow create: if hasValidStationOwner(request.resource.data)
-        && hasLinkedMaster(request.resource.data)
-        && canAccessStation(request.resource.data.policeStationId);
-      allow update: if hasValidStationOwner(resource.data)
-        && hasValidStationOwner(request.resource.data)
-        && resource.data.policeStationId == request.resource.data.policeStationId
-        && hasLinkedMaster(resource.data)
-        && hasLinkedMaster(request.resource.data)
-        && canAccessStation(resource.data.policeStationId)
-        && canAccessStation(request.resource.data.policeStationId);
-      allow delete: if hasValidStationOwner(resource.data)
-        && hasLinkedMaster(resource.data)
-        && canAccessStation(resource.data.policeStationId);
+      allow create: if canAccessStation(request.resource.data.policeStationId)
+        && validProceedingLinks(request.resource.data)
+        && validProceedingPayload(request.resource.data);
+      allow update: if hasLinkedMaster(resource.data)
+        && canUpdateStationCase();
+      allow delete: if false;
     }
 
     match /cases/{caseId} {
       allow get, list: if hasValidStationOwner(resource.data)
-        && canAccessStation(resource.data.policeStationId);
-      allow create: if hasValidStationOwner(request.resource.data)
-        && validLegacyMasterReference(request.resource.data)
-        && canAccessStation(request.resource.data.policeStationId);
-      allow update: if hasValidStationOwner(resource.data)
-        && hasValidStationOwner(request.resource.data)
-        && resource.data.policeStationId == request.resource.data.policeStationId
-        && validLegacyMasterReference(resource.data)
-        && validLegacyMasterReference(request.resource.data)
-        && canAccessStation(resource.data.policeStationId)
-        && canAccessStation(request.resource.data.policeStationId);
-      allow delete: if hasValidStationOwner(resource.data)
         && validLegacyMasterReference(resource.data)
         && canAccessStation(resource.data.policeStationId);
+      allow update: if canUpdateStationCase();
+      allow create, delete: if false;
     }
 
+    // All unmatched collections, including function governance/setup state,
+    // are denied to clients. Admin SDK code must enforce its own authorization.
     match /{document=**} {
       allow read, write: if false;
     }

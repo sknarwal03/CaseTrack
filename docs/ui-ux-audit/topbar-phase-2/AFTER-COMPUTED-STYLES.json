@@ -1,0 +1,2510 @@
+[
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 320,
+      "height": 768
+    },
+    "bodyScrollWidth": 372,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56,
+      "right": 320
+    },
+    "brand": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "search": {
+      "x": 92,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 113
+    },
+    "ai": {
+      "x": 117,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 239.109375
+    },
+    "profile": {
+      "x": 328.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 372.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-320x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 360,
+      "height": 768
+    },
+    "bodyScrollWidth": 372,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56,
+      "right": 360
+    },
+    "brand": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "search": {
+      "x": 92,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 113
+    },
+    "ai": {
+      "x": 117,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 239.109375
+    },
+    "profile": {
+      "x": 328.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 372.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-360x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 390,
+      "height": 768
+    },
+    "bodyScrollWidth": 390,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56,
+      "right": 390
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "search": {
+      "x": 106,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 127
+    },
+    "ai": {
+      "x": 134,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 256.109375
+    },
+    "profile": {
+      "x": 345.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 389.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-390x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 414,
+      "height": 768
+    },
+    "bodyScrollWidth": 414,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 414,
+      "height": 56,
+      "right": 414
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "search": {
+      "x": 106,
+      "y": 6,
+      "width": 33.890625,
+      "height": 43,
+      "right": 139.890625
+    },
+    "ai": {
+      "x": 146.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 269
+    },
+    "profile": {
+      "x": 358,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 402
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-414x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 480,
+      "height": 768
+    },
+    "bodyScrollWidth": 480,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 56,
+      "right": 480
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 95.890625,
+      "height": 43,
+      "right": 205.890625
+    },
+    "ai": {
+      "x": 212.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 335
+    },
+    "profile": {
+      "x": 424,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 468
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-480x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 560,
+      "height": 768
+    },
+    "bodyScrollWidth": 560,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 560,
+      "height": 56,
+      "right": 560
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 175.890625,
+      "height": 43,
+      "right": 285.890625
+    },
+    "ai": {
+      "x": 292.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 415
+    },
+    "profile": {
+      "x": 504,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 548
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-560x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 767,
+      "height": 768
+    },
+    "bodyScrollWidth": 767,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 767,
+      "height": 56,
+      "right": 767
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 382.890625,
+      "height": 43,
+      "right": 492.890625
+    },
+    "ai": {
+      "x": 499.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 622
+    },
+    "profile": {
+      "x": 711,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 755
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-767x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 768,
+      "height": 768
+    },
+    "bodyScrollWidth": 768,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 768,
+      "height": 56,
+      "right": 768
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "search": {
+      "x": 216,
+      "y": 6,
+      "width": 277.890625,
+      "height": 43,
+      "right": 493.890625
+    },
+    "ai": {
+      "x": 500.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 623
+    },
+    "profile": {
+      "x": 712,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 756
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-768x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 769,
+      "height": 768
+    },
+    "bodyScrollWidth": 769,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 769,
+      "height": 56,
+      "right": 769
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "search": {
+      "x": 216,
+      "y": 6,
+      "width": 278.890625,
+      "height": 43,
+      "right": 494.890625
+    },
+    "ai": {
+      "x": 501.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 624
+    },
+    "profile": {
+      "x": 713,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 757
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-769x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 820,
+      "height": 768
+    },
+    "bodyScrollWidth": 820,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 820,
+      "height": 56,
+      "right": 820
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 248.890625,
+      "height": 43,
+      "right": 496.890625
+    },
+    "ai": {
+      "x": 506.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 629
+    },
+    "profile": {
+      "x": 762,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 806
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-820x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 980,
+      "height": 768
+    },
+    "bodyScrollWidth": 980,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 980,
+      "height": 56,
+      "right": 980
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 408.890625,
+      "height": 43,
+      "right": 656.890625
+    },
+    "ai": {
+      "x": 666.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 789
+    },
+    "profile": {
+      "x": 922,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 966
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-980x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1023,
+      "height": 768
+    },
+    "bodyScrollWidth": 1023,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1023,
+      "height": 56,
+      "right": 1023
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 451.890625,
+      "height": 43,
+      "right": 699.890625
+    },
+    "ai": {
+      "x": 709.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 832
+    },
+    "profile": {
+      "x": 965,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 1009
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1023x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "bodyScrollWidth": 1024,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 60,
+      "right": 1024
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 420.890625,
+      "height": 43,
+      "right": 684.890625
+    },
+    "ai": {
+      "x": 704.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 827
+    },
+    "profile": {
+      "x": 960,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1004
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 165,
+      "height": 38,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1024x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1200,
+      "height": 768
+    },
+    "bodyScrollWidth": 1200,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 60,
+      "right": 1200
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 596.890625,
+      "height": 43,
+      "right": 860.890625
+    },
+    "ai": {
+      "x": 880.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1003
+    },
+    "profile": {
+      "x": 1136,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1180
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1200x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "bodyScrollWidth": 1280,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 60,
+      "right": 1280
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 676.890625,
+      "height": 43,
+      "right": 940.890625
+    },
+    "ai": {
+      "x": 960.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1083
+    },
+    "profile": {
+      "x": 1216,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1260
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1280x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bodyScrollWidth": 1366,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1366,
+      "height": 60,
+      "right": 1366
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 762.890625,
+      "height": 43,
+      "right": 1026.890625
+    },
+    "ai": {
+      "x": 1046.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1169
+    },
+    "profile": {
+      "x": 1302,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1346
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1366x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1440,
+      "height": 768
+    },
+    "bodyScrollWidth": 1440,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 60,
+      "right": 1440
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 836.890625,
+      "height": 43,
+      "right": 1100.890625
+    },
+    "ai": {
+      "x": 1120.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1243
+    },
+    "profile": {
+      "x": 1376,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1420
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1440x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1536,
+      "height": 768
+    },
+    "bodyScrollWidth": 1536,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1536,
+      "height": 60,
+      "right": 1536
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 932.890625,
+      "height": 43,
+      "right": 1196.890625
+    },
+    "ai": {
+      "x": 1216.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1339
+    },
+    "profile": {
+      "x": 1472,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1516
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1536x768.png"
+  },
+  {
+    "theme": "light",
+    "viewport": {
+      "width": 1920,
+      "height": 768
+    },
+    "bodyScrollWidth": 1920,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 60,
+      "right": 1920
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 1316.890625,
+      "height": 43,
+      "right": 1580.890625
+    },
+    "ai": {
+      "x": 1600.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1723
+    },
+    "profile": {
+      "x": 1856,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1900
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.12) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(255, 255, 255, 0.56) 0px, rgba(255, 255, 255, 0.14) 3px, rgba(0, 0, 0, 0) 38px), radial-gradient(48% 155% at 11% 0%, rgba(115, 177, 213, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(46, 183, 184, 0.16), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(222, 238, 246, 0.62), rgba(228, 239, 247, 0.52) 50%, rgba(217, 240, 237, 0.61))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(249, 255, 255, 0.72)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(47, 76, 104, 0.1) 0px 7px 18px 0px, rgba(52, 92, 115, 0.07) 0px 1px 2px 0px, rgba(255, 255, 255, 0.68) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.94) 0px 1px 0px 0px inset, rgba(42, 188, 192, 0.32) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/light-1920x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 320,
+      "height": 768
+    },
+    "bodyScrollWidth": 372,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 320,
+      "height": 56,
+      "right": 320
+    },
+    "brand": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "search": {
+      "x": 92,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 113
+    },
+    "ai": {
+      "x": 117,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 239.109375
+    },
+    "profile": {
+      "x": 328.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 372.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-320x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 360,
+      "height": 768
+    },
+    "bodyScrollWidth": 372,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 360,
+      "height": 56,
+      "right": 360
+    },
+    "brand": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "search": {
+      "x": 92,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 113
+    },
+    "ai": {
+      "x": 117,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 239.109375
+    },
+    "profile": {
+      "x": 328.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 372.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-360x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 390,
+      "height": 768
+    },
+    "bodyScrollWidth": 390,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 390,
+      "height": 56,
+      "right": 390
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "search": {
+      "x": 106,
+      "y": 6,
+      "width": 21,
+      "height": 43,
+      "right": 127
+    },
+    "ai": {
+      "x": 134,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 256.109375
+    },
+    "profile": {
+      "x": 345.109375,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 389.109375
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-390x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 414,
+      "height": 768
+    },
+    "bodyScrollWidth": 414,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 414,
+      "height": 56,
+      "right": 414
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "search": {
+      "x": 106,
+      "y": 6,
+      "width": 33.890625,
+      "height": 43,
+      "right": 139.890625
+    },
+    "ai": {
+      "x": 146.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 269
+    },
+    "profile": {
+      "x": 358,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 402
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 32,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-414x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 480,
+      "height": 768
+    },
+    "bodyScrollWidth": 480,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 480,
+      "height": 56,
+      "right": 480
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 95.890625,
+      "height": 43,
+      "right": 205.890625
+    },
+    "ai": {
+      "x": 212.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 335
+    },
+    "profile": {
+      "x": 424,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 468
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-480x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 560,
+      "height": 768
+    },
+    "bodyScrollWidth": 560,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 560,
+      "height": 56,
+      "right": 560
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 175.890625,
+      "height": 43,
+      "right": 285.890625
+    },
+    "ai": {
+      "x": 292.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 415
+    },
+    "profile": {
+      "x": 504,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 548
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-560x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 767,
+      "height": 768
+    },
+    "bodyScrollWidth": 767,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 767,
+      "height": 56,
+      "right": 767
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "search": {
+      "x": 110,
+      "y": 6,
+      "width": 382.890625,
+      "height": 43,
+      "right": 492.890625
+    },
+    "ai": {
+      "x": 499.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 622
+    },
+    "profile": {
+      "x": 711,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 755
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "width": 36,
+      "height": 36,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-767x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 768,
+      "height": 768
+    },
+    "bodyScrollWidth": 768,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 768,
+      "height": 56,
+      "right": 768
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "search": {
+      "x": 216,
+      "y": 6,
+      "width": 277.890625,
+      "height": 43,
+      "right": 493.890625
+    },
+    "ai": {
+      "x": 500.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 623
+    },
+    "profile": {
+      "x": 712,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 756
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-768x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 769,
+      "height": 768
+    },
+    "bodyScrollWidth": 769,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 769,
+      "height": 56,
+      "right": 769
+    },
+    "brand": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "search": {
+      "x": 216,
+      "y": 6,
+      "width": 278.890625,
+      "height": 43,
+      "right": 494.890625
+    },
+    "ai": {
+      "x": 501.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 624
+    },
+    "profile": {
+      "x": 713,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 757
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "sticky",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-769x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 820,
+      "height": 768
+    },
+    "bodyScrollWidth": 820,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 820,
+      "height": 56,
+      "right": 820
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 248.890625,
+      "height": 43,
+      "right": 496.890625
+    },
+    "ai": {
+      "x": 506.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 629
+    },
+    "profile": {
+      "x": 762,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 806
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-820x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 980,
+      "height": 768
+    },
+    "bodyScrollWidth": 980,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 980,
+      "height": 56,
+      "right": 980
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 408.890625,
+      "height": 43,
+      "right": 656.890625
+    },
+    "ai": {
+      "x": 666.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 789
+    },
+    "profile": {
+      "x": 922,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 966
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-980x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1023,
+      "height": 768
+    },
+    "bodyScrollWidth": 1023,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1023,
+      "height": 56,
+      "right": 1023
+    },
+    "brand": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "search": {
+      "x": 248,
+      "y": 6,
+      "width": 451.890625,
+      "height": 43,
+      "right": 699.890625
+    },
+    "ai": {
+      "x": 709.890625,
+      "y": 8.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 832
+    },
+    "profile": {
+      "x": 965,
+      "y": 5.5,
+      "width": 44,
+      "height": 44,
+      "right": 1009
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 142,
+      "height": 32,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1023x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "bodyScrollWidth": 1024,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1024,
+      "height": 60,
+      "right": 1024
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 420.890625,
+      "height": 43,
+      "right": 684.890625
+    },
+    "ai": {
+      "x": 704.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 827
+    },
+    "profile": {
+      "x": 960,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1004
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 165,
+      "height": 38,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1024x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1200,
+      "height": 768
+    },
+    "bodyScrollWidth": 1200,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 60,
+      "right": 1200
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 596.890625,
+      "height": 43,
+      "right": 860.890625
+    },
+    "ai": {
+      "x": 880.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1003
+    },
+    "profile": {
+      "x": 1136,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1180
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1200x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "bodyScrollWidth": 1280,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1280,
+      "height": 60,
+      "right": 1280
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 676.890625,
+      "height": 43,
+      "right": 940.890625
+    },
+    "ai": {
+      "x": 960.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1083
+    },
+    "profile": {
+      "x": 1216,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1260
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1280x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "bodyScrollWidth": 1366,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1366,
+      "height": 60,
+      "right": 1366
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 762.890625,
+      "height": 43,
+      "right": 1026.890625
+    },
+    "ai": {
+      "x": 1046.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1169
+    },
+    "profile": {
+      "x": 1302,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1346
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1366x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1440,
+      "height": 768
+    },
+    "bodyScrollWidth": 1440,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1440,
+      "height": 60,
+      "right": 1440
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 836.890625,
+      "height": 43,
+      "right": 1100.890625
+    },
+    "ai": {
+      "x": 1120.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1243
+    },
+    "profile": {
+      "x": 1376,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1420
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1440x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1536,
+      "height": 768
+    },
+    "bodyScrollWidth": 1536,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1536,
+      "height": 60,
+      "right": 1536
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 932.890625,
+      "height": 43,
+      "right": 1196.890625
+    },
+    "ai": {
+      "x": 1216.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1339
+    },
+    "profile": {
+      "x": 1472,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1516
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1536x768.png"
+  },
+  {
+    "theme": "dark",
+    "viewport": {
+      "width": 1920,
+      "height": 768
+    },
+    "bodyScrollWidth": 1920,
+    "topbar": {
+      "x": 0,
+      "y": 0,
+      "width": 1920,
+      "height": 60,
+      "right": 1920
+    },
+    "brand": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "search": {
+      "x": 264,
+      "y": 8,
+      "width": 1316.890625,
+      "height": 43,
+      "right": 1580.890625
+    },
+    "ai": {
+      "x": 1600.890625,
+      "y": 10.5,
+      "width": 122.109375,
+      "height": 38,
+      "right": 1723
+    },
+    "profile": {
+      "x": 1856,
+      "y": 7.5,
+      "width": 44,
+      "height": 44,
+      "right": 1900
+    },
+    "style": {
+      "backgroundColor": "rgba(0, 0, 0, 0)",
+      "backgroundImage": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+      "backdropFilter": "blur(22px) saturate(1.55)",
+      "borderBottomWidth": "1px",
+      "borderBottomColor": "rgba(111, 208, 214, 0.32)",
+      "borderRadius": "0px 0px 15px 15px",
+      "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+      "position": "relative",
+      "top": "0px",
+      "zIndex": "30",
+      "overflowX": "visible",
+      "overflowY": "visible",
+      "boxSizing": "border-box"
+    },
+    "brandImage": {
+      "src": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "width": 190,
+      "height": 44,
+      "complete": true
+    },
+    "compactBrandSource": "(max-width: 767px)",
+    "screenshot": "screenshots/after/dark-1920x768.png"
+  }
+]

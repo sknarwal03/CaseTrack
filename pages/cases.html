@@ -7,6 +7,7 @@
     <meta name="description" content="CaseTrack all cases page">
     <title>CaseTrack | All Cases</title>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script>try { if (localStorage.getItem("caseTrackTheme") === "light") document.documentElement.classList.add("theme-light"); } catch {}</script>
     <link rel="stylesheet" href="../assets/css/shared.css">
     <link rel="stylesheet" href="../assets/css/cases.css">
     <link rel="stylesheet" href="../assets/css/export-dialog.css">
@@ -55,8 +56,35 @@
                             <button class="case-filter" data-filter="po" type="button">PO Cases</button>
                             <button class="case-filter" data-filter="star" type="button">Star Cases</button>
                         </div>
-                        <div class="case-total-count" id="caseTotalCount" aria-live="polite">Total Records: 0</div>
+                        <div class="cases-toolbar-end">
+                            <button type="button" class="cases-filter-trigger" id="openCaseFilters" aria-label="Open case filters" aria-haspopup="dialog" aria-controls="caseFiltersDialog">
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M7 12h10m-7 5h4"/><circle cx="8" cy="7" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg>
+                                <span>Filters</span><span class="cases-filter-count" id="caseFilterCount" hidden>0</span>
+                            </button>
+                            <div class="case-total-count" id="caseTotalCount" aria-live="polite">Total Records: 0</div>
+                        </div>
                     </div>
+                    <dialog class="cases-filter-dialog" id="caseFiltersDialog" aria-labelledby="caseFiltersTitle">
+                        <form method="dialog" id="caseFiltersForm">
+                            <header class="cases-filter-dialog-head">
+                                <div><h2 id="caseFiltersTitle">Filter cases</h2><p>Choose one or more filters, then apply them.</p></div>
+                                <button class="cases-filter-close" type="button" id="closeCaseFilters" aria-label="Close filters">×</button>
+                            </header>
+                            <div class="cases-filter-grid">
+                                <label>FIR year<select id="caseYearFilter"><option value="">Any year</option></select></label>
+                                <label>Police station<select id="caseStationFilter"><option value="">All stations</option></select></label>
+                                <label>Case status<select id="caseStatusFilter"><option value="">All statuses</option></select></label>
+                                <label>Section<select id="caseSectionFilter"><option value="">All sections</option></select></label>
+                                <label>Court<select id="caseCourtFilter"><option value="">All courts</option></select></label>
+                                <label>From FIR date<input id="caseDateFromFilter" type="date"></label>
+                                <label>To FIR date<input id="caseDateToFilter" type="date"></label>
+                            </div>
+                            <footer class="cases-filter-dialog-actions">
+                                <button type="button" class="cases-filter-reset" id="clearCaseFilters">Reset filters</button>
+                                <div><button type="button" class="btn" id="cancelCaseFilters">Cancel</button><button type="button" class="btn primary" id="applyCaseFilters">Apply filters</button></div>
+                            </footer>
+                        </form>
+                    </dialog>
 
                     <div class="cases-table-wrap" tabindex="0" role="region" aria-label="All Cases table; scroll horizontally to view all columns">
                         <table class="cases-table">

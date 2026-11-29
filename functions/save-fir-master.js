@@ -55,12 +55,18 @@ function cleanFields(fields) {
     delete data.firIdentityClaimId;
     delete data.createdAt;
     delete data.updatedAt;
+    // Aggregate status and its provenance are server-derived fields. Never
+    // accept caller-supplied status aliases as FIR Master state.
+    for (const key of [
+        "firStatus", "fir_Status", "status", "caseStatus", "firStatusAuthority",
+        "firStatusSourceHash", "firStatusSourceCount", "firStatusDerivedAt"
+    ]) delete data[key];
     delete data.id;
     delete data._collectionName;
     return data;
 }
 
-function assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsError) {
+function assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsError, { requireAdmin = false } = {}) {
     if (!roleSnapshot.exists) {
         throw new HttpsError("permission-denied", "An active Admin or Operator role is required.");
     }
@@ -70,6 +76,9 @@ function assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsErro
     }
     if (role.role === "admin" && role.policeStationId != null) {
         throw new HttpsError("permission-denied", "The Admin role record is malformed.");
+    }
+    if (requireAdmin && role.role !== "admin") {
+        throw new HttpsError("permission-denied", "Only an active Admin may authorize legacy FIR migration.");
     }
     if (!stationSnapshot.exists || typeof stationSnapshot.data().name !== "string"
         || !stationSnapshot.data().name.trim()) {
@@ -145,7 +154,9 @@ function createSaveFirMasterHandler({ db, FieldValue, HttpsError }) {
             roleReference.get(),
             stationReference.get()
         ]);
-        assertAuthorizedRole(initialRoleSnapshot, initialStationSnapshot, identity, HttpsError);
+        assertAuthorizedRole(initialRoleSnapshot, initialStationSnapshot, identity, HttpsError, {
+            requireAdmin: allowLegacyMatch
+        });
 
         const existingMasters = await db.collection(FIR_MASTERS)
             .where("policeStationId", "==", identity.policeStationId)
@@ -173,7 +184,9 @@ function createSaveFirMasterHandler({ db, FieldValue, HttpsError }) {
                 transaction.get(masterReference),
                 transaction.get(claimReference)
             ]);
-            const role = assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsError);
+            const role = assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsError, {
+                requireAdmin: allowLegacyMatch
+            });
 
             const existingMaster = masterSnapshot.exists ? masterSnapshot.data() : null;
             if (isUpdate && !existingMaster) {
@@ -242,6 +255,18 @@ function createSaveFirMasterHandler({ db, FieldValue, HttpsError }) {
                 ...identity,
                 firIdentityClaimId: claimId,
                 updatedAt: now,
+                ...(existingMaster ? {
+                    status: FieldValue.delete(),
+                    caseStatus: FieldValue.delete(),
+                    fir_Status: FieldValue.delete()
+                } : {}),
+                ...(!existingMaster ? {
+                    firStatus: "UI",
+                    firStatusAuthority: "linked-proceedings-v1",
+                    firStatusSourceHash: createHash("sha256").update("[]", "utf8").digest("hex"),
+                    firStatusSourceCount: 0,
+                    firStatusDerivedAt: now
+                } : {}),
                 ...(existingMaster?.createdAt ? {} : { createdAt: now })
             };
 

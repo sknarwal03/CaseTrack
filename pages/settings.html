@@ -7,6 +7,7 @@
     <meta name="description" content="CaseTrack settings page">
     <title>CaseTrack | Settings</title>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script>try { if (localStorage.getItem("caseTrackTheme") === "light") document.documentElement.classList.add("theme-light"); } catch {}</script>
     <link rel="stylesheet" href="../assets/css/shared.css">
     <link rel="stylesheet" href="../assets/css/settings.css">
     <link rel="stylesheet" href="../assets/css/page-hero-standardization.css">
@@ -121,12 +122,26 @@
                                     <small id="settingsProfileEmail">Your sign-in email</small>
                                 </div>
                             </div>
-                            <small class="profile-note">Update your display name. Sign-in email and access role are managed separately.</small>
+                            <small class="profile-note">Update your name, gender and profile picture. Sign-in email and access role are managed separately.</small>
                             <small id="profileEditStatus" class="profile-edit-status" role="status" aria-live="polite"></small>
                             <button type="button" class="new-case profile-edit-button" id="editProfileButton" disabled>Edit Profile</button>
                             <form class="profile-edit-form" id="profileEditForm" hidden>
                                 <label for="profileDisplayNameInput">Display name</label>
                                 <input id="profileDisplayNameInput" name="displayName" type="text" maxlength="80" autocomplete="name" required>
+                                <div class="profile-picture-editor">
+                                    <span class="profile-edit-label">Profile picture</span>
+                                    <div class="profile-picture-controls">
+                                        <img id="profilePicturePreview" alt="Profile picture preview">
+                                        <label class="profile-picture-upload" for="profilePictureInput">Choose photo</label>
+                                        <input id="profilePictureInput" name="profilePicture" type="file" accept="image/*" hidden>
+                                        <button type="button" class="profile-picture-reset" id="resetProfilePicture">Use avatar</button>
+                                    </div>
+                                </div>
+                                <label for="profileGenderInput">Gender</label>
+                                <select id="profileGenderInput" name="gender">
+                                    <option value="female">Female</option>
+                                    <option value="male">Male</option>
+                                </select>
                                 <div class="profile-edit-actions">
                                     <button type="button" class="btn" id="cancelProfileEdit">Cancel</button>
                                     <button type="submit" class="btn primary" id="saveProfileButton">Save profile</button>

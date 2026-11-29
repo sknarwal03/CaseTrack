@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "x": 5,
+    "y": 5,
+    "width": 1356,
+    "height": 60,
+    "background": "linear-gradient(116deg, rgba(232, 251, 255, 0.18) 0%, rgba(218, 247, 250, 0.067) 27%, rgba(0, 0, 0, 0) 57%), linear-gradient(rgba(231, 250, 255, 0.29) 0px, rgba(225, 250, 255, 0.08) 3px, rgba(0, 0, 0, 0) 34px), radial-gradient(48% 155% at 11% 0%, rgba(45, 153, 190, 0.17), rgba(0, 0, 0, 0) 68%), radial-gradient(43% 135% at 89% 108%, rgba(26, 173, 160, 0.17), rgba(0, 0, 0, 0) 72%), linear-gradient(105deg, rgba(16, 39, 57, 0.67), rgba(15, 49, 64, 0.59) 50%, rgba(13, 49, 54, 0.67))",
+    "boxShadow": "rgba(0, 14, 31, 0.13) 0px 7px 18px 0px, rgba(0, 14, 31, 0.1) 0px 1px 2px 0px, rgba(144, 212, 220, 0.18) 0px 0px 0px 1px inset, rgba(232, 251, 255, 0.33) 0px 1px 0px 0px inset, rgba(48, 190, 190, 0.28) 0px -1px 0px 0px inset",
+    "backdropFilter": "blur(22px) saturate(1.55)",
+    "borderRadius": "15px"
+  },
+  "A": {
+    "x": 5,
+    "y": 5,
+    "width": 1356,
+    "height": 60,
+    "background": "radial-gradient(38% 100% at 4% -28%, rgba(230, 255, 255, 0.22), rgba(0, 0, 0, 0) 72%), radial-gradient(30% 80% at 98% 120%, rgba(70, 205, 196, 0.12), rgba(0, 0, 0, 0) 72%), linear-gradient(115deg, rgba(20, 53, 78, 0.43), rgba(8, 40, 54, 0.34) 56%, rgba(4, 54, 53, 0.42))",
+    "boxShadow": "rgba(242, 255, 255, 0.22) 1px 1px 0px 0px inset, rgba(41, 193, 195, 0.12) -1px -2px 4px 0px inset, rgba(186, 250, 247, 0.18) 0px -1px 0px 0px inset, rgba(0, 15, 29, 0.12) 1px 2px 3px 0px, rgba(0, 18, 30, 0.12) 3px 5px 13px 0px, rgba(8, 34, 49, 0.1) 0px 12px 28px 0px",
+    "backdropFilter": "blur(16px) saturate(1.35)",
+    "borderRadius": "15px"
+  },
+  "B": {
+    "x": 5,
+    "y": 5,
+    "width": 1356,
+    "height": 60,
+    "background": "radial-gradient(38% 100% at 4% -28%, rgba(230, 255, 255, 0.34), rgba(0, 0, 0, 0) 72%), radial-gradient(30% 80% at 98% 120%, rgba(70, 205, 196, 0.2), rgba(0, 0, 0, 0) 72%), linear-gradient(115deg, rgba(20, 53, 78, 0.43), rgba(8, 40, 54, 0.34) 56%, rgba(4, 54, 53, 0.42))",
+    "boxShadow": "rgba(242, 255, 255, 0.34) 1px 1px 0px 0px inset, rgba(41, 193, 195, 0.2) -1px -3px 5px 0px inset, rgba(186, 250, 247, 0.28) 0px -1px 0px 0px inset, rgba(0, 15, 29, 0.18) 1px 2px 3px 0px, rgba(0, 18, 30, 0.18) 3px 6px 16px 0px, rgba(8, 34, 49, 0.1) 0px 12px 28px 0px",
+    "backdropFilter": "blur(16px) saturate(1.35)",
+    "borderRadius": "15px"
+  },
+  "C": {
+    "x": 5,
+    "y": 5,
+    "width": 1356,
+    "height": 60,
+    "background": "radial-gradient(38% 100% at 4% -28%, rgba(230, 255, 255, 0.47), rgba(0, 0, 0, 0) 72%), radial-gradient(30% 80% at 98% 120%, rgba(70, 205, 196, 0.28), rgba(0, 0, 0, 0) 72%), linear-gradient(115deg, rgba(20, 53, 78, 0.43), rgba(8, 40, 54, 0.34) 56%, rgba(4, 54, 53, 0.42))",
+    "boxShadow": "rgba(242, 255, 255, 0.47) 1px 1px 0px 0px inset, rgba(41, 193, 195, 0.28) -1px -4px 6px 0px inset, rgba(186, 250, 247, 0.38) 0px -1px 0px 0px inset, rgba(0, 15, 29, 0.24) 1px 2px 3px 0px, rgba(0, 18, 30, 0.24) 3px 7px 19px 0px, rgba(8, 34, 49, 0.1) 0px 12px 28px 0px",
+    "backdropFilter": "blur(16px) saturate(1.35)",
+    "borderRadius": "15px"
+  }
+}

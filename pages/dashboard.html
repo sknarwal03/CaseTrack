@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="CaseTrack case management dashboard">
     <title>CaseTrack | Dashboard</title>
+    <script>try { if (localStorage.getItem("caseTrackTheme") === "light") document.documentElement.classList.add("theme-light"); } catch {}</script>
     <link rel="stylesheet" href="../assets/css/shared.css">
     <link rel="stylesheet" href="../components/add-case/add-case.css">
     <link rel="stylesheet" href="../assets/css/dashboard.css">
@@ -27,7 +28,7 @@
                     <div class="dashboard-hero-copy">
                         <div class="dashboard-hero-heading">
                             <span class="dashboard-sun" aria-hidden="true"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9.15 9.15l4.25 4.25m21.2 21.2 4.25 4.25m0-29.7-4.25 4.25m-21.2 21.2-4.25 4.25"/></svg></span>
-                            <h1 id="dashboardWelcome"><span class="dashboard-greeting">Welcome Back,</span> <span class="dashboard-user-name"></span></h1>
+                            <h1 id="dashboardWelcome"><span class="dashboard-greeting">Good Morning,</span> <span class="dashboard-user-name"></span></h1>
                             <svg class="dashboard-officer" viewBox="0 0 64 68" role="img" aria-label="Police officer"><path fill="#0873b9" d="M8 62c1-13 9-20 24-20s23 7 24 20v4H8z"/><path fill="#123e6b" d="M19 45h26l-3 15H22z"/><path fill="#f5bd72" d="M25 39h14v9H25z"/><ellipse cx="32" cy="27" rx="15" ry="18" fill="#f4c27a"/><path fill="#173451" d="M17 26c1-12 8-19 17-18 8 1 13 7 14 17-5-2-10-6-13-10-3 5-10 9-18 11z"/><path fill="#075891" d="M11 19c1-8 8-13 21-13s20 5 21 13l-3 4H14z"/><path fill="#e4ad22" d="M24 15h16l-2 5H26z"/><circle cx="32" cy="18" r="4" fill="#f2b51f"/><circle cx="27" cy="28" r="1.6" fill="#203448"/><circle cx="37" cy="28" r="1.6" fill="#203448"/><path d="M28 35q4 4 8 0" fill="none" stroke="#8b432d" stroke-width="1.7" stroke-linecap="round"/></svg>
                         </div>
                         <p class="dashboard-hero-subtitle">Your cases, hearings and diary at a glance.</p>
@@ -40,42 +41,19 @@
                     <div class="dashboard-hero-art" aria-hidden="true"><img src="../assets/images/dashboard-courthouse-lush-gardens.webp" alt=""></div>
                     <div class="dashboard-hero-action">
                         <div class="dashboard-date"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 4h2m4 0h2"/></svg><span id="todayDate"></span></div>
-                        <button class="new-case" data-open-add-case type="button"><span aria-hidden="true">＋</span> New Case</button>
+                        <button class="new-case" data-open-add-case type="button"><span aria-hidden="true">+</span> New Case</button>
                     </div>
                     <span class="dashboard-hero-divider" aria-hidden="true"></span>
                 </section>
-                <section class="stats">
-                    <article class="stat">
-                        <div class="stat-icon blue">▰</div>
-                        <div>
-                            <p>Unique FIRs</p><strong id="totalCases">0</strong>
-                        </div>
-                    </article>
-                    <article class="stat">
-                        <div class="stat-icon purple">▤</div>
-                        <div>
-                            <p>Court Proceedings</p><strong id="totalProceedings">0</strong>
-                        </div>
-                    </article>
-                    <article class="stat">
-                        <div class="stat-icon green">◉</div>
-                        <div>
-                            <p>Active Cases</p><strong id="activeCases">0</strong>
-                        </div>
-                    </article>
-                    <article class="stat">
-                        <div class="stat-icon red">▣</div>
-                        <div>
-                            <p>Pending Hearings</p><strong id="pendingHearings">0</strong>
-                        </div>
-                    </article>
-                    <article class="stat">
-                        <div class="stat-icon mint">✓</div>
-                        <div>
-                            <p>Disposed Cases</p><strong id="closedCases">0</strong>
-                        </div>
-                    </article>
+                <section class="stats dashboard-kpi-grid" aria-label="Dashboard KPI cards">
+                    <article class="stat dashboard-kpi-card" data-kpi-card="total" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-blue" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v5h4M9 12h7M9 16h7"/></svg></span><strong data-kpi-value="total">—</strong></div><p class="dashboard-kpi-total-title">Total FIRs <span class="dashboard-kpi-year"><span class="dashboard-kpi-year-dot" aria-hidden="true"></span><span data-kpi-total-year>—</span></span></p></article>
+                    <article class="stat dashboard-kpi-card" data-kpi-card="active" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM8 7h8M8 11h8M8 15h5"/></svg></span><strong data-kpi-value="active">—</strong></div><p>Active Cases</p></article>
+                    <article class="stat dashboard-kpi-card" data-kpi-card="disposed" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg></span><strong data-kpi-value="disposed">—</strong></div><p class="dashboard-kpi-month-title">Disposed Cases <span class="dashboard-kpi-year"><span class="dashboard-kpi-year-dot kpi-green-dot" aria-hidden="true"></span><span class="dashboard-kpi-month-full" data-kpi-month-full></span><span class="dashboard-kpi-month-short" data-kpi-month-short></span></span></p></article>
+                    <article class="stat dashboard-kpi-card" data-kpi-card="today" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-cyan" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><strong data-kpi-value="today">—</strong></div><p>Today's Hearings</p></article>
+                    <article class="stat dashboard-kpi-card" data-kpi-card="overdue" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 22 20H2zM12 9v5m0 3h.01"/></svg></span><strong data-kpi-value="overdue">—</strong></div><p>Overdue Hearings</p></article>
+                    <article class="stat dashboard-kpi-card" data-kpi-card="po" role="button" tabindex="0" aria-haspopup="dialog"><div class="dashboard-kpi-value-row"><span class="dashboard-kpi-icon kpi-purple" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21V4l14-2v19M8 8h2m4-1h2m-8 5h2m4-1h2M8 17h2m4-1h2"/></svg></span><strong data-kpi-value="po">—</strong></div><p>PO Records</p></article>
                 </section>
+                <dialog class="dashboard-kpi-dialog" data-kpi-dialog aria-labelledby="kpiDialogTitle"><div class="dashboard-kpi-dialog-head"><h2 id="kpiDialogTitle"><span class="dashboard-kpi-dialog-station" data-kpi-dialog-station hidden><select data-kpi-filter="station" data-kpi-station-trigger aria-label="Police station" hidden></select><span data-kpi-station-static hidden></span><span aria-hidden="true"> · </span></span><span data-kpi-dialog-title>KPI details</span><span class="dashboard-kpi-dialog-year" data-filter-group="total">of <select data-kpi-filter="totalYear" aria-label="Total FIR registration year"></select></span><span class="dashboard-kpi-dialog-year" data-filter-group="active">of <select data-kpi-filter="activeYear" aria-label="Active cases registration year"></select></span></h2><button type="button" data-kpi-close aria-label="Close details">×</button></div><div data-kpi-dialog-body><div data-kpi-dialog-copy></div><div class="dashboard-kpi-dialog-filters"><label data-filter-group="disposed">Year basis<select data-kpi-filter="disposedBasis" aria-label="Disposed count year basis"><option value="disposal">Disposal year</option><option value="registration">Registration year</option></select></label><label data-filter-group="disposed">Year<select data-kpi-filter="disposedYear" aria-label="Disposed proceedings year"></select></label><label data-filter-group="po">Declaration year<select data-kpi-filter="poYear" aria-label="Proclaimed offender declaration year"></select></label></div></div></dialog>
                 <div class="dashboard-grid">
                     <section class="panel panel-trend">
                         <div class="panel-heading">
@@ -182,7 +160,7 @@
                                 <div class="mini-icon">☑</div>
                                 <h2>Tasks</h2>
                             </div>
-                            <button type="button" class="task-add-button" id="addTaskButton">＋ Add</button>
+                            <button type="button" class="task-add-button" id="addTaskButton">+ Add</button>
                         </div>
                         <p class="task-scope-note">Saved in this browser. No automatic alerts.</p>
                         <div id="taskPreview"><p class="empty">No tasks yet. Add a task to track a follow-up.</p></div>
@@ -211,6 +189,7 @@
         <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     <script type="module" src="../assets/js/shared-layout.js"></script>
     <script type="module" src="../assets/js/dashboard.js"></script>
+    <script type="module" src="../assets/js/dashboard-kpi-ui.js"></script>
     <script type="module" src="../assets/js/pwa.js"></script>
 </body>
 

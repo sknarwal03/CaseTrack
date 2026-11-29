@@ -3,6 +3,7 @@ import {
     doc,
     getDoc,
     getDocs,
+    onSnapshot,
     query,
     where
 } from 'firebase/firestore';
@@ -186,14 +187,146 @@ export async function loadDashboardCaseData(db, { onStationNames } = {}) {
         onStationNames?.(stationNames);
         return {
             records: await loadStationScopedCaseRecords(db, context),
-            stationNames
+            stationNames,
+            stations: context.stations,
+            stationIds: context.stationIds,
+            role: context.role.role
         };
     }
 
     const records = await loadCaseRecords(db);
     // Legacy records do not carry an authorized station-name mapping. Do not
     // infer a display name from case fields that may contain an internal ID.
-    return { records, stationNames: [] };
+    return { records, stationNames: [], stations: [], stationIds: [], role: '' };
+}
+
+export function subscribeDashboardCaseData(db, { onData, onError, onStationNames } = {}) {
+    let cancelled = false;
+    const unsubscribers = new Set();
+    const stop = () => {
+        cancelled = true;
+        unsubscribers.forEach(unsubscribe => unsubscribe());
+        unsubscribers.clear();
+    };
+
+    const listen = (source, next, error) => {
+        const unsubscribe = onSnapshot(source, next, error);
+        unsubscribers.add(unsubscribe);
+        return unsubscribe;
+    };
+
+    void (async () => {
+        const scoped = usesStationScopedAccess(db);
+        const context = scoped ? await getCaseAccessContext(db) : null;
+        if (cancelled) return;
+        const stationIds = context ? [...new Set(context.stationIds)] : [];
+        const stations = context?.stations || [];
+        const stationNames = stations.filter(station => {
+            const name = String(station.name || '').trim();
+            const id = String(station.id || '').trim();
+            return name && id && name.toLocaleLowerCase() !== id.toLocaleLowerCase();
+        }).map(station => String(station.name).trim());
+        onStationNames?.(stationNames);
+
+        if (!scoped) {
+            const data = { masters: null, linked: null, legacy: null };
+            const publish = () => {
+                if (cancelled || !data.masters || !data.linked || !data.legacy) return;
+                onData?.({
+                    records: mergeCaseRecords(data.masters.docs, data.linked.docs, data.legacy.docs),
+                    stations: [], stationIds: [], stationNames: [], role: '', fromCache: false
+                });
+            };
+            const failure = error => { if (!cancelled) onError?.(error); };
+            listen(collection(db, FIR_MASTERS_COLLECTION), snapshot => { data.masters = snapshot; publish(); }, failure);
+            listen(collection(db, LINKED_CASES_COLLECTION), snapshot => { data.linked = snapshot; publish(); }, failure);
+            listen(collection(db, LEGACY_CASES_COLLECTION), snapshot => { data.legacy = snapshot; publish(); }, failure);
+            return;
+        }
+
+        if (!stationIds.length) {
+            onData?.({ records: [], stations, stationIds, stationNames, role: context.role.role, fromCache: false });
+            return;
+        }
+
+        const mastersByStation = new Map(stationIds.map(id => [id, []]));
+        const legacyByStation = new Map(stationIds.map(id => [id, []]));
+        const masterReady = new Set();
+        const legacyReady = new Set();
+        const linkedByKey = new Map();
+        const linkedReady = new Set();
+        const cacheStates = new Map();
+        const setCacheState = (key, snapshot) => cacheStates.set(key, Boolean(snapshot.metadata.fromCache));
+        let publishing = false;
+
+        const publish = () => {
+            if (cancelled || publishing || stationIds.some(id => !masterReady.has(id) || !legacyReady.has(id))) return;
+            if ([...linkedByKey.keys()].some(key => !linkedReady.has(key))) return;
+            publishing = true;
+            const masterDocs = stationIds.flatMap(id => mastersByStation.get(id));
+            const legacyDocs = stationIds.flatMap(id => legacyByStation.get(id));
+            const linkedDocs = [...linkedByKey.values()].flatMap(value => value.docs || []);
+            const byPath = docs => [...new Map(docs.map(item => [item.ref.path, item])).values()];
+            onData?.({
+                records: mergeCaseRecords(byPath(masterDocs), byPath(linkedDocs), byPath(legacyDocs)),
+                stations, stationIds, stationNames, role: context.role.role, fromCache: [...cacheStates.values()].some(Boolean)
+            });
+            publishing = false;
+        };
+
+        const syncLinkedListeners = () => {
+            const wanted = new Map();
+            stationIds.forEach(stationId => (mastersByStation.get(stationId) || []).forEach(master => {
+                wanted.set(`${stationId}:${master.id}`, { stationId, masterId: master.id });
+            }));
+            for (const [key, value] of linkedByKey) {
+                if (!wanted.has(key)) {
+                    value.unsubscribe();
+                    unsubscribers.delete(value.unsubscribe);
+                    linkedByKey.delete(key);
+                    linkedReady.delete(key);
+                    cacheStates.delete(`linked:${key}`);
+                }
+            }
+            wanted.forEach(({ stationId, masterId }, key) => {
+                if (linkedByKey.has(key)) return;
+                const entry = { docs: [], unsubscribe: null };
+                linkedByKey.set(key, entry);
+                linkedReady.delete(key);
+                entry.unsubscribe = listen(query(
+                    collection(db, LINKED_CASES_COLLECTION),
+                    where('policeStationId', '==', stationId),
+                    where('firMasterId', '==', masterId)
+                ), snapshot => {
+                    if (cancelled || linkedByKey.get(key) !== entry) return;
+                    entry.docs = snapshot.docs;
+                    setCacheState(`linked:${key}`, snapshot);
+                    linkedReady.add(key);
+                    publish();
+                }, error => { if (!cancelled) onError?.(error); });
+            });
+            publish();
+        };
+
+        stationIds.forEach(stationId => {
+            listen(query(collection(db, FIR_MASTERS_COLLECTION), where('policeStationId', '==', stationId)), snapshot => {
+                if (cancelled) return;
+                mastersByStation.set(stationId, snapshot.docs);
+                masterReady.add(stationId);
+                setCacheState(`master:${stationId}`, snapshot);
+                syncLinkedListeners();
+            }, error => { if (!cancelled) onError?.(error); });
+            listen(query(collection(db, LEGACY_CASES_COLLECTION), where('policeStationId', '==', stationId)), snapshot => {
+                if (cancelled) return;
+                legacyByStation.set(stationId, snapshot.docs);
+                legacyReady.add(stationId);
+                setCacheState(`legacy:${stationId}`, snapshot);
+                publish();
+            }, error => { if (!cancelled) onError?.(error); });
+        });
+    })().catch(error => { if (!cancelled) onError?.(error); });
+
+    return stop;
 }
 
 async function loadStationScopedCaseRecords(db, context = null) {

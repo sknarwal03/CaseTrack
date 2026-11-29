@@ -7,6 +7,7 @@
     <meta name="description" content="CaseTrack Investigating Officer Register">
     <title>CaseTrack | Manage IO</title>
     <link rel="stylesheet" href="../assets/css/dashboard.css">
+    <script>try { if (localStorage.getItem("caseTrackTheme") === "light") document.documentElement.classList.add("theme-light"); } catch {}</script>
     <link rel="stylesheet" href="../assets/css/shared.css">
     <link rel="stylesheet" href="../assets/css/all-judges.css">
     <link rel="stylesheet" href="../assets/css/manage-io.css">
@@ -29,6 +30,9 @@
                             <p>Maintain investigating officer records.</p>
                         </div>
                     </header>
+                    <label class="io-station-filter" for="ioStationFilter">Police station
+                        <select id="ioStationFilter" aria-label="Filter IOs by police station"></select>
+                    </label>
                     <div class="judges-status" id="ioStatus" role="status" aria-live="polite"></div>
                     <div class="judges-list io-list" id="ioList" aria-live="polite"></div>
                     <button class="judges-fab" type="button" id="addIoButton" aria-label="Add IO"

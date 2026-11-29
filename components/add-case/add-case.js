@@ -1,5 +1,5 @@
 import { db, auth } from '@config/firebase-config.js';
-import { collection, updateDoc, deleteDoc, doc, deleteField, getDoc, getDocs, onSnapshot, query, runTransaction, serverTimestamp, Timestamp, where, writeBatch } from 'firebase/firestore';
+import { collection, updateDoc, doc, deleteField, getDoc, getDocs, onSnapshot, query, runTransaction, serverTimestamp, Timestamp, where, writeBatch } from 'firebase/firestore';
 import { latestChargeDate, latestTrialStage } from '../../assets/js/charge-date.js';
 import { normalizeTrialStage, populateTrialStageSelect, setTrialStageSelectValue } from '../../assets/js/trial-stages.js';
 import { openIoDialog } from '../../assets/js/io-dialog.js';
@@ -1381,7 +1381,23 @@ function subscribeCaseIOs(caseItem, loadId) {
     caseIoSelect.options[0].disabled = true;
     ioSelectStatus.textContent = 'Loading investigating officers…';
     caseIoRecords = new Map();
-    stopIoListener = onSnapshot(collection(db, 'investigatingOfficers'), snapshot => {
+    const stationId = String(caseItem?.policeStationId || selectedFirMasterData?.policeStationId
+        || document.getElementById('policeStationId')?.value || '').trim();
+    if (!stationId) {
+        const savedIo = caseIoSnapshot(caseItem || {});
+        caseIoSelect.replaceChildren(new Option('Station required to load IOs', '', true, true));
+        caseIoSelect.options[0].disabled = true;
+        if (savedIo.ioName || savedIo.ioId) {
+            caseIoSelect.add(new Option(`Saved case IO: ${formatCaseIo(savedIo) || 'unavailable'}`, '__legacy__'));
+            caseIoSelect.value = '__legacy__';
+            applyCaseIoSnapshot(savedIo, savedIo.ioId);
+        }
+        caseIoSelect.disabled = false;
+        ioSelectStatus.textContent = 'Choose or verify the FIR station before loading its IO directory.';
+        syncUcrIoControls();
+        return;
+    }
+    stopIoListener = onSnapshot(query(collection(db, 'investigatingOfficers'), where('policeStationId', '==', stationId)), snapshot => {
         if (loadId !== ioLoadSequence) return;
         caseIoRecords = new Map(snapshot.docs.map(officerDocument => [
             officerDocument.id,
@@ -1436,6 +1452,8 @@ function openCaseIoDialog(officer = null) {
     openIoDialog({
         officer,
         caseModal: true,
+        policeStationId: String(officer?.policeStationId || selectedFirMasterData?.policeStationId
+            || document.getElementById('policeStationId')?.value || '').trim(),
         getOfficers: () => [...caseIoRecords.values()],
         onSaved: ({ mode, id, data }) => {
             caseIoRecords.set(id, { ...caseIoRecords.get(id), id, ...data });
@@ -2298,7 +2316,7 @@ function renderCaseRecordList() {
             : 'Case Record Details';
     }
     const removeActiveButton = document.getElementById('removeActiveCaseRecord');
-    if (removeActiveButton) removeActiveButton.hidden = !activeDraft;
+    if (removeActiveButton) removeActiveButton.hidden = !activeDraft || Boolean(activeDraft.id);
     const commitButton = document.getElementById('commitToSessions');
     if (commitButton) {
         commitButton.hidden = !activeDraft || activeDraft.type !== 'lower' || !activeDraft.id
@@ -2310,75 +2328,14 @@ function renderCaseRecordList() {
 async function removeCaseRecord(index) {
     const draft = caseRecordDrafts[index];
     if (!draft) return;
-    if (activeCaseRecordIndex === index) captureActiveCaseRecord();
     if (draft.id) {
-        const confirmed = window.confirm(`Remove this ${caseRecordLabels[draft.type] || 'case record'}? Only this proceeding will be deleted; its linked FIR Master and other proceedings will remain.`);
-        if (!confirmed) return;
-        caseRecordLoadSequence += 1;
-        const removeButton = document.getElementById('removeActiveCaseRecord');
-        if (removeButton) removeButton.disabled = true;
-        try {
-            const recordStationId = draft.policeStationId || selectedFirMasterData?.policeStationId || '';
-            const recordStationName = String(draft.policeStation || selectedFirMasterData?.policeStation || '').trim();
-            const assignedStation = await getAssignedPoliceStation(recordStationId);
-            if (recordStationId
-                ? recordStationId !== assignedStation.policeStationId
-                : recordStationName.toLocaleLowerCase() !== assignedStation.policeStation.toLocaleLowerCase()) {
-                throw new Error('This proceeding is not assigned to your police station. Contact the administrator before removing it.');
-            }
-            const counterpartId = draft.successorCaseId || draft.predecessorCaseId;
-            if (counterpartId) {
-                const linkedRecords = await loadRecordsForFir(db, selectedFirMasterId || draft.firMasterId || draft.firId);
-                const counterpart = linkedRecords.find(record => record.id === counterpartId);
-                if (counterpart) {
-                    await updateDoc(doc(db, counterpart._collectionName || LINKED_CASES_COLLECTION, counterpart.id), {
-                        ...(draft.successorCaseId ? { predecessorCaseId: '' } : { successorCaseId: '' }),
-                        updatedAt: serverTimestamp()
-                    });
-                    const counterpartDraft = caseRecordDrafts.find(record => record.id === counterpart.id);
-                    if (counterpartDraft) {
-                        if (draft.successorCaseId) counterpartDraft.predecessorCaseId = '';
-                        else counterpartDraft.successorCaseId = '';
-                    }
-                }
-            }
-            await deleteDoc(doc(db, draft.collectionName || 'cases', draft.id));
-        } catch (error) {
-            console.error('Could not remove case record:', error);
-            if (caseRecordStatus) caseRecordStatus.textContent = error?.message || 'Could not remove the saved record. Please try again.';
-            renderCaseRecordList();
-            return;
-        }
-        try {
-            const saved = localStorage.getItem(HEARING_RECORD_STORAGE_KEY);
-            const allCases = saved ? JSON.parse(saved) : {};
-            if (!allCases || typeof allCases !== 'object' || Array.isArray(allCases)) {
-                throw new Error('Saved hearing records have an invalid format.');
-            }
-            delete allCases[draft.id];
-            localStorage.setItem(HEARING_RECORD_STORAGE_KEY, JSON.stringify(allCases));
-        } catch (error) {
-            console.error('Could not remove deleted case hearing records from local storage:', error);
-            if (caseRecordStatus) caseRecordStatus.textContent = 'Record removed, but old hearing data could not be cleaned up from this browser.';
-        }
+        if (caseRecordStatus) caseRecordStatus.textContent = 'Saved proceedings cannot be deleted or detached until the approved archive workflow is available.';
+        return;
     }
-
+    if (activeCaseRecordIndex === index) captureActiveCaseRecord();
     caseRecordDrafts.splice(index, 1);
     linkedFirStatusRecords = linkedFirStatusRecords.filter(record => record.id !== draft.id);
-    if (draft.id && selectedFirMasterId) {
-        try {
-            const remainingRecords = await loadRecordsForFir(db, selectedFirMasterId);
-            linkedFirStatusRecords = remainingRecords;
-            const status = deriveFirStatus(selectedFirMasterData || {}, remainingRecords);
-            await updateDoc(doc(db, 'firMasters', selectedFirMasterId), { firStatus: status, updatedAt: serverTimestamp() });
-            selectedFirMasterData = { ...selectedFirMasterData, firStatus: status };
-        } catch (error) {
-            console.error('Could not refresh FIR status after proceeding deletion:', error);
-            if (caseRecordStatus) caseRecordStatus.textContent = 'Proceeding removed, but FIR Status could not be refreshed. Retry saving or ask an administrator to review it.';
-        }
-    }
     refreshDerivedFirStatus();
-    if (draft.id) window.dispatchEvent(new CustomEvent('caseAdded'));
     if (caseRecordDrafts.length === 0) {
         activeCaseRecordIndex = -1;
         if (caseRecordDetails) caseRecordDetails.hidden = true;
@@ -2596,7 +2553,7 @@ document.querySelectorAll('[data-add-case-record]').forEach(button => {
 function setFirMasterEditingMode(editing) {
     if (editing && caseRecordDetails) caseRecordDetails.hidden = true;
     const deleteButton = document.getElementById('deleteFirMaster');
-    if (deleteButton) deleteButton.hidden = !editing;
+    if (deleteButton) deleteButton.hidden = true;
 }
 
 function setFirMasterFieldsLocked(locked) {
@@ -2612,105 +2569,14 @@ function setFirMasterFieldsLocked(locked) {
 }
 
 async function linkLegacyFirGroup(group, existingMaster = null) {
-    const description = group.records.map(record =>
-        `${record.courtType || 'Court'} ${record.regNo || record.courtNumber || ''} (${record.status || 'status unknown'})`
-    ).join('\n');
-    const confirmed = window.confirm(
-        `Verify this legacy FIR before linking ${group.records.length} existing record(s):\n\n`
-        + `FIR ${group.firNo}/${group.firYear} · ${group.policeStation}\n${description}\n\n`
-        + 'This adds a FIR Master link and preserves every existing document ID and hearing history.'
-    );
-    if (!confirmed) return null;
-    let firMasterId = existingMaster?.id || '';
-    if (!firMasterId) {
-        firMasterId = await saveFirMaster(db, { ...group, firStatus: deriveFirStatus(group, group.records) }, '', { allowLegacyMatch: true });
-    }
-    const masterFields = existingMaster || group;
-    const initialStatus = deriveFirStatus(existingMaster || group, group.records);
-    for (let start = 0; start < group.records.length; start += 450) {
-        const batch = writeBatch(db);
-        group.records.slice(start, start + 450).forEach(record => {
-            batch.update(doc(db, 'cases', record.id), {
-                firMasterId,
-                fileNo: group.fileNo,
-                firNo: masterFields.firNo || record.firNo || '',
-                firYear: masterFields.firYear || record.firYear || '',
-                firDate: masterFields.firDate || record.firDate || '',
-                policeStation: masterFields.policeStation || record.policeStation || '',
-                policeStationId: masterFields.policeStationId || group.policeStationId || record.policeStationId || '',
-                underSection: masterFields.underSection || record.underSection || '',
-                crimeHead: masterFields.crimeHead || record.crimeHead || '',
-                incidentDate: masterFields.incidentDate || record.incidentDate || '',
-                incidentPlace: masterFields.incidentPlace || record.incidentPlace || '',
-                beatDetails: masterFields.beatDetails || record.beatDetails || '',
-                complainantName: masterFields.complainantName || record.complainantName || '',
-                complainantFatherName: masterFields.complainantFatherName || record.complainantFatherName || '',
-                complainantMobile: masterFields.complainantMobile || record.complainantMobile || '',
-                complainantAddress: masterFields.complainantAddress || record.complainantAddress || '',
-                legacyFirId: group.legacyFirId || record.firId || '',
-                firId: firMasterId,
-                firStatus: initialStatus,
-                updatedAt: serverTimestamp()
-            });
-        });
-        await batch.commit();
-    }
-    const linkedRecords = await loadRecordsForFir(db, firMasterId);
-    const status = deriveFirStatus(existingMaster || group, linkedRecords);
-    await updateDoc(doc(db, 'firMasters', firMasterId), {
-        fileNo: group.fileNo,
-        firStatus: status,
-        updatedAt: serverTimestamp()
-    });
-    for (let start = 0; start < group.records.length; start += 450) {
-        const batch = writeBatch(db);
-        group.records.slice(start, start + 450).forEach(record => {
-            batch.update(doc(db, 'cases', record.id), { firStatus: status, updatedAt: serverTimestamp() });
-        });
-        await batch.commit();
-    }
-    window.dispatchEvent(new CustomEvent('caseAdded'));
-    return {
-        ...(existingMaster || group),
-        id: firMasterId,
-        fileNo: group.fileNo,
-        firStatus: status
-    };
+    void group;
+    void existingMaster;
+    if (caseRecordStatus) caseRecordStatus.textContent = 'FIR migration is temporarily disabled. An Admin must use the approved preview and confirmation workflow.';
+    return null;
 }
 
 document.getElementById('removeActiveCaseRecord')?.addEventListener('click', () => {
     if (activeCaseRecordIndex >= 0) void removeCaseRecord(activeCaseRecordIndex);
-});
-
-document.getElementById('deleteFirMaster')?.addEventListener('click', async event => {
-    if (!editingFirMaster || !selectedFirMasterId) return;
-    const button = event.currentTarget;
-    button.disabled = true;
-    try {
-        const linkedRecords = await loadRecordsForFir(db, selectedFirMasterId);
-        if (linkedRecords.length) {
-            if (caseRecordStatus) caseRecordStatus.textContent = 'This FIR Master has linked court proceedings or a UCR report. Remove those records before deleting the master.';
-            return;
-        }
-        const firNo = String(selectedFirMasterData?.firNo || document.getElementById('firno')?.value || '—');
-        const firYear = String(selectedFirMasterData?.firYear || document.getElementById('firyear')?.value || '—');
-        const station = String(selectedFirMasterData?.policeStation || document.getElementById('policestation')?.value || '—');
-        if (!window.confirm(`Delete this FIR Master?\n\nFIR Number: ${firNo}\nFIR Year: ${firYear}\nPolice Station: ${station}\n\nThis action cannot be undone.`)) return;
-        const assignedStation = await getAssignedPoliceStation(selectedFirMasterData?.policeStationId || '');
-        if (selectedFirMasterData?.policeStationId
-            ? selectedFirMasterData.policeStationId !== assignedStation.policeStationId
-            : station.trim().toLocaleLowerCase() !== assignedStation.policeStation.toLocaleLowerCase()) {
-            throw new Error('This FIR Master is not assigned to your police station. Contact the administrator before deleting it.');
-        }
-        await deleteDoc(doc(db, 'firMasters', selectedFirMasterId));
-        window.dispatchEvent(new CustomEvent('caseAdded'));
-        closeModal();
-    } catch (error) {
-        console.error('Could not delete FIR Master:', error);
-        if (caseRecordStatus) caseRecordStatus.textContent = error?.message || 'The FIR Master could not be deleted. Check your access and try again.';
-    } finally {
-        button.disabled = false;
-    }
 });
 
 document.getElementById('commitToSessions')?.addEventListener('click', () => {
@@ -2926,6 +2792,7 @@ window.openAddCaseModal = (caseItem = null, options = {}) => {
     if (policeStationInput && !caseItem) policeStationInput.value = 'OSM';
     void preparePoliceStationSelector(caseItem).then(() => {
         if (stationLoadId !== policeStationLoadSequence || !modal.classList.contains('show')) return;
+        subscribeCaseIOs(caseItem, ioLoadId);
     }).catch(error => {
         if (stationLoadId !== policeStationLoadSequence || !modal.classList.contains('show')) return;
         if (caseRecordStatus) caseRecordStatus.textContent = error.message;
@@ -3828,24 +3695,11 @@ form?.addEventListener('submit', async e => {
                 const firStatus = deriveFirStatus(masterData, linkedRecords);
                 const firStatusField = document.getElementById('fir_Status');
                 if (firStatusField) {
-                    const statusLabels = { UI: 'Under Investigation', UT: 'Under Trial', Disposed: 'Disposed', UCR: 'Untraced', Cancelled: 'Cancelled' };
-                    firStatusField.value = statusLabels[firStatus] || statusLabels.UI;
+                    const statusLabels = { UI: 'Under Investigation', UT: 'Under Trial', Disposed: 'Disposed', UCR: 'Untraced', Cancelled: 'Cancelled', Unresolved: 'Status needs review' };
+                    firStatusField.value = statusLabels[firStatus] || 'Status needs review';
                 }
-                const savedFirStatus = String(masterData.firStatus || masterData.status || '').trim();
-                if (firMasterId && !isEditingLegacyRecord && savedFirStatus !== firStatus) {
-                    await saveFirMaster(db, {
-                        ...masterData,
-                        fileNo: String(rawData.fileNo || '').trim(),
-                        policeStationId: assignedStation.policeStationId,
-                        firStatus
-                    }, firMasterId);
-                } else if (isEditingLegacyRecord) {
-                    const legacyRecords = linkedRecords.filter(item => item._collectionName === 'cases');
-                    await Promise.all(legacyRecords.map(item => updateDoc(doc(db, 'cases', item.id), {
-                        firStatus,
-                        updatedAt: serverTimestamp()
-                    })));
-                }
+                // The editor may show a local derived status, but only the
+                // trusted aggregate service may persist the FIR Master cache.
             } catch (error) {
                 statusRefreshFailure = error;
             }

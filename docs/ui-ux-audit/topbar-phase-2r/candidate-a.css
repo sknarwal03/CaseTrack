@@ -1,0 +1,13 @@
+/* Preview only; applied to the existing surface in an isolated browser session. */
+body[data-page] .topbar {
+  background-color: transparent !important;
+  background-image: radial-gradient(ellipse 38% 100% at 4% -28%, rgba(230,255,255,0.22), transparent 72%), radial-gradient(ellipse 30% 80% at 98% 120%, rgba(70,205,196,0.12), transparent 72%), linear-gradient(115deg, rgba(20,53,78,.43), rgba(8,40,54,.34) 56%, rgba(4,54,53,.42)) !important;
+  border: 1px solid rgba(187,232,238,0.18) !important;
+  box-shadow: inset 1px 1px 0 rgba(242,255,255,0.22), inset -1px -2px 4px rgba(41,193,195,0.12), inset 0 -1px 0 rgba(186,250,247,0.18), 1px 2px 3px rgba(0,15,29,0.12), 3px 5px 13px rgba(0,18,30,0.12), 0 12px 28px rgba(8,34,49,.10) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(135%); backdrop-filter: blur(16px) saturate(135%);
+}
+body.light-theme[data-page] .topbar {
+  background-image: radial-gradient(ellipse 38% 100% at 4% -28%, rgba(255,255,255,0.42000000000000004), transparent 72%), radial-gradient(ellipse 30% 80% at 98% 120%, rgba(107,207,196,0.12), transparent 72%), linear-gradient(115deg, rgba(206,229,241,.42), rgba(220,239,244,.30) 55%, rgba(190,231,226,.38)) !important;
+  border-color: rgba(255,255,255,0.38) !important;
+  box-shadow: inset 1px 1px 0 rgba(255,255,255,0.52), inset -1px -2px 4px rgba(89,176,184,0.12), inset 0 -1px 0 rgba(255,255,255,0.18), 1px 2px 3px rgba(43,75,98,0.12), 3px 5px 13px rgba(64,99,120,0.12), 0 12px 28px rgba(73,107,128,.10) !important;
+}

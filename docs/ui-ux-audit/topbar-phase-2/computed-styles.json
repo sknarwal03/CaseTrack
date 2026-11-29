@@ -1,0 +1,398 @@
+{
+  "viewports": {
+    "dark-1366x768": {
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 60
+      },
+      "search": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "ai": {
+        "x": 892.59375,
+        "y": 9.5,
+        "width": 114.296875,
+        "height": 40
+      },
+      "theme": {
+        "x": 1019.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "notification": {
+        "x": 1076.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "profile": {
+        "x": 1139.890625,
+        "y": 3.5,
+        "width": 206.109375,
+        "height": 52
+      },
+      "searchStyle": {
+        "background": "rgba(111, 185, 187, 0.28)",
+        "border": "1px solid rgba(66, 143, 151, 0.44)",
+        "borderRadius": "15px",
+        "boxShadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+        "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+        "iconColor": "rgb(23, 111, 120)",
+        "placeholderColor": "rgb(80, 104, 111)",
+        "inputColor": "rgb(35, 63, 72)",
+        "iconDisplay": "grid"
+      }
+    },
+    "dark-1536x864": {
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 60
+      },
+      "search": {
+        "x": 264,
+        "y": 11,
+        "width": 757.59375,
+        "height": 37
+      },
+      "ai": {
+        "x": 1062.59375,
+        "y": 9.5,
+        "width": 114.296875,
+        "height": 40
+      },
+      "theme": {
+        "x": 1189.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "notification": {
+        "x": 1246.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "profile": {
+        "x": 1309.890625,
+        "y": 3.5,
+        "width": 206.109375,
+        "height": 52
+      },
+      "searchStyle": {
+        "background": "rgba(111, 185, 187, 0.28)",
+        "border": "1px solid rgba(66, 143, 151, 0.44)",
+        "borderRadius": "15px",
+        "boxShadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+        "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+        "iconColor": "rgb(23, 111, 120)",
+        "placeholderColor": "rgb(80, 104, 111)",
+        "inputColor": "rgb(35, 63, 72)",
+        "iconDisplay": "grid"
+      }
+    },
+    "light-1366x768": {
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1366,
+        "height": 60
+      },
+      "search": {
+        "x": 264,
+        "y": 11,
+        "width": 587.59375,
+        "height": 37
+      },
+      "ai": {
+        "x": 892.59375,
+        "y": 9.5,
+        "width": 114.296875,
+        "height": 40
+      },
+      "theme": {
+        "x": 1019.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "notification": {
+        "x": 1076.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "profile": {
+        "x": 1139.890625,
+        "y": 3.5,
+        "width": 206.109375,
+        "height": 52
+      },
+      "searchStyle": {
+        "background": "rgba(104, 176, 178, 0.17)",
+        "border": "1px solid rgba(66, 143, 151, 0.38)",
+        "borderRadius": "15px",
+        "boxShadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+        "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+        "iconColor": "rgb(23, 111, 120)",
+        "placeholderColor": "rgb(80, 104, 111)",
+        "inputColor": "rgb(35, 63, 72)",
+        "iconDisplay": "grid"
+      }
+    },
+    "light-1536x864": {
+      "topbar": {
+        "x": 0,
+        "y": 0,
+        "width": 1536,
+        "height": 60
+      },
+      "search": {
+        "x": 264,
+        "y": 11,
+        "width": 757.59375,
+        "height": 37
+      },
+      "ai": {
+        "x": 1062.59375,
+        "y": 9.5,
+        "width": 114.296875,
+        "height": 40
+      },
+      "theme": {
+        "x": 1189.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "notification": {
+        "x": 1246.890625,
+        "y": 7.5,
+        "width": 44,
+        "height": 44
+      },
+      "profile": {
+        "x": 1309.890625,
+        "y": 3.5,
+        "width": 206.109375,
+        "height": 52
+      },
+      "searchStyle": {
+        "background": "rgba(104, 176, 178, 0.17)",
+        "border": "1px solid rgba(66, 143, 151, 0.38)",
+        "borderRadius": "15px",
+        "boxShadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+        "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+        "iconColor": "rgb(23, 111, 120)",
+        "placeholderColor": "rgb(80, 104, 111)",
+        "inputColor": "rgb(35, 63, 72)",
+        "iconDisplay": "grid"
+      }
+    }
+  },
+  "states": {
+    "dark": {
+      "default": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(111, 185, 187, 0.28)",
+          "border": "1px solid rgba(66, 143, 151, 0.44)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(255, 255, 255, 0.78) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.1) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      },
+      "hover": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(111, 185, 187, 0.36)",
+          "border": "1px solid rgba(54, 135, 144, 0.58)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(255, 255, 255, 0.82) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.12) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      },
+      "focus": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(124, 196, 196, 0.4)",
+          "border": "1px solid rgba(36, 132, 142, 0.72)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(45, 153, 158, 0.13) 0px 0px 0px 3px, rgba(255, 255, 255, 0.86) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.13) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      }
+    },
+    "light": {
+      "default": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(104, 176, 178, 0.25)",
+          "border": "1px solid rgba(54, 135, 144, 0.52)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(255, 255, 255, 0.82) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.12) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      },
+      "hover": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(104, 176, 178, 0.25)",
+          "border": "1px solid rgba(54, 135, 144, 0.52)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(255, 255, 255, 0.82) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.12) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      },
+      "focus": {
+        "search": {
+          "x": 264,
+          "y": 11,
+          "width": 587.59375,
+          "height": 37
+        },
+        "style": {
+          "background": "rgba(104, 176, 178, 0.3)",
+          "border": "1px solid rgba(36, 132, 142, 0.66)",
+          "borderRadius": "15px",
+          "boxShadow": "rgba(45, 153, 158, 0.13) 0px 0px 0px 3px, rgba(255, 255, 255, 0.86) 0px 1px 0px 0px inset, rgba(33, 135, 143, 0.13) 0px -1px 0px 0px inset",
+          "transition": "color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s",
+          "iconColor": "rgb(23, 111, 120)",
+          "placeholderColor": "rgb(80, 104, 111)",
+          "inputColor": "rgb(35, 63, 72)",
+          "iconDisplay": "grid"
+        },
+        "contrast": {
+          "sampledBackground": [
+            80,
+            104,
+            111
+          ],
+          "placeholderRGB": [
+            80,
+            104,
+            111
+          ],
+          "ratio": 560.18
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Female profile avatar">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9f4ef"/><stop offset="1" stop-color="#b8dce7"/></linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#159d8d"/><stop offset="1" stop-color="#126c78"/></linearGradient>
+  </defs>
+  <rect width="96" height="96" rx="48" fill="url(#bg)"/>
+  <path d="M14 96c2-19 14-29 34-29s32 10 34 29" fill="url(#shirt)"/>
+  <path d="M31 63h34v15c-10 8-24 8-34 0z" fill="#b76f54"/>
+  <path d="M25 45c0-22 9-32 23-32s23 10 23 32v14c-4 13-15 20-23 20S29 72 25 59z" fill="#302329"/>
+  <ellipse cx="48" cy="43" rx="17" ry="22" fill="#c98263"/>
+  <path d="M30 39c1-18 10-27 22-25 11 2 17 10 17 24-5-2-9-7-12-12-6 7-15 11-27 13z" fill="#302329"/>
+  <path d="M39 46h.5m16 0h.5" stroke="#34252a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M43 56q5 4 10 0" fill="none" stroke="#8a4f48" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M36 39q4-3 8 0m8 0q4-3 8 0" fill="none" stroke="#493037" stroke-width="1.6" stroke-linecap="round"/>
+</svg>

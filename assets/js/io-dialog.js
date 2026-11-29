@@ -47,9 +47,12 @@ function matchesOfficer(data, officer) {
 
 async function getLinkedCases(officer) {
     const records = await loadCaseRecords(db);
+    const stationId = officer.policeStationId || session.policeStationId || '';
+    if (!stationId) return [];
     return records.filter(record => {
         if (!['cases', 'linkedCases'].includes(record._collectionName)) return false;
         const data = record;
+        if (data.policeStationId !== stationId) return false;
         return data.ioId === officer.id || (!data.ioId && matchesOfficer(data, officer));
     });
 }
@@ -155,6 +158,7 @@ async function handleSubmit(event) {
     const { form, saveButton, deleteButton, dialog } = elements;
     if (!form.reportValidity()) return;
     const data = {
+        policeStationId: String(form.elements.namedItem('policeStationId')?.value || '').trim(),
         ioRank: String(form.elements.namedItem('ioRank').value).trim(),
         ioName: String(form.elements.namedItem('ioName').value).trim(),
         ioBeltno: String(form.elements.namedItem('ioBeltno').value).trim(),
@@ -162,7 +166,10 @@ async function handleSubmit(event) {
         active: form.elements.namedItem('active').checked
     };
     const editingId = form.dataset.editId || '';
-    if (!data.ioName) return;
+    if (!data.ioName || !data.policeStationId) {
+        setFormStatus('Choose a police station before saving this IO.', true);
+        return;
+    }
     if (isDuplicate(data, editingId)) {
         setFormStatus('An IO with these same details is already registered.', true);
         return;
@@ -199,6 +206,8 @@ function ensureDialog() {
         title: document.getElementById('ioDialogTitle'),
         status: document.getElementById('ioFormStatus'),
         activeField: document.getElementById('ioActiveField'),
+        stationSelect: document.querySelector('#ioForm select[name="policeStationId"]'),
+        stationField: document.getElementById('ioStationField'),
         saveButton: document.getElementById('saveIoButton'),
         deleteButton: document.getElementById('deleteIoButton')
     };
@@ -229,10 +238,10 @@ function ensureDialog() {
  * @param {(result: {mode: 'add'|'edit', id: string, data: object}) => void} [options.onSaved]
  * @param {(result: {id: string, deactivated: boolean}) => void} [options.onDeleted]
  */
-export function openIoDialog({ officer = null, caseModal = false, getOfficers, onSaved, onDeleted } = {}) {
+export function openIoDialog({ officer = null, caseModal = false, policeStationId = '', getOfficers, onSaved, onDeleted } = {}) {
     const { dialog, form, title, activeField, saveButton, deleteButton } = ensureDialog();
     if (dialog.open) return;
-    session = { getOfficers, onSaved, onDeleted };
+    session = { getOfficers, onSaved, onDeleted, policeStationId: officer?.policeStationId || policeStationId };
 
     dialog.classList.toggle('case-modal-io-dialog', caseModal);
     form.reset();
@@ -241,6 +250,12 @@ export function openIoDialog({ officer = null, caseModal = false, getOfficers, o
     saveButton.textContent = officer ? 'Update IO' : 'Save IO';
     deleteButton.hidden = !officer;
     activeField.hidden = !officer;
+    if (elements.stationSelect) {
+        const stationId = String(officer?.policeStationId || policeStationId || '').trim();
+        elements.stationSelect.replaceChildren(new Option(stationId || 'Select station', stationId));
+        elements.stationSelect.value = stationId;
+        elements.stationField.hidden = true;
+    }
     form.elements.namedItem('ioRank').value = officer?.ioRank || '';
     form.elements.namedItem('ioName').value = officer?.ioName || '';
     form.elements.namedItem('ioBeltno').value = officer?.ioBeltno ?? officer?.beltNo ?? '';

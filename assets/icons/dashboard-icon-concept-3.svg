@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">CaseTrack courthouse dashboard</title>
+  <desc id="desc">A transparent glass dashboard tile with a simple courthouse symbol.</desc>
+  <defs>
+    <linearGradient id="glassPanel" x1="8" y1="7" x2="57" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8FBF5" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#46C1B1" stop-opacity=".07"/>
+    </linearGradient>
+    <linearGradient id="glassEdge" x1="9" y1="8" x2="55" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#79E2D3"/>
+      <stop offset=".55" stop-color="#258E85"/>
+      <stop offset="1" stop-color="#58CABB"/>
+    </linearGradient>
+    <linearGradient id="courtFill" x1="18" y1="21" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#C7FFF3" stop-opacity=".76"/>
+      <stop offset="1" stop-color="#53C9B7" stop-opacity=".42"/>
+    </linearGradient>
+  </defs>
+  <rect x="7.5" y="7.5" width="49" height="49" rx="13" fill="url(#glassPanel)" stroke="url(#glassEdge)" stroke-width="3"/>
+  <path d="M13 13h17" stroke="#F4FFFD" stroke-opacity=".74" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="m32 18 18 9H14l18-9Z" fill="url(#courtFill)" stroke="url(#glassEdge)" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M18 31h28M16 49h32" stroke="url(#glassEdge)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M21 31v17m7-17v17m8-17v17m7-17v17" stroke="#278E84" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M19 51h26" stroke="#C7FFF3" stroke-opacity=".76" stroke-width="1.7" stroke-linecap="round"/>
+</svg>

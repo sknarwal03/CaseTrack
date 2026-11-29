@@ -1,0 +1,68 @@
+{
+  "browser": "Chromium / Playwright",
+  "lightTheme": {
+    "persisted": "light",
+    "reload": {
+      "viewport": [
+        390,
+        844
+      ],
+      "firstPaintAtMs": 1992,
+      "backgroundImageSamples": [
+        "background-light-mobile.webp"
+      ],
+      "backgroundImageRequests": [
+        "background-light-mobile.webp"
+      ],
+      "wrongThemeRequest": false,
+      "result": "PASS"
+    },
+    "navigation": {
+      "page": "cases.html",
+      "storedPreference": "light",
+      "background": "background-light-laptop.webp",
+      "result": "PASS"
+    }
+  },
+  "darkTheme": {
+    "toggle": {
+      "storedPreference": "dark",
+      "rootMarker": false,
+      "bodyThemeClass": false,
+      "background": "background-laptop.webp",
+      "result": "PASS"
+    },
+    "reload": {
+      "storedPreference": "dark",
+      "background": "background-laptop.webp",
+      "result": "PASS"
+    },
+    "navigation": {
+      "page": "dashboard.html",
+      "storedPreference": "dark",
+      "background": "background-laptop.webp",
+      "backgroundImageRequests": [
+        "background-laptop.webp"
+      ],
+      "lightAssetRequested": false,
+      "result": "PASS"
+    }
+  },
+  "pwaProductionPreview": {
+    "origin": "http://127.0.0.1:5186/CaseTrack/",
+    "serviceWorkerScope": "/CaseTrack/",
+    "cacheName": "casetrack-shell-v6",
+    "asset": "background-light-laptop-BEyBdcpe.webp",
+    "mime": "image/webp",
+    "bytes": 30670,
+    "onlineFetchStatus": 200,
+    "cacheMatchStatus": 200,
+    "offlineFetchStatus": 200,
+    "offlineFetchBytes": 30670,
+    "result": "PASS"
+  },
+  "screenshots": {
+    "lightReload": "screenshots/after/390x844-light.png",
+    "darkRegression": "screenshots/after/dark-regression/390x844.png"
+  }
+}

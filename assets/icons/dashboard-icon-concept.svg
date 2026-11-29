@@ -1,0 +1,27 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title desc">
+  <title id="title">Dashboard</title>
+  <desc id="desc">A transparent blue-green glass dashboard grid icon.</desc>
+  <defs>
+    <linearGradient id="glass" x1="8" y1="7" x2="55" y2="58" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9F4E7" stop-opacity=".2"/>
+      <stop offset="1" stop-color="#39BFB3" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#45A99E"/>
+      <stop offset=".52" stop-color="#23877F"/>
+      <stop offset="1" stop-color="#42BFB1"/>
+    </linearGradient>
+  </defs>
+  <g stroke="url(#edge)" stroke-width="3.2" stroke-linejoin="round">
+    <rect x="7.5" y="7.5" width="19" height="19" rx="5" fill="url(#glass)"/>
+    <rect x="30.5" y="7.5" width="26" height="13" rx="4.5" fill="url(#glass)"/>
+    <rect x="30.5" y="25.5" width="26" height="31" rx="5" fill="url(#glass)"/>
+    <rect x="7.5" y="30.5" width="19" height="26" rx="5" fill="url(#glass)"/>
+  </g>
+  <g stroke="#F2FFFC" stroke-linecap="round" stroke-opacity=".58" stroke-width="1.5">
+    <path d="M12 12h8"/>
+    <path d="M35 12h13"/>
+    <path d="M35 30h13"/>
+    <path d="M12 35h8"/>
+  </g>
+</svg>

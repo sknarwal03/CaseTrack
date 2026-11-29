@@ -1,0 +1,2054 @@
+[
+  {
+    "viewport": {
+      "width": 320,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "pictureBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "brandBox": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 6,
+    "brandSearchClearance": 4,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 320,
+      "searchBox": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 360,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "pictureBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "brandBox": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 6,
+    "brandSearchClearance": 4,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 360,
+      "searchBox": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 390,
+      "searchBox": {
+        "x": 106,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 127
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 414,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 414,
+      "searchBox": {
+        "x": 106,
+        "y": 6,
+        "width": 33.89,
+        "height": 43,
+        "right": 139.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 480,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 480,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 95.89,
+        "height": 43,
+        "right": 205.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 560,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 560,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 175.89,
+        "height": 43,
+        "right": 285.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 767,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-icon-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 767,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 382.89,
+        "height": 43,
+        "right": 492.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 768,
+      "searchBox": {
+        "x": 216,
+        "y": 6,
+        "width": 277.89,
+        "height": 43,
+        "right": 493.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 769,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 769,
+      "searchBox": {
+        "x": 216,
+        "y": 6,
+        "width": 278.89,
+        "height": 43,
+        "right": 494.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 820,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 820,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 248.89,
+        "height": 43,
+        "right": 496.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 980,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 980,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 408.89,
+        "height": 43,
+        "right": 656.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1023,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1023,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 451.89,
+        "height": 43,
+        "right": 699.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 10.5,
+      "width": 165,
+      "height": 38,
+      "right": 177
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 10.5,
+      "width": 165,
+      "height": 38,
+      "right": 177
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 87,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1024,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 420.89,
+        "height": 43,
+        "right": 684.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1200,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1200,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 596.89,
+        "height": 43,
+        "right": 860.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1280,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 676.89,
+        "height": 43,
+        "right": 940.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1366,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 762.89,
+        "height": 43,
+        "right": 1026.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1440,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 836.89,
+        "height": 43,
+        "right": 1100.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1536,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1536,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 932.89,
+        "height": 43,
+        "right": 1196.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 768
+    },
+    "theme": "light",
+    "asset": "casetrack-logo-light.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1755,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1920,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.89,
+        "height": 43,
+        "right": 1580.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 320,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "pictureBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "brandBox": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 6,
+    "brandSearchClearance": 4,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 320,
+      "searchBox": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 360,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "pictureBox": {
+      "x": 54,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 86
+    },
+    "brandBox": {
+      "x": 52,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 88
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 6,
+    "brandSearchClearance": 4,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 360,
+      "searchBox": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 390,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 390,
+      "searchBox": {
+        "x": 106,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 127
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 414,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 32,
+      "height": 32,
+      "right": 97
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 36,
+      "height": 55,
+      "right": 99
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 414,
+      "searchBox": {
+        "x": 106,
+        "y": 6,
+        "width": 33.89,
+        "height": 43,
+        "right": 139.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 480,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 480,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 95.89,
+        "height": 43,
+        "right": 205.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 560,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 560,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 175.89,
+        "height": 43,
+        "right": 285.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 767,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-icon-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "icon-only",
+    "imageNatural": {
+      "width": 520,
+      "height": 520
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 9.5,
+      "width": 36,
+      "height": 36,
+      "right": 101
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 40,
+      "height": 55,
+      "right": 103
+    },
+    "visibleArtworkSourcePx": {
+      "width": 490,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 767,
+      "searchBox": {
+        "x": 110,
+        "y": 6,
+        "width": 382.89,
+        "height": 43,
+        "right": 492.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 768,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 768,
+      "searchBox": {
+        "x": 216,
+        "y": 6,
+        "width": 277.89,
+        "height": 43,
+        "right": 493.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 769,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "pictureBox": {
+      "x": 65,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 207
+    },
+    "brandBox": {
+      "x": 63,
+      "y": 0,
+      "width": 146,
+      "height": 55,
+      "right": 209
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 9,
+    "brandSearchClearance": 7,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 769,
+      "searchBox": {
+        "x": 216,
+        "y": 6,
+        "width": 278.89,
+        "height": 43,
+        "right": 494.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 820,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 820,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 248.89,
+        "height": 43,
+        "right": 496.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 980,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 980,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 408.89,
+        "height": 43,
+        "right": 656.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1023,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "pictureBox": {
+      "x": 44.5,
+      "y": 11.5,
+      "width": 142,
+      "height": 32,
+      "right": 186.5
+    },
+    "brandBox": {
+      "x": -6,
+      "y": 0,
+      "width": 244,
+      "height": 55,
+      "right": 238
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 61.5,
+    "brandSearchClearance": 10,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1023,
+      "searchBox": {
+        "x": 248,
+        "y": 6,
+        "width": 451.89,
+        "height": 43,
+        "right": 699.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 10.5,
+      "width": 165,
+      "height": 38,
+      "right": 177
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 10.5,
+      "width": 165,
+      "height": 38,
+      "right": 177
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 87,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1024,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 420.89,
+        "height": 43,
+        "right": 684.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1200,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1200,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 596.89,
+        "height": 43,
+        "right": 860.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1280,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1280,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 676.89,
+        "height": 43,
+        "right": 940.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1366,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1366,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 762.89,
+        "height": 43,
+        "right": 1026.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1440,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1440,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 836.89,
+        "height": 43,
+        "right": 1100.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1536,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1536,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 932.89,
+        "height": 43,
+        "right": 1196.89
+      }
+    }
+  },
+  {
+    "viewport": {
+      "width": 1920,
+      "height": 768
+    },
+    "theme": "dark",
+    "asset": "casetrack-logo-dark.webp",
+    "sourceMedia": "(max-width: 767px)",
+    "mode": "horizontal",
+    "imageNatural": {
+      "width": 1850,
+      "height": 530
+    },
+    "imageBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "pictureBox": {
+      "x": 12,
+      "y": 7.5,
+      "width": 190,
+      "height": 44,
+      "right": 202
+    },
+    "brandBox": {
+      "x": 0,
+      "y": 0,
+      "width": 244,
+      "height": 59,
+      "right": 244
+    },
+    "visibleArtworkSourcePx": {
+      "width": 1792,
+      "height": 472
+    },
+    "brandSearchGap": 62,
+    "brandSearchClearance": 20,
+    "horizontalOverflow": false,
+    "brandLinkLabel": "CaseTrack",
+    "brandWithinHeader": true,
+    "layout": {
+      "topbarWidth": 1920,
+      "searchBox": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.89,
+        "height": 43,
+        "right": 1580.89
+      }
+    }
+  }
+]

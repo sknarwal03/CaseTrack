@@ -2,7 +2,7 @@ import { auth, db } from '@config/firebase-config.js';
 import { onAuthStateChanged } from 'firebase/auth';
 import { parseCaseDate, setupDropdown } from './shared-utils.js';
 import { normalizeTrialStage } from './trial-stages.js';
-import { countUniqueFirs, loadDashboardCaseData } from './fir-case-model.js';
+import { countUniqueFirs, subscribeDashboardCaseData } from './fir-case-model.js';
 import { isCourtProceeding } from './fir-status.mjs';
 
 let casesCache = [];
@@ -10,6 +10,8 @@ let dashboardStationNames = [];
 let dashboardDataGeneration = 0;
 let activePcRange = 'thisMonth';
 let casesLoadError = null;
+let dashboardCaseUnsubscribe = null;
+let activeDashboardUid = '';
 let dashboardTasks = [];
 let taskStorageKey = 'casetrack-dashboard-tasks:guest';
 
@@ -162,28 +164,56 @@ function loadDashboardTasks(user) {
    FIRESTORE
 ========================= */
 const loadCases = async () => {
-    const generation = ++dashboardDataGeneration;
-    try {
-        const dashboardData = await loadDashboardCaseData(db, {
-            onStationNames: names => {
-                if (generation !== dashboardDataGeneration) return;
-                dashboardStationNames = names;
-                updateDashboardHero();
-            }
-        });
-        if (generation !== dashboardDataGeneration) return;
-        casesCache = dashboardData.records;
-        dashboardStationNames = dashboardData.stationNames;
-        casesLoadError = null;
-    } catch (error) {
-        if (generation !== dashboardDataGeneration) return;
-        console.error('Failed to load FIR and proceeding records:', error);
-        casesLoadError = error;
-        casesCache = [];
-        dashboardStationNames = [];
+    if (!auth.currentUser) {
+        dashboardCaseUnsubscribe?.();
+        dashboardCaseUnsubscribe = null;
+        window.dispatchEvent(new CustomEvent('dashboardKpiSignedOut'));
+        return;
     }
-    renderDashboard();
-    updateDashboardHero();
+    const generation = ++dashboardDataGeneration;
+    dashboardCaseUnsubscribe?.();
+    casesLoadError = null;
+    window.dispatchEvent(new CustomEvent('dashboardKpiLoading'));
+    dashboardCaseUnsubscribe = subscribeDashboardCaseData(db, {
+        onStationNames: names => {
+            if (generation !== dashboardDataGeneration) return;
+            dashboardStationNames = names;
+            updateDashboardHero();
+        },
+        onData: data => {
+            if (generation !== dashboardDataGeneration) return;
+            casesCache = data.records;
+            dashboardStationNames = data.stationNames;
+            casesLoadError = null;
+            renderDashboard();
+            updateDashboardHero();
+            window.dispatchEvent(new CustomEvent('dashboardKpiData', { detail: { ...data, uid: activeDashboardUid } }));
+        },
+        onError: error => {
+            if (generation !== dashboardDataGeneration) return;
+            console.error('Failed to subscribe to FIR and proceeding records:', error);
+            casesLoadError = error;
+            casesCache = [];
+            window.dispatchEvent(new CustomEvent('dashboardKpiError', { detail: { message: 'Dashboard data could not be loaded. Retry to try again.' } }));
+            renderDashboard();
+        }
+    });
+};
+
+window.addEventListener('online', () => { if (auth.currentUser) loadCases(); });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadCases(); });
+window.addEventListener('beforeunload', () => dashboardCaseUnsubscribe?.());
+
+let dashboardMidnightTimer;
+const scheduleDashboardMidnightRefresh = () => {
+    clearTimeout(dashboardMidnightTimer);
+    const next = new Date();
+    next.setHours(24, 0, 0, 250);
+    dashboardMidnightTimer = setTimeout(() => {
+        updateTodayDate();
+        loadCases();
+        scheduleDashboardMidnightRefresh();
+    }, Math.max(1000, next.getTime() - Date.now()));
 };
 
 window.addEventListener('caseAdded', () => {
@@ -204,16 +234,39 @@ const updateTodayDate = () => {
     }
 };
 
-function updateDashboardHero(user = auth.currentUser) {
-    const now = new Date();
-    const hour = now.getHours();
-    const greeting = hour >= 5 && hour < 12 ? 'Good Morning,'
-        : hour >= 12 && hour < 17 ? 'Good Afternoon,'
-            : hour >= 17 && hour < 21 ? 'Good Evening,' : 'Welcome Back,';
+function updateDashboardTimeGreeting() {
+    const hour = new Date().getHours();
+    const timeOfDay = hour >= 5 && hour < 12 ? 'morning'
+        : hour >= 12 && hour < 17 ? 'afternoon'
+            : hour >= 17 && hour < 21 ? 'evening' : 'night';
+    const greeting = {
+        morning: 'Good Morning,',
+        afternoon: 'Good Afternoon,',
+        evening: 'Good Evening,',
+        night: 'Good Night,'
+    }[timeOfDay];
     const heading = document.getElementById('dashboardWelcome');
     const greetingEl = heading?.querySelector('.dashboard-greeting');
-    const nameEl = heading?.querySelector('.dashboard-user-name');
     if (greetingEl) greetingEl.textContent = greeting;
+
+    const timeIcon = document.querySelector('.dashboard-sun');
+    if (timeIcon) {
+        const icons = {
+            morning: '<svg viewBox="0 0 48 48"><path d="M8 31a16 16 0 0 1 32 0M24 5v7m-14 2 5 5m18 0 5-5M4 37h40M11 42h26"/></svg>',
+            afternoon: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9.15 9.15l4.25 4.25m21.2 21.2 4.25 4.25m0-29.7-4.25 4.25m-21.2 21.2-4.25 4.25"/></svg>',
+            evening: '<svg viewBox="0 0 48 48"><path d="M8 30a16 16 0 0 1 32 0M24 7v7m-14 1 5 5m18 0 5-5M4 34h40M11 40h26"/></svg>',
+            night: '<svg viewBox="0 0 48 48"><path d="M35 7a18 18 0 1 0 7 31A19 19 0 0 1 35 7Z"/></svg>',
+        };
+        timeIcon.dataset.timeOfDay = timeOfDay;
+        timeIcon.innerHTML = icons[timeOfDay];
+    }
+}
+
+function updateDashboardHero(user = auth.currentUser) {
+    const now = new Date();
+    updateDashboardTimeGreeting();
+    const heading = document.getElementById('dashboardWelcome');
+    const nameEl = heading?.querySelector('.dashboard-user-name');
     if (nameEl) nameEl.textContent = 'Officer!';
 
     const date = new Date(now);
@@ -737,15 +790,27 @@ const bindViewAllButtons = () => {
 const init = async () => {
     updateTodayDate();
     updateDashboardHero();
+    window.setInterval(updateDashboardTimeGreeting, 60_000);
     bindPcRangeSelector();
     bindViewAllButtons();
     bindTaskControls();
     document.getElementById('trendPeriod')?.addEventListener('change', () => renderCaseTrends(casesCache.filter(isCourtProceeding)));
     onAuthStateChanged(auth, user => {
+        activeDashboardUid = user?.uid || '';
+        dashboardCaseUnsubscribe?.();
+        dashboardCaseUnsubscribe = null;
+        if (!user) {
+            casesCache = [];
+            window.dispatchEvent(new CustomEvent('dashboardKpiSignedOut'));
+            loadDashboardTasks(null);
+            updateDashboardHero(null);
+            return;
+        }
         loadDashboardTasks(user);
         updateDashboardHero(user);
         loadCases();
     });
+    scheduleDashboardMidnightRefresh();
 
     // Re-render donut when the breakdown dropdown changes
     document.querySelector('.status-filter')?.addEventListener('change', () => {

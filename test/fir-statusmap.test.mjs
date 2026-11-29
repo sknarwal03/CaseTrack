@@ -141,8 +141,8 @@ test('Disposed is green only when all applicable court proceedings meet canonica
         stationId: 'station-1',
         year: '2026'
     });
-    assert.equal(committedOnly.cells[1].firStatus, 'UT');
-    assert.equal(committedOnly.cells[1].color, '#E66A73');
+    assert.equal(committedOnly.cells[1].firStatus, 'Unresolved');
+    assert.equal(committedOnly.cells[1].color, null);
 });
 
 test('legacy proceedings associated by FIR identity contribute to canonical status', () => {

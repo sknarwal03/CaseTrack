@@ -24,7 +24,77 @@ const profileDisplayNameInput = document.querySelector('#profileDisplayNameInput
 const profileEditStatus = document.querySelector('#profileEditStatus');
 const saveProfileButton = document.querySelector('#saveProfileButton');
 const editProfileButton = document.querySelector('#editProfileButton');
+const profileGenderInput = document.querySelector('#profileGenderInput');
+const profilePictureInput = document.querySelector('#profilePictureInput');
+const profilePicturePreview = document.querySelector('#profilePicturePreview');
+const resetProfilePictureButton = document.querySelector('#resetProfilePicture');
+const PROFILE_GENDER_KEY = 'casetrack-profile-avatar-gender';
+const PROFILE_IMAGE_KEY = 'casetrack-profile-avatar-image';
 let profileUser = null;
+let selectedProfileImage = '';
+
+function readProfileGender() {
+    try { return localStorage.getItem(PROFILE_GENDER_KEY) === 'male' ? 'male' : 'female'; }
+    catch { return 'female'; }
+}
+
+function readProfileImage() {
+    try { return localStorage.getItem(PROFILE_IMAGE_KEY) || ''; }
+    catch { return ''; }
+}
+
+function avatarImageFor(gender = readProfileGender()) {
+    return new URL(gender === 'male' ? '../images/profile-avatar-male.png' : '../images/profile-avatar-female.png', import.meta.url).href;
+}
+
+function applySettingsAvatar() {
+    const imageUrl = readProfileImage() || avatarImageFor();
+    if (profilePicturePreview) profilePicturePreview.src = imageUrl;
+    const summaryAvatar = document.querySelector('#settingsProfileInitials');
+    if (summaryAvatar) {
+        summaryAvatar.textContent = '';
+        summaryAvatar.style.backgroundImage = `url("${imageUrl}")`;
+        summaryAvatar.style.backgroundPosition = 'center';
+        summaryAvatar.style.backgroundSize = 'cover';
+        summaryAvatar.style.border = '0';
+    }
+}
+
+profileGenderInput?.addEventListener('change', () => {
+    if (!selectedProfileImage && profilePicturePreview) profilePicturePreview.src = avatarImageFor(profileGenderInput.value);
+});
+
+profilePictureInput?.addEventListener('change', async () => {
+    const file = profilePictureInput.files?.[0];
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+        if (profileEditStatus) profileEditStatus.textContent = 'Choose an image file.';
+        profilePictureInput.value = '';
+        return;
+    }
+    try {
+        const bitmap = await createImageBitmap(file);
+        const canvas = document.createElement('canvas');
+        const size = 256;
+        const scale = Math.min(size / bitmap.width, size / bitmap.height);
+        canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+        canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+        canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+        bitmap.close();
+        selectedProfileImage = canvas.toDataURL('image/jpeg', 0.82);
+        if (profilePicturePreview) profilePicturePreview.src = selectedProfileImage;
+        if (profileEditStatus) profileEditStatus.textContent = '';
+    } catch (error) {
+        console.error('Could not load profile picture:', error);
+        if (profileEditStatus) profileEditStatus.textContent = 'Could not load that image. Try another photo.';
+    }
+});
+
+resetProfilePictureButton?.addEventListener('click', () => {
+    selectedProfileImage = '';
+    if (profilePictureInput) profilePictureInput.value = '';
+    if (profilePicturePreview) profilePicturePreview.src = avatarImageFor(profileGenderInput?.value || readProfileGender());
+});
 
 function setProfileName(name) {
     const normalizedName = name.trim() || 'User';
@@ -33,6 +103,7 @@ function setProfileName(name) {
     const profileInitials = document.querySelector('#settingsProfileInitials');
     if (profileName) profileName.textContent = normalizedName;
     if (profileInitials) profileInitials.textContent = initials || 'U';
+    applySettingsAvatar();
 
     // Keep the shared header and its profile menu current on this page.
     const headerName = document.querySelector('#userDisplayName');
@@ -47,17 +118,24 @@ function setProfileName(name) {
 
 onAuthStateChanged(auth, user => {
     profileUser = user;
+    void loadPreferences(user);
     if (!user) return;
     if (editProfileButton) editProfileButton.disabled = false;
     setProfileName(user.displayName || 'User');
     const email = document.querySelector('#settingsProfileEmail');
     if (email) email.textContent = user.email || 'Email unavailable';
     if (profileDisplayNameInput) profileDisplayNameInput.value = user.displayName || '';
+    if (profileGenderInput) profileGenderInput.value = readProfileGender();
+    selectedProfileImage = readProfileImage();
+    applySettingsAvatar();
 });
 
 editProfileButton?.addEventListener('click', () => {
     if (!profileUser || !profileEditForm) return;
     if (profileDisplayNameInput) profileDisplayNameInput.value = profileUser.displayName || '';
+    if (profileGenderInput) profileGenderInput.value = readProfileGender();
+    selectedProfileImage = readProfileImage();
+    applySettingsAvatar();
     if (profileEditStatus) profileEditStatus.textContent = '';
     profileEditForm.hidden = false;
     editProfileButton.hidden = true;
@@ -89,7 +167,17 @@ profileEditForm?.addEventListener('submit', async event => {
     saveProfileButton.disabled = true;
     if (profileEditStatus) profileEditStatus.textContent = 'Saving profile…';
     try {
+        try {
+            localStorage.setItem(PROFILE_GENDER_KEY, profileGenderInput?.value === 'male' ? 'male' : 'female');
+            if (selectedProfileImage) localStorage.setItem(PROFILE_IMAGE_KEY, selectedProfileImage);
+            else localStorage.removeItem(PROFILE_IMAGE_KEY);
+        } catch {
+            throw new Error('Could not save profile picture in this browser.');
+        }
         await updateProfile(user, { displayName });
+        window.dispatchEvent(new StorageEvent('storage', { key: PROFILE_GENDER_KEY }));
+        window.dispatchEvent(new StorageEvent('storage', { key: PROFILE_IMAGE_KEY }));
+        applySettingsAvatar();
         setProfileName(displayName);
         profileEditForm.hidden = true;
         editProfileButton.hidden = false;
@@ -173,15 +261,24 @@ passwordChangeForm?.addEventListener('submit', async event => {
 });
 
 // Firebase Preferences Logic
-const PREF_DOC_REF = doc(db, 'settings', 'preferences');
+async function loadPreferences(user = auth.currentUser) {
+    if (!notificationsToggle && !autoSaveToggle) return;
+    if (!user?.uid) {
+        if (notificationsToggle) notificationsToggle.checked = true;
+        if (autoSaveToggle) autoSaveToggle.checked = true;
+        return;
+    }
 
-async function loadPreferences() {
     try {
-        const snap = await getDoc(PREF_DOC_REF);
+        const snap = await getDoc(doc(db, 'settings', user.uid));
+        if (auth.currentUser?.uid !== user.uid) return;
         if (snap.exists()) {
             const data = snap.data();
             if (notificationsToggle) notificationsToggle.checked = data.notifications !== false; // default true
             if (autoSaveToggle) autoSaveToggle.checked = data.autoSave !== false;
+        } else {
+            if (notificationsToggle) notificationsToggle.checked = true;
+            if (autoSaveToggle) autoSaveToggle.checked = true;
         }
     } catch (e) {
         console.error("Error loading preferences:", e);
@@ -190,13 +287,19 @@ async function loadPreferences() {
 
 async function savePreferences() {
     if (!saveSettingsBtn) return;
+
+    const user = auth.currentUser;
+    if (!user?.uid) {
+        saveSettingsBtn.textContent = 'Sign in required';
+        return;
+    }
     
     const originalText = saveSettingsBtn.textContent;
     saveSettingsBtn.textContent = 'Saving...';
     saveSettingsBtn.disabled = true;
 
     try {
-        await setDoc(PREF_DOC_REF, {
+        await setDoc(doc(db, 'settings', user.uid), {
             notifications: notificationsToggle ? notificationsToggle.checked : true,
             autoSave: autoSaveToggle ? autoSaveToggle.checked : true,
             updatedAt: new Date().toISOString()
@@ -218,6 +321,3 @@ async function savePreferences() {
 }
 
 saveSettingsBtn?.addEventListener('click', savePreferences);
-
-// Initialize
-loadPreferences();

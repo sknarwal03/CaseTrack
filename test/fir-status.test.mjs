@@ -55,10 +55,14 @@ test('FIR is disposed only when every relevant court proceeding is disposed', ()
     ]), 'UT');
 });
 
-test('committed predecessor does not mark the FIR finally disposed', () => {
+test('committed predecessor without an active Sessions successor is unresolved', () => {
     assert.equal(deriveFirStatus({}, [
         { recordType: 'lower', status: 'Committed', isPredecessor: true }
-    ]), 'UT');
+    ]), 'Unresolved');
+});
+
+test('unrecognized court status is unresolved instead of being assumed Under Trial', () => {
+    assert.equal(deriveFirStatus({}, [{ recordType: 'lower', status: 'Legacy Pending' }]), 'Unresolved');
 });
 
 test('committed linked predecessor and disposed successor derive FIR disposed status', () => {
@@ -78,6 +82,24 @@ test('committed plus disposed is disposed unless any proceeding remains under tr
         { recordType: 'session', status: 'Disposed' },
         { recordType: 'jjb', status: 'UT' }
     ]), 'UT');
+});
+
+test('multiple active and completed court proceedings preserve the active FIR state', () => {
+    const proceedings = [
+        { recordType: 'lower', status: 'Disposed', outcome: 'Conviction' },
+        { recordType: 'sessions', status: 'UT' },
+        { recordType: 'jjb', status: 'Disposed', outcome: 'Acquittal' }
+    ];
+    assert.equal(deriveFirStatus({}, proceedings), 'UT');
+    assert.deepEqual(proceedings.map(item => item.outcome), ['Conviction', undefined, 'Acquittal']);
+});
+
+test('completed UT proceedings dispose the FIR even when a UCR remains pending', () => {
+    assert.equal(deriveFirStatus({}, [
+        { recordType: 'lower', status: 'Disposed', outcome: 'Conviction' },
+        { recordType: 'sessions', status: 'Disposed', outcome: 'Acquittal' },
+        { recordType: 'ucr', status: 'UCR', report_type: 'Pending' }
+    ]), 'Disposed');
 });
 
 test('active proceedings reopen a previously disposed FIR', () => {

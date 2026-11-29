@@ -24,9 +24,14 @@ export function deriveFirStatus(master = {}, proceedings = []) {
     const courtCases = (Array.isArray(proceedings) ? proceedings : []).filter(isCourtProceeding);
     if (courtCases.length) {
         const statuses = courtCases.map(item => String(item.status || item.caseStatus || '').trim().toLocaleLowerCase());
-        const hasUnderTrial = statuses.some(status => !['committed', 'disposed'].includes(status));
+        const hasUnderTrial = statuses.some(status => normalizeFirStatus(status) === 'UT');
         if (hasUnderTrial) return 'UT';
-        if (statuses.every(status => status === 'committed')) return 'UT';
+        const hasUnresolvedStatus = statuses.some(status => !['committed', 'disposed'].includes(status)
+            && normalizeFirStatus(status) !== 'Disposed');
+        if (hasUnresolvedStatus) return 'Unresolved';
+        // A committed predecessor is closed, but without an active Sessions
+        // successor the approved rules do not establish the overall FIR state.
+        if (statuses.every(status => status === 'committed')) return 'Unresolved';
         return 'Disposed';
     }
 

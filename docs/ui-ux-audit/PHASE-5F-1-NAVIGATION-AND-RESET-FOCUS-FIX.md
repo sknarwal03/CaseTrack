@@ -42,9 +42,9 @@ Earlier browser evidence: [pre-fix active marker](../testing/evidence/witness-na
 
 Passing screenshots from the final visual run:
 
-- 320px: [light](evidence/phase-5f-1/320-light.png), [dark](evidence/phase-5f-1/320-dark.png)
-- 780px breakpoint: [light](evidence/phase-5f-1/780-light.png), [dark](evidence/phase-5f-1/780-dark.png)
-- 1366px desktop: [light](evidence/phase-5f-1/1366-light.png), [dark](evidence/phase-5f-1/1366-dark.png)
+- 320px: [light](../testing/evidence/visual-witness-320-light.png), [dark](../testing/evidence/visual-witness-320-dark.png)
+- 780px breakpoint: [light](./evidence/phase-5g/add-case-780-light.png), [dark](./evidence/phase-5g/add-case-780-dark.png)
+- 1366px desktop: [light](./evidence/phase-5g/add-case-1366-light.png), [dark](evidence/phase-5f-1/1366-dark.png)
 
 These are review evidence only; no visual baselines were updated or approved. Playwright's failure traces are configured to be retained under ignored `test-results/` when a test fails. Subsequent runs cleaned the earlier reproduction traces, so no pre-fix trace archive is retained in this batch. The last visual run result is in ignored `test-results/results.json`.
 

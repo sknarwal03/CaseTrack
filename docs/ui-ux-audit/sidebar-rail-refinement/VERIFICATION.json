@@ -1,0 +1,3767 @@
+{
+  "source": "synthetic Firebase E2E operator; no production data",
+  "viewports": {
+    "dark-1366x768": {
+      "innerWidth": 1366,
+      "scrollWidth": 1366,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 758,
+        "width": 61,
+        "height": 688,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "dark-1366x577": {
+      "innerWidth": 1366,
+      "scrollWidth": 1366,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 567,
+        "width": 61,
+        "height": 497,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 17.5,
+        "right": 61.5,
+        "top": 79,
+        "bottom": 123,
+        "width": 44,
+        "height": 44,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 79,
+            "bottom": 123,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 90,
+            "bottom": 112,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 126,
+            "bottom": 170,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 137,
+            "bottom": 159,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 173,
+            "bottom": 217,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 184,
+            "bottom": 206,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 220,
+            "bottom": 264,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 231,
+            "bottom": 253,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 267,
+            "bottom": 311,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 278,
+            "bottom": 300,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 314,
+            "bottom": 358,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 325,
+            "bottom": 347,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 361,
+            "bottom": 405,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 372,
+            "bottom": 394,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 417,
+            "bottom": 461,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 428,
+            "bottom": 450,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "dark-1440x900": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 890,
+        "width": 61,
+        "height": 820,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "dark-1536x864": {
+      "innerWidth": 1536,
+      "scrollWidth": 1536,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 854,
+        "width": 61,
+        "height": 784,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "dark-1920x1080": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 1070,
+        "width": 61,
+        "height": 1000,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "dark-872x577": {
+      "innerWidth": 872,
+      "scrollWidth": 872,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 66,
+        "bottom": 567,
+        "width": 61,
+        "height": 501,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(22, 91, 105, 0.95), rgba(14, 64, 92, 0.98))",
+      "activeBox": {
+        "left": 17.5,
+        "right": 61.5,
+        "top": 75,
+        "bottom": 119,
+        "width": 44,
+        "height": 44,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 75,
+            "bottom": 119,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 86,
+            "bottom": 108,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 122,
+            "bottom": 166,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 133,
+            "bottom": 155,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 169,
+            "bottom": 213,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 180,
+            "bottom": 202,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 216,
+            "bottom": 260,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 227,
+            "bottom": 249,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 263,
+            "bottom": 307,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 274,
+            "bottom": 296,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 310,
+            "bottom": 354,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 321,
+            "bottom": 343,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 357,
+            "bottom": 401,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 368,
+            "bottom": 390,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 413,
+            "bottom": 457,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 424,
+            "bottom": 446,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(74, 105, 127, 0.34), rgba(13, 46, 64, 0.58) 48%, rgba(6, 30, 47, 0.7)), linear-gradient(155deg, rgba(224, 250, 255, 0.42), rgba(86, 180, 190, 0.18) 52%, rgba(64, 221, 222, 0.32))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-1366x768": {
+      "innerWidth": 1366,
+      "scrollWidth": 1366,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 758,
+        "width": 61,
+        "height": 688,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-1366x577": {
+      "innerWidth": 1366,
+      "scrollWidth": 1366,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 567,
+        "width": 61,
+        "height": 497,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 17.5,
+        "right": 61.5,
+        "top": 79,
+        "bottom": 123,
+        "width": 44,
+        "height": 44,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 79,
+            "bottom": 123,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 90,
+            "bottom": 112,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 126,
+            "bottom": 170,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 137,
+            "bottom": 159,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 173,
+            "bottom": 217,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 184,
+            "bottom": 206,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 220,
+            "bottom": 264,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 231,
+            "bottom": 253,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 267,
+            "bottom": 311,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 278,
+            "bottom": 300,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 314,
+            "bottom": 358,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 325,
+            "bottom": 347,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 361,
+            "bottom": 405,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 372,
+            "bottom": 394,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 417,
+            "bottom": 461,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 428,
+            "bottom": 450,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-1440x900": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 890,
+        "width": 61,
+        "height": 820,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-1536x864": {
+      "innerWidth": 1536,
+      "scrollWidth": 1536,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 854,
+        "width": 61,
+        "height": 784,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-1920x1080": {
+      "innerWidth": 1920,
+      "scrollWidth": 1920,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 70,
+        "bottom": 1070,
+        "width": 61,
+        "height": 1000,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 15.5,
+        "right": 63.5,
+        "top": 85,
+        "bottom": 133,
+        "width": 48,
+        "height": 48,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 85,
+            "bottom": 133,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 98,
+            "bottom": 120,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 141,
+            "bottom": 189,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 154,
+            "bottom": 176,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 197,
+            "bottom": 245,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 210,
+            "bottom": 232,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 253,
+            "bottom": 301,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 266,
+            "bottom": 288,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 309,
+            "bottom": 357,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 322,
+            "bottom": 344,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 365,
+            "bottom": 413,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 378,
+            "bottom": 400,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 421,
+            "bottom": 469,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 434,
+            "bottom": 456,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 15.5,
+            "right": 63.5,
+            "top": 487,
+            "bottom": 535,
+            "width": 48,
+            "height": 48,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 500,
+            "bottom": 522,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    },
+    "light-872x577": {
+      "innerWidth": 872,
+      "scrollWidth": 872,
+      "rail": {
+        "left": 9,
+        "right": 70,
+        "top": 66,
+        "bottom": 567,
+        "width": 61,
+        "height": 501,
+        "centerX": 39.5
+      },
+      "axis": 39.5,
+      "active": "dashboard",
+      "activeBg": "linear-gradient(145deg, rgba(225, 248, 245, 0.98), rgba(194, 231, 231, 0.98))",
+      "activeBox": {
+        "left": 17.5,
+        "right": 61.5,
+        "top": 75,
+        "bottom": 119,
+        "width": 44,
+        "height": 44,
+        "centerX": 39.5
+      },
+      "items": [
+        {
+          "page": "dashboard",
+          "label": "Dashboard",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 75,
+            "bottom": 119,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 86,
+            "bottom": 108,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "fir-register",
+          "label": "FIR Register",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 122,
+            "bottom": 166,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 133,
+            "bottom": 155,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "cases",
+          "label": "All Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 169,
+            "bottom": 213,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 180,
+            "bottom": 202,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "register-diary",
+          "label": "Register Diary",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 216,
+            "bottom": 260,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 227,
+            "bottom": 249,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "po-cases",
+          "label": "PO Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 263,
+            "bottom": 307,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 274,
+            "bottom": 296,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "disposed-cases",
+          "label": "Disposed Cases",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 310,
+            "bottom": 354,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 321,
+            "bottom": 343,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "report",
+          "label": "Report",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 357,
+            "bottom": 401,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 368,
+            "bottom": 390,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        },
+        {
+          "page": "settings",
+          "label": "Settings",
+          "box": {
+            "left": 17.5,
+            "right": 61.5,
+            "top": 413,
+            "bottom": 457,
+            "width": 44,
+            "height": 44,
+            "centerX": 39.5
+          },
+          "icon": {
+            "left": 28.5,
+            "right": 50.5,
+            "top": 424,
+            "bottom": 446,
+            "width": 22,
+            "height": 22,
+            "centerX": 39.5
+          }
+        }
+      ],
+      "railBackdrop": "blur(18px) saturate(1.38)",
+      "railBorder": "rgba(0, 0, 0, 0)",
+      "railBg": "linear-gradient(155deg, rgba(255, 255, 255, 0.72), rgba(222, 245, 247, 0.48) 50%, rgba(203, 231, 239, 0.56)), linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(103, 178, 188, 0.28) 52%, rgba(54, 161, 165, 0.34))",
+      "settingsDivider": "34px",
+      "maxCollapsedIconAxisError": 0,
+      "sidebarScrolls": false
+    }
+  },
+  "interactionStates": {
+    "dark-1366x768": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-1366x577": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-1440x900": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-1536x864": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-1920x1080": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-872x577": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-1366x768": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-1366x577": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-1440x900": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-1536x864": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-1920x1080": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 48,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 48,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "light-872x577": {
+      "hover": [
+        {
+          "page": "dashboard",
+          "width": 131.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Dashboard",
+          "withinViewport": true
+        },
+        {
+          "page": "fir-register",
+          "width": 138.4375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "FIR Register",
+          "withinViewport": true
+        },
+        {
+          "page": "cases",
+          "width": 117.828125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "All Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "register-diary",
+          "width": 153.078125,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Register Diary",
+          "withinViewport": true
+        },
+        {
+          "page": "po-cases",
+          "width": 129.265625,
+          "height": 44,
+          "iconCenterShift": 0.0078125,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "PO Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "disposed-cases",
+          "width": 170.15625,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Disposed Cases",
+          "withinViewport": true
+        },
+        {
+          "page": "report",
+          "width": 105.03125,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Report",
+          "withinViewport": true
+        },
+        {
+          "page": "settings",
+          "width": 113.59375,
+          "height": 44,
+          "iconCenterShift": 0,
+          "labelVisible": true,
+          "contentFit": null,
+          "backdrop": "blur(22px) saturate(1.38)",
+          "after": "none",
+          "aria": "Settings",
+          "withinViewport": true
+        }
+      ],
+      "activePreservedOnOtherHover": true
+    },
+    "dark-keyboard-first": {
+      "page": "dashboard",
+      "visible": true,
+      "font": "14px",
+      "width": 131.265625
+    },
+    "dark-pressed": {
+      "active": true,
+      "shadow": "rgba(238, 255, 255, 0.114) 0px 0.705817px 0px 0px inset, rgba(0, 14, 28, 0.157) 0px 4.94072px 11.2931px 0px",
+      "icon": 28.5078125
+    },
+    "light-keyboard-first": {
+      "page": "register-diary",
+      "visible": true,
+      "font": "14px",
+      "width": 153.078125
+    },
+    "light-pressed": {
+      "active": true,
+      "shadow": "rgba(255, 255, 255, 0.886) 0px 0.960341px 0px 0px inset, rgba(35, 82, 96, 0.118) 0px 5.76205px 13.4448px 0px",
+      "icon": 28.5078125
+    }
+  },
+  "accessibility": {
+    "passes": 10,
+    "incomplete": 0,
+    "violations": []
+  },
+  "mobileTabletRegression": {
+    "width": 780,
+    "before": {
+      "position": "fixed",
+      "left": 0,
+      "open": false
+    },
+    "open": {
+      "position": "fixed",
+      "left": 0,
+      "open": true
+    }
+  }
+}

@@ -1,0 +1,1527 @@
+{
+  "generatedAt": "2026-11-29T11:48:14.980Z",
+  "viewportWidths": [
+    320,
+    360,
+    390,
+    480,
+    560,
+    768,
+    820,
+    980,
+    1024,
+    1200,
+    1366,
+    1440,
+    1536,
+    1920
+  ],
+  "viewportHeight": 768,
+  "totalCaptures": 28,
+  "passing": 28,
+  "failures": [],
+  "rows": [
+    {
+      "width": 320,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 52,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 88,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 54,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 86,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 117,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 372.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 320,
+      "bodyScrollWidth": 372,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 52,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 88,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 54,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 86,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 117,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 372.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 320,
+      "bodyScrollWidth": 372,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 52,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 88,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 54,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 86,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 117,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 372.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 360,
+      "bodyScrollWidth": 372,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 360,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 52,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 88,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 54,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 86,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 92,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 113,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 117,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 372.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 360,
+      "bodyScrollWidth": 372,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 99,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 97,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 106,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 127,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 134,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 389.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 390,
+      "bodyScrollWidth": 390,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 36,
+        "height": 55,
+        "right": 99,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 11.5,
+        "width": 32,
+        "height": 32,
+        "right": 97,
+        "bottom": 43.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 106,
+        "y": 6,
+        "width": 21,
+        "height": 43,
+        "right": 127,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 134,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 389.109375,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 390,
+      "bodyScrollWidth": 390,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 32,
+      "pass": true
+    },
+    {
+      "width": 480,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 95.890625,
+        "height": 43,
+        "right": 205.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 212.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 468,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 480,
+      "bodyScrollWidth": 480,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 480,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 95.890625,
+        "height": 43,
+        "right": 205.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 212.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 468,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 480,
+      "bodyScrollWidth": 480,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 560,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 175.890625,
+        "height": 43,
+        "right": 285.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 292.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 548,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 560,
+      "bodyScrollWidth": 560,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 560,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 175.890625,
+        "height": 43,
+        "right": 285.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 292.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 548,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 560,
+      "bodyScrollWidth": 560,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 383.890625,
+        "height": 43,
+        "right": 493.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 500.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 756,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 768,
+      "bodyScrollWidth": 768,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 768,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": 63,
+        "y": 0,
+        "width": 40,
+        "height": 55,
+        "right": 103,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 65,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 101,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 110,
+        "y": 6,
+        "width": 383.890625,
+        "height": 43,
+        "right": 493.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 500.890625,
+        "y": 5.5,
+        "width": 255.109375,
+        "height": 44,
+        "right": 756,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 768,
+      "bodyScrollWidth": 768,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 820,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 97.5,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 133.5,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 248.890625,
+        "height": 43,
+        "right": 496.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 506.890625,
+        "y": 5.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 806,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 820,
+      "bodyScrollWidth": 820,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 820,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 97.5,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 133.5,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 248.890625,
+        "height": 43,
+        "right": 496.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 506.890625,
+        "y": 5.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 806,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 820,
+      "bodyScrollWidth": 820,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 980,
+      "theme": "dark",
+      "topbarHeight": 56,
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 97.5,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 133.5,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-dark.webp",
+      "imageNatural": [
+        520,
+        520
+      ],
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 408.890625,
+        "height": 43,
+        "right": 656.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 666.890625,
+        "y": 5.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 966,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 980,
+      "bodyScrollWidth": 980,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-dark.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 980,
+      "theme": "light",
+      "topbarHeight": 56,
+      "brand": {
+        "x": -6,
+        "y": 0,
+        "width": 244,
+        "height": 55,
+        "right": 238,
+        "bottom": 55
+      },
+      "brandArt": {
+        "x": 97.5,
+        "y": 9.5,
+        "width": 36,
+        "height": 36,
+        "right": 133.5,
+        "bottom": 45.5
+      },
+      "selectedAsset": "casetrack-icon-light.webp",
+      "imageNatural": [
+        525,
+        525
+      ],
+      "search": {
+        "x": 248,
+        "y": 6,
+        "width": 408.890625,
+        "height": 43,
+        "right": 656.890625,
+        "bottom": 49
+      },
+      "controls": {
+        "x": 666.890625,
+        "y": 5.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 966,
+        "bottom": 49.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 980,
+      "bodyScrollWidth": 980,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-icon-light.webp",
+      "expectedTopbarHeight": 56,
+      "expectedBrandArtHeight": 36,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 10.5,
+        "width": 165,
+        "height": 38,
+        "right": 177,
+        "bottom": 48.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 420.890625,
+        "height": 43,
+        "right": 684.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 704.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1004,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 38,
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 10.5,
+        "width": 165,
+        "height": 38,
+        "right": 177,
+        "bottom": 48.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 420.890625,
+        "height": 43,
+        "right": 684.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 704.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1004,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1024,
+      "bodyScrollWidth": 1024,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 38,
+      "pass": true
+    },
+    {
+      "width": 1200,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 596.890625,
+        "height": 43,
+        "right": 860.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 880.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1180,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1200,
+      "bodyScrollWidth": 1200,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1200,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 596.890625,
+        "height": 43,
+        "right": 860.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 880.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1180,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1200,
+      "bodyScrollWidth": 1200,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1366,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 762.890625,
+        "height": 43,
+        "right": 1026.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1046.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1346,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1366,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 762.890625,
+        "height": 43,
+        "right": 1026.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1046.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1346,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1366,
+      "bodyScrollWidth": 1366,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 836.890625,
+        "height": 43,
+        "right": 1100.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1120.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1420,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 836.890625,
+        "height": 43,
+        "right": 1100.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1120.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1420,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1440,
+      "bodyScrollWidth": 1440,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1536,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 932.890625,
+        "height": 43,
+        "right": 1196.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1216.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1516,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1536,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 932.890625,
+        "height": 43,
+        "right": 1196.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1216.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1516,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1536,
+      "bodyScrollWidth": 1536,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1920,
+      "theme": "dark",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-dark.webp",
+      "imageNatural": [
+        1850,
+        530
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.890625,
+        "height": 43,
+        "right": 1580.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1600.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1900,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-dark.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    },
+    {
+      "width": 1920,
+      "theme": "light",
+      "topbarHeight": 60,
+      "brand": {
+        "x": 0,
+        "y": 0,
+        "width": 244,
+        "height": 59,
+        "right": 244,
+        "bottom": 59
+      },
+      "brandArt": {
+        "x": 12,
+        "y": 7.5,
+        "width": 190,
+        "height": 44,
+        "right": 202,
+        "bottom": 51.5
+      },
+      "selectedAsset": "casetrack-logo-light.webp",
+      "imageNatural": [
+        1635,
+        525
+      ],
+      "search": {
+        "x": 264,
+        "y": 8,
+        "width": 1316.890625,
+        "height": 43,
+        "right": 1580.890625,
+        "bottom": 51
+      },
+      "controls": {
+        "x": 1600.890625,
+        "y": 7.5,
+        "width": 299.109375,
+        "height": 44,
+        "right": 1900,
+        "bottom": 51.5
+      },
+      "brandSearchOverlap": false,
+      "searchControlsOverlap": false,
+      "documentWidth": 1920,
+      "bodyScrollWidth": 1920,
+      "accessibleName": "CaseTrack",
+      "brandHref": "/CaseTrack/pages/dashboard.html",
+      "objectFit": "contain",
+      "expectedAsset": "casetrack-logo-light.webp",
+      "expectedTopbarHeight": 60,
+      "expectedBrandArtHeight": 44,
+      "pass": true
+    }
+  ],
+  "accessibility": {
+    "linkCount": 1,
+    "href": "dashboard.html",
+    "imageAlt": "",
+    "keyboardFocusable": true,
+    "focusVisible": true
+  },
+  "themeSwitching": {
+    "switchedToLight": {
+      "theme": "light",
+      "asset": "casetrack-logo-light.webp",
+      "preference": "light"
+    },
+    "persistedAfterReload": {
+      "theme": "light",
+      "asset": "casetrack-logo-light.webp"
+    }
+  }
+}

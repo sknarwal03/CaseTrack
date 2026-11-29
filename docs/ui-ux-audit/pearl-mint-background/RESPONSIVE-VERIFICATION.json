@@ -1,0 +1,789 @@
+{
+  "testedAt": "2026-11-29T10:47:59.861Z",
+  "page": "dashboard.html",
+  "theme": "light",
+  "viewports": [
+    {
+      "viewport": [
+        360,
+        800
+      ],
+      "dpr": 1,
+      "selected": "background-light-mobile.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          360,
+          800
+        ],
+        "body": [
+          360,
+          2581.046875
+        ],
+        "bodyScrollWidth": 469,
+        "document": [
+          360,
+          360
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-mobile.webp",
+      "lightAfterSwitch": "background-light-mobile.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        375,
+        812
+      ],
+      "dpr": 1,
+      "selected": "background-light-mobile.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          375,
+          812
+        ],
+        "body": [
+          375,
+          2513.65625
+        ],
+        "bodyScrollWidth": 469,
+        "document": [
+          375,
+          375
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-mobile.webp",
+      "lightAfterSwitch": "background-light-mobile.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "selected": "background-light-mobile.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          390,
+          844
+        ],
+        "body": [
+          390,
+          2556.90625
+        ],
+        "bodyScrollWidth": 486,
+        "document": [
+          390,
+          390
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-mobile.webp",
+      "lightAfterSwitch": "background-light-mobile.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        412,
+        915
+      ],
+      "dpr": 1,
+      "selected": "background-light-mobile.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          412,
+          915
+        ],
+        "body": [
+          412,
+          2565.90625
+        ],
+        "bodyScrollWidth": 486,
+        "document": [
+          412,
+          412
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-mobile.webp",
+      "lightAfterSwitch": "background-light-mobile.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        430,
+        932
+      ],
+      "dpr": 1,
+      "selected": "background-light-mobile.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          430,
+          932
+        ],
+        "body": [
+          430,
+          2523.90625
+        ],
+        "bodyScrollWidth": 486,
+        "document": [
+          430,
+          430
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-mobile.webp",
+      "lightAfterSwitch": "background-light-mobile.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        600,
+        800
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-portrait.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          600,
+          800
+        ],
+        "body": [
+          600,
+          2487.015625
+        ],
+        "bodyScrollWidth": 600,
+        "document": [
+          600,
+          600
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-portrait.webp",
+      "lightAfterSwitch": "background-light-tablet-portrait.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        1024
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-portrait.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          768,
+          1024
+        ],
+        "body": [
+          768,
+          2328.015625
+        ],
+        "bodyScrollWidth": 768,
+        "document": [
+          768,
+          768
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-portrait.webp",
+      "lightAfterSwitch": "background-light-tablet-portrait.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        768,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          768,
+          577
+        ],
+        "body": [
+          768,
+          2328.015625
+        ],
+        "bodyScrollWidth": 768,
+        "document": [
+          768,
+          768
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        779,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          779,
+          577
+        ],
+        "body": [
+          779,
+          2328.015625
+        ],
+        "bodyScrollWidth": 779,
+        "document": [
+          779,
+          779
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        780,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "fixed",
+        "area": [
+          780,
+          577
+        ],
+        "body": [
+          780,
+          2328.015625
+        ],
+        "bodyScrollWidth": 780,
+        "document": [
+          780,
+          780
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        781,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          781,
+          577
+        ],
+        "body": [
+          781,
+          577
+        ],
+        "bodyScrollWidth": 781,
+        "document": [
+          781,
+          781
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        800,
+        1280
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-portrait.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          800,
+          1280
+        ],
+        "body": [
+          800,
+          1280
+        ],
+        "bodyScrollWidth": 800,
+        "document": [
+          800,
+          800
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-portrait.webp",
+      "lightAfterSwitch": "background-light-tablet-portrait.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        820,
+        1180
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-portrait.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          820,
+          1180
+        ],
+        "body": [
+          820,
+          1180
+        ],
+        "bodyScrollWidth": 820,
+        "document": [
+          820,
+          820
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-portrait.webp",
+      "lightAfterSwitch": "background-light-tablet-portrait.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1024,
+        768
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1024,
+          768
+        ],
+        "body": [
+          1024,
+          768
+        ],
+        "bodyScrollWidth": 1024,
+        "document": [
+          1024,
+          1024
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1280,
+          800
+        ],
+        "body": [
+          1280,
+          800
+        ],
+        "bodyScrollWidth": 1280,
+        "document": [
+          1280,
+          1280
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1366,
+        768
+      ],
+      "dpr": 1,
+      "selected": "background-light-laptop.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1366,
+          768
+        ],
+        "body": [
+          1366,
+          768
+        ],
+        "bodyScrollWidth": 1366,
+        "document": [
+          1366,
+          1366
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-laptop.webp",
+      "lightAfterSwitch": "background-light-laptop.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1440,
+        900
+      ],
+      "dpr": 1,
+      "selected": "background-light-laptop.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1440,
+          900
+        ],
+        "body": [
+          1440,
+          900
+        ],
+        "bodyScrollWidth": 1440,
+        "document": [
+          1440,
+          1440
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-laptop.webp",
+      "lightAfterSwitch": "background-light-laptop.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1536,
+        864
+      ],
+      "dpr": 1,
+      "selected": "background-light-laptop.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1536,
+          864
+        ],
+        "body": [
+          1536,
+          864
+        ],
+        "bodyScrollWidth": 1536,
+        "document": [
+          1536,
+          1536
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-laptop.webp",
+      "lightAfterSwitch": "background-light-laptop.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1920,
+        1080
+      ],
+      "dpr": 1,
+      "selected": "background-light-desktop.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1920,
+          1080
+        ],
+        "body": [
+          1920,
+          1080
+        ],
+        "bodyScrollWidth": 1920,
+        "document": [
+          1920,
+          1920
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-desktop.webp",
+      "lightAfterSwitch": "background-light-desktop.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        2560,
+        1440
+      ],
+      "dpr": 1,
+      "selected": "background-light-4k.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          2560,
+          1440
+        ],
+        "body": [
+          2560,
+          1440
+        ],
+        "bodyScrollWidth": 2560,
+        "document": [
+          2560,
+          2560
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-4k.webp",
+      "lightAfterSwitch": "background-light-4k.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        3840,
+        2160
+      ],
+      "dpr": 1,
+      "selected": "background-light-4k.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          3840,
+          2160
+        ],
+        "body": [
+          3840,
+          2160
+        ],
+        "bodyScrollWidth": 3840,
+        "document": [
+          3840,
+          3840
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-4k.webp",
+      "lightAfterSwitch": "background-light-4k.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        1366,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-laptop.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          1366,
+          577
+        ],
+        "body": [
+          1366,
+          577
+        ],
+        "bodyScrollWidth": 1366,
+        "document": [
+          1366,
+          1366
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-laptop.webp",
+      "lightAfterSwitch": "background-light-laptop.webp",
+      "pass": true
+    },
+    {
+      "viewport": [
+        872,
+        577
+      ],
+      "dpr": 1,
+      "selected": "background-light-tablet-landscape.webp",
+      "background": {
+        "color": "rgb(232, 244, 250)",
+        "size": "cover",
+        "position": "50% 50%",
+        "repeat": "no-repeat",
+        "attachment": "scroll",
+        "area": [
+          872,
+          577
+        ],
+        "body": [
+          872,
+          577
+        ],
+        "bodyScrollWidth": 872,
+        "document": [
+          872,
+          872
+        ],
+        "overflowX": "hidden"
+      },
+      "themeMarker": true,
+      "bodyTheme": true,
+      "darkImage": "background-tablet-landscape.webp",
+      "lightAfterSwitch": "background-light-tablet-landscape.webp",
+      "pass": true
+    }
+  ]
+}

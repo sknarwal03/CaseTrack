@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#173f35">
+    <meta name="robots" content="noindex, nofollow">
+    <title>CaseTrack | AI Assistant Prototype</title>
+    <link rel="stylesheet" href="../assets/css/shared.css">
+    <link rel="stylesheet" href="../assets/css/ai-assistant-prototype.css">
+</head>
+<body class="ai-prototype-body">
+    <main class="ai-prototype-stage" id="prototypeStage" hidden>
+        <header class="prototype-topline">
+            <a class="prototype-brand" href="dashboard.html" aria-label="Return to CaseTrack dashboard">
+                <img class="prototype-logo" src="../icons/casetrack-logo.svg" alt="CaseTrack — Case Management System">
+                <small class="prototype-brand-context">AI Assistant · Prototype</small>
+            </a>
+            <span class="prototype-synthetic-badge"><span aria-hidden="true"></span> Synthetic only</span>
+        </header>
+        <section class="prototype-intro" aria-labelledby="prototypeTitle">
+            <p class="prototype-eyebrow">PHASE 2A · ISOLATED PREVIEW</p>
+            <h1 id="prototypeTitle">A safer way to ask for help.</h1>
+            <p>This interface uses local, generic example commands. It does not connect to FIR records, run case tools, or send messages to an AI service.</p>
+            <div class="prototype-facts" aria-label="Prototype boundaries">
+                <span><b>Local</b> conversation</span>
+                <span><b>Synthetic</b> examples</span>
+                <span><b>No</b> external AI calls</span>
+            </div>
+        </section>
+        <section class="prototype-notice" aria-label="Privacy notice">
+            <span class="prototype-notice-icon" aria-hidden="true">✓</span>
+            <p><strong>Private by design</strong><br>Messages stay in this tab's memory. Unknown text is never forwarded to an external service.</p>
+        </section>
+        <button class="ai-launcher" id="aiLauncher" type="button" aria-controls="aiAssistantPanel" aria-expanded="false">
+            <span class="ai-launcher-icon" aria-hidden="true">✦</span>
+            <span>Ask CaseTrack</span>
+        </button>
+    </main>
+
+    <div class="ai-panel-backdrop" id="aiPanelBackdrop" hidden></div>
+    <section class="ai-assistant-panel" id="aiAssistantPanel" role="dialog" aria-modal="true" aria-labelledby="assistantTitle" aria-describedby="assistantPrivacy" hidden>
+        <header class="ai-panel-header">
+            <div class="ai-panel-heading">
+                <span class="ai-panel-mark" aria-hidden="true">✦</span>
+                <div>
+                    <h2 id="assistantTitle">CaseTrack Assistant</h2>
+                    <p><span class="ai-local-dot" aria-hidden="true"></span> Prototype · local only</p>
+                </div>
+            </div>
+            <div class="ai-panel-actions">
+                <button class="ai-icon-button" id="clearConversation" type="button" aria-label="Clear conversation" title="Clear conversation">↺</button>
+                <button class="ai-icon-button" id="closeAssistant" type="button" aria-label="Close assistant" title="Close assistant">×</button>
+            </div>
+        </header>
+
+        <p class="ai-offline-banner" id="offlineBanner" role="status" hidden>You appear to be offline. This prototype still works locally.</p>
+        <div class="ai-error-banner" id="assistantError" role="alert" hidden>Something went wrong in the local prototype. Try again.</div>
+
+        <div class="ai-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Assistant conversation">
+            <div class="ai-empty-state" id="emptyState">
+                <span class="ai-empty-mark" aria-hidden="true">✦</span>
+                <h3>How can I help?</h3>
+                <p>Try a generic command below. Do not enter real case information in this prototype.</p>
+                <div class="ai-suggestions" id="suggestions" aria-label="Suggested commands">
+                    <button type="button" class="ai-suggestion" data-command="What can you do?">What can you do?</button>
+                    <button type="button" class="ai-suggestion" data-command="Show privacy status">Show privacy status</button>
+                    <button type="button" class="ai-suggestion" data-command="Show accessibility tips">Accessibility tips</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-compose-area">
+            <p class="ai-privacy-note" id="assistantPrivacy"><span aria-hidden="true">⌑</span> Local prototype · Nothing is sent to OpenAI</p>
+            <form class="ai-composer" id="assistantForm" autocomplete="off">
+                <label class="visually-hidden" for="assistantInput">Type a generic command</label>
+                <textarea id="assistantInput" name="message" rows="1" maxlength="300" placeholder="Ask a generic question…" required></textarea>
+                <button class="ai-send-button" id="sendMessage" type="submit" aria-label="Send message" disabled><span aria-hidden="true">↑</span></button>
+            </form>
+            <p class="ai-compose-hint">Generic examples only · 300 characters max</p>
+        </div>
+    </section>
+
+    <main class="prototype-gate" id="prototypeGate" aria-labelledby="gateTitle">
+        <div class="prototype-gate-card">
+            <img class="prototype-gate-logo-mark" src="../icons/icon.svg" alt="">
+            <p class="prototype-eyebrow">CASETRACK · RESTRICTED PREVIEW</p>
+            <h1 id="gateTitle">Checking prototype access</h1>
+            <p id="gateMessage" role="status" aria-live="polite">The owner account is being verified. No case data is loaded.</p>
+            <a id="gateLoginLink" href="login.html" hidden>Sign in to CaseTrack</a>
+        </div>
+    </main>
+
+    <div class="ai-sr-only" id="assistantStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+    <script type="module" src="../components/ai-assistant-prototype/bootstrap.js"></script>
+</body>
+</html>

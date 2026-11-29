@@ -112,6 +112,97 @@ body.light-theme .cases-hero-mark::after { border-color: color-mix(in srgb, var(
 .cases-panel .cases-toolbar { margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--border-color); background: var(--surface-raised); }
 .cases-panel .cases-table-wrap { border: 0; border-radius: 0; background: transparent; }
 
+.cases-toolbar-end { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+
+.cases-filter-trigger {
+    position: relative;
+    display: inline-flex;
+    min-height: 38px;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    color: var(--text-primary);
+    background: var(--surface);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cases-filter-trigger:hover { border-color: var(--brand-primary); }
+.cases-filter-trigger svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.cases-filter-count { display: grid; min-width: 19px; height: 19px; place-items: center; border-radius: 99px; color: #08251d; background: var(--brand-primary); font-size: 10px; }
+
+.cases-filter-dialog {
+    width: min(620px, calc(100vw - 32px));
+    max-width: 620px;
+    max-height: min(86vh, 720px);
+    padding: 0;
+    overflow: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    color: var(--text-primary);
+    background: var(--surface);
+    box-shadow: 0 24px 80px rgba(0,0,0,.42);
+}
+
+.cases-filter-dialog::backdrop { background: rgba(3,10,19,.68); backdrop-filter: blur(3px); }
+.cases-filter-dialog form { display: grid; gap: 18px; padding: 22px; }
+.cases-filter-dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.cases-filter-dialog-head h2 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+.cases-filter-dialog-head p { margin: 5px 0 0; color: var(--text-muted); font-size: 12px; }
+.cases-filter-close { display: grid; width: 34px; height: 34px; flex: 0 0 34px; place-items: center; border: 1px solid var(--border-color); border-radius: 9px; color: var(--text-primary); background: var(--surface-raised); font-size: 21px; cursor: pointer; }
+
+.cases-filter-reset {
+    border: 0;
+    padding: 6px 2px;
+    color: var(--brand-primary);
+    background: transparent;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.cases-filter-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.cases-filter-dialog-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-color); }
+.cases-filter-dialog-actions > div { display: flex; gap: 8px; }
+.cases-filter-dialog-actions .btn { min-height: 38px; }
+
+.cases-filter-grid label {
+    display: grid;
+    gap: 6px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 650;
+}
+
+.cases-filter-grid select,
+.cases-filter-grid input {
+    min-width: 0;
+    min-height: 38px;
+    padding: 8px 10px;
+    border-color: var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    background: var(--surface-raised);
+    font: inherit;
+    font-size: 12px;
+}
+
+.cases-filter-grid select:focus-visible,
+.cases-filter-grid input:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+
 .cases-toolbar {
     display: flex;
     align-items: center;
@@ -166,6 +257,9 @@ body.light-theme[data-page="cases"] .cases-table tbody tr:hover { background: rg
 
 @media (max-width: 640px) {
     .case-total-count { margin-left: 0; }
+    .cases-toolbar-end { margin-left: 0; }
+    .cases-filter-dialog form { padding: 18px; }
+    .cases-filter-grid { grid-template-columns: 1fr; }
 }
 
 .cases-table-wrap {

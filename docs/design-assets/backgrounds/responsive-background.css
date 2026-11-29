@@ -1,0 +1,25 @@
+/* Example only: replace selector with CaseTrack's existing dark-theme background container.
+   Keep light mode, existing sizing, layout and interactions untouched.
+   Paths are relative to this CSS file. */
+.casetrack-dark-background {
+  background-color: #061928;
+  background-image: url("./assets/background-laptop.webp");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+@media (min-width: 1600px) {
+  .casetrack-dark-background { background-image: url("./assets/background-desktop.webp"); }
+}
+@media (min-width: 2560px), (min-width: 1600px) and (min-resolution: 2dppx) {
+  .casetrack-dark-background { background-image: url("./assets/background-4k.webp"); }
+}
+@media (max-width: 1280px) and (orientation: landscape) {
+  .casetrack-dark-background { background-image: url("./assets/background-tablet-landscape.webp"); }
+}
+@media (orientation: portrait) {
+  .casetrack-dark-background { background-image: url("./assets/background-tablet-portrait.webp"); }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .casetrack-dark-background { background-image: url("./assets/background-mobile.webp"); }
+}
