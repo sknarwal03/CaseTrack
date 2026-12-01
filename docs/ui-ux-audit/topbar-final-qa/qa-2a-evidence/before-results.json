@@ -1,0 +1,162 @@
+[
+  {
+    "theme": "dark",
+    "width": 375,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "violations": [
+      {
+        "id": "aria-prohibited-attr",
+        "targets": [
+          [
+            ".pd-avatar"
+          ]
+        ]
+      },
+      {
+        "id": "label-content-name-mismatch",
+        "targets": [
+          [
+            ".ai-topbar-button"
+          ]
+        ]
+      }
+    ]
+  }
+]

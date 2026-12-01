@@ -1,0 +1,142 @@
+﻿/* Dashboard reference treatment. The case-status chart is intentionally untouched. */
+body[data-page="dashboard"]:not(.light-theme) {
+    --page-bg: #00263c;
+    background: radial-gradient(ellipse at 75% 0%, #006266 0%, transparent 40%), radial-gradient(ellipse at 25% 100%, #005278 0%, transparent 48%), #001b33;
+}
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero,
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card,
+body[data-page="dashboard"]:not(.light-theme) .panel-trend {
+    border: 1px solid rgba(188, 246, 255, .8);
+    background: radial-gradient(ellipse at 12% 0%, rgba(132, 213, 255, .48), transparent 35%), radial-gradient(ellipse at 85% 110%, rgba(0, 255, 213, .36), transparent 45%), linear-gradient(135deg, rgba(8, 77, 119, .94), rgba(0, 50, 78, .96) 54%, rgba(0, 82, 91, .9));
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.65), inset 0 -4px 7px rgba(62, 235, 255, .45), 0 4px 12px rgba(0, 201, 255, .35), 0 12px 24px rgba(0, 6, 23, .4);
+}
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero { border-radius: 32px; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero-divider { display: none; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero h1 { color: #fff; text-shadow: 0 2px 8px #004278; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero .dashboard-hero-subtitle { color: #f1f9ff; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero-badge {
+    border-color: rgba(176, 237, 255, .7);
+    background: linear-gradient(180deg, rgba(100, 178, 221, .65), rgba(3, 64, 99, .84));
+    box-shadow: inset 0 2px 5px #c8f7ff99, inset 0 -2px 5px #00c8ff55, 0 3px 9px #001c37aa;
+    color: white;
+}
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero-badge svg,
+body[data-page="dashboard"]:not(.light-theme) .dashboard-date svg { stroke: #15ffdf; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-hero .new-case {
+    border-radius: 999px;
+    border-color: #aafff1;
+    background: linear-gradient(180deg, #b8fff0 0%, #00e4b2 26%, #00b98e 68%, #4affde 100%);
+    box-shadow: inset 0 2px 5px #fff, inset 0 -3px 5px #00fff2, 0 0 18px #00f5c799;
+    color: #002a2c;
+}
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card { min-height: 135px; border-radius: 27px; padding: 18px 22px; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card:nth-child(2),
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card:nth-child(3) { box-shadow: inset 0 2px 5px #ffffffaa, inset 0 -4px 7px #58ffe7aa, 0 4px 14px #00ffd477; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card:nth-child(5),
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card:nth-child(6) { box-shadow: inset 0 2px 5px #ffffffaa, inset 0 -4px 7px #f5aaffaa, 0 4px 14px #ce72ff77; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-icon { width: 42px; height: 42px; background: transparent; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-icon svg { width: 38px; height: 38px; stroke-width: 2; }
+body[data-page="dashboard"]:not(.light-theme) .kpi-blue,
+body[data-page="dashboard"]:not(.light-theme) .kpi-cyan,
+body[data-page="dashboard"]:not(.light-theme) .kpi-purple { color: #28caff; }
+body[data-page="dashboard"]:not(.light-theme) .kpi-amber { color: #ffd430; }
+body[data-page="dashboard"]:not(.light-theme) .kpi-green { color: #29ffc3; }
+body[data-page="dashboard"]:not(.light-theme) .kpi-red { color: #ff719a; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-card .dashboard-kpi-value-row > strong { color: white; font-size: 38px; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-card > p { color: white; font-size: 16px; font-weight: 500; }
+body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-year { color: #d7f5ff; }
+body[data-page="dashboard"]:not(.light-theme) .panel-trend { border-radius: 30px; }
+body[data-page="dashboard"]:not(.light-theme) .panel-trend h2 { color: white; font-size: 22px; }
+body[data-page="dashboard"]:not(.light-theme) .panel-trend .mini-icon { color: #8ffff0; background: linear-gradient(135deg, #14e5c0, #087790); border: 1px solid #80fff2; box-shadow: 0 0 12px #00ffd188; border-radius: 50%; }
+@media (min-width: 1024px) {
+    body[data-page="dashboard"]:not(.light-theme) .topbar { margin: 10px 16px 0; height: calc(var(--app-header-height) - 10px); min-height: 0; border: 1px solid #91dfff; border-radius: 999px; background: linear-gradient(115deg, #0c4d7c, #002746 54%, #005f62); box-shadow: inset 0 2px 5px #d6faffaa, inset 0 -3px 6px #42d8ff88, 0 4px 18px #00bffb55; }
+    body[data-page="dashboard"]:not(.light-theme) .topbar-brand { border: 0; margin-left: 0; }
+    body[data-page="dashboard"]:not(.light-theme) .topbar .global-search-wrap { border: 0; }
+    body[data-page="dashboard"]:not(.light-theme) .topbar .search { border-radius: 999px; color: white; background: linear-gradient(180deg, #4b94b6aa, #07476a); border-color: #a6eaff; box-shadow: inset 0 2px 5px #e8ffff99, inset 0 -2px 5px #00bfff77; }
+    body[data-page="dashboard"]:not(.light-theme) .topbar .ai-topbar-button { border-radius: 999px; color: white; background: linear-gradient(180deg, #1684a1, #004d62); box-shadow: inset 0 2px 4px #b9ffffaa, 0 2px 9px #00ffe088; }
+    body[data-page="dashboard"]:not(.light-theme) .sidebar { margin: 12px 0 12px 12px; width: calc(var(--app-sidebar-width) - 12px); height: calc(100dvh - var(--app-header-height) - 24px); border: 1px solid #9ce8ff !important; border-radius: 32px; background: linear-gradient(180deg, #126994, #00334e 42%, #075775) !important; box-shadow: inset 0 3px 6px #d2fbffbb, inset 0 -4px 6px #64eaffaa, 0 4px 14px #00bfff66; }
+    body[data-page="dashboard"]:not(.light-theme) .sidebar .nav-item { background: transparent; }
+    body[data-page="dashboard"]:not(.light-theme) .sidebar #sidebarNav .nav-item.active { background: linear-gradient(180deg, #8cfff2, #00d7b0 50%, #00a9a7); border-color: #bffff9; box-shadow: inset 0 2px 5px #fff9, 0 0 13px #00ffdc; }
+}
+@media (max-width: 767px) {
+    body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-grid .dashboard-kpi-card { min-height: 105px; padding: 13px; border-radius: 20px; }
+    body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-card .dashboard-kpi-value-row > strong { font-size: 30px; }
+    body[data-page="dashboard"]:not(.light-theme) .dashboard-kpi-card > p { font-size: 13px; }
+}
+
+/* Clear glass topbar: content scrolls behind the sheet. */
+body[data-page="dashboard"] .topbar,
+body.light-theme[data-page="dashboard"] .topbar {
+    background-color: transparent !important;
+    background-image: linear-gradient(135deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .025) 55%, rgba(165, 239, 255, .08)) !important;
+    border-color: rgba(220, 250, 255, .48) !important;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, .45), inset 0 -1px 2px rgba(200, 245, 255, .2), 0 3px 12px rgba(0, 15, 30, .12) !important;
+    -webkit-backdrop-filter: blur(2px) saturate(115%);
+    backdrop-filter: blur(2px) saturate(115%);
+}
+@media (min-width: 781px) {
+    body[data-page="dashboard"] .main { grid-row: 1 / 3; }
+    body[data-page="dashboard"] .main > .content { padding-top: calc(var(--app-header-height) + 26px); }
+}
+
+/* A thicker polished glass edge while keeping the sheet clear. */
+body[data-page="dashboard"] .topbar,
+body.light-theme[data-page="dashboard"] .topbar {
+    background-image: linear-gradient(180deg, rgba(255, 255, 255, .23) 0%, rgba(225, 251, 255, .08) 18%, rgba(255, 255, 255, .025) 65%, rgba(164, 232, 245, .15) 100%) !important;
+    border: 2px solid rgba(222, 250, 255, .6) !important;
+    box-shadow: inset 0 2px 3px rgba(255, 255, 255, .7), inset 0 -4px 5px rgba(164, 231, 243, .32), inset 2px 0 4px rgba(255, 255, 255, .25), 0 3px 0 rgba(122, 203, 220, .24), 0 7px 14px rgba(0, 15, 30, .2) !important;
+}
+
+/* Give every topbar control breathing room and keep the sheet inside the viewport. */
+body[data-page="dashboard"] .topbar {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: calc(100% - 20px);
+    height: 68px;
+    min-height: 68px;
+    margin: 8px 10px 0;
+    padding: 0 16px;
+}
+body[data-page="dashboard"] .topbar .topbar-brand,
+body[data-page="dashboard"] .topbar .global-search-wrap,
+body[data-page="dashboard"] .topbar .profile {
+    align-self: center;
+}
+body[data-page="dashboard"] .topbar .topbar-brand { display: flex; align-items: center; padding-block: 0; }
+body[data-page="dashboard"] .topbar .global-search-wrap { min-width: 0; padding-right: 0; }
+body[data-page="dashboard"] .topbar .profile { display: flex; align-items: center; gap: 12px; }
+body[data-page="dashboard"] .topbar .notification-wrap { display: flex; align-items: center; padding-right: 0; border-right: 0; }
+@media (min-width: 781px) {
+    body[data-page="dashboard"] .layout { --app-header-height: 84px; }
+    body[data-page="dashboard"] .topbar { width: calc(100% - 32px); margin: 8px 16px 0; }
+    body[data-page="dashboard"] .topbar .topbar-brand { flex: 0 1 244px; min-width: 0; }
+    body[data-page="dashboard"] .topbar .global-search-wrap { flex: 1 1 320px; }
+    body[data-page="dashboard"] .topbar .search { width: 100%; box-sizing: border-box; }
+}
+@media (max-width: 780px) {
+    body[data-page="dashboard"] .topbar { gap: 7px; padding: 0 10px; }
+    body[data-page="dashboard"] .topbar .profile { gap: 5px; }
+}
+
+/* Rounded rectangle instead of pill-shaped ends. */
+body[data-page="dashboard"] .topbar { border-radius: 20px; }
+body[data-page="dashboard"]:not(.light-theme) .topbar { border-radius: 20px; }
+
+/* Separate the wordmark visually from its icon and give it a lit glass relief. */
+@media (min-width: 1024px) {
+    body[data-page="dashboard"] .topbar-brand-picture { position: relative; }
+    body[data-page="dashboard"] .topbar-brand-image { clip-path: inset(0 75% 0 0); }
+    body[data-page="dashboard"] .topbar-brand-picture::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url('../images/branding/casetrack-logo-dark.webp') left center / contain no-repeat;
+        clip-path: inset(0 0 0 25%);
+        transform: translateX(5px);
+        filter: drop-shadow(0 -1px 1px rgba(255, 255, 255, .75)) drop-shadow(0 3px 2px rgba(0, 20, 39, .85)) drop-shadow(0 5px 4px rgba(0, 12, 26, .45));
+        pointer-events: none;
+    }
+    body.light-theme[data-page="dashboard"] .topbar-brand-picture::after { background-image: url('../images/branding/casetrack-logo-light.webp'); }
+}

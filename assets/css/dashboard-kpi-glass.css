@@ -1,0 +1,72 @@
+/* Reference-inspired glass treatment, scoped to dashboard KPI cards. */
+body[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card {
+    --kpi-accent: #00d9ff;
+    --kpi-glow: rgba(0, 219, 255, .75);
+    --kpi-tint: rgba(0, 141, 192, .22);
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    min-height: 164px;
+    padding: 15px 10px 35px;
+    border: 1px solid var(--kpi-accent);
+    border-radius: 23px;
+    color: #fff;
+    text-align: center;
+    background: radial-gradient(ellipse at 50% 115%, var(--kpi-tint), transparent 52%), linear-gradient(135deg, rgba(105,205,235,.07), rgba(2,34,54,.18) 48%, rgba(1,30,46,.18));
+    -webkit-backdrop-filter: blur(3px) saturate(120%);
+    backdrop-filter: blur(3px) saturate(120%);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,.85), inset 0 -2px 7px var(--kpi-tint), 0 5px 14px rgba(0,12,29,.28);
+}
+body[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="active"] { --kpi-accent:#ffb027; --kpi-glow:rgba(255,159,20,.8); --kpi-tint:rgba(255,151,0,.23); }
+body[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="disposed"] { --kpi-accent:#00edab; --kpi-glow:rgba(0,255,165,.8); --kpi-tint:rgba(0,202,131,.25); }
+body[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="today"] { --kpi-accent:#00beff; --kpi-glow:rgba(0,190,255,.8); --kpi-tint:rgba(0,143,220,.23); }
+body[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="overdue"] { --kpi-accent:#ff536e; --kpi-glow:rgba(255,50,91,.8); --kpi-tint:rgba(255,48,96,.22); }
+body[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="po"] { --kpi-accent:#a66aff; --kpi-glow:rgba(168,70,255,.8); --kpi-tint:rgba(129,59,240,.26); }
+body[data-page="dashboard"] .dashboard-kpi-card::before {
+    content:""; position:absolute; z-index:-1; inset:1px; border-radius:inherit; pointer-events:none;
+    background:linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.06) 28%, transparent 58%), radial-gradient(ellipse at 25% 0%, rgba(255,255,255,.15), transparent 55%);
+}
+body[data-page="dashboard"] .dashboard-kpi-card::after {
+    content:""; position:absolute; z-index:-1; bottom:21px; left:21%; width:58%; height:12px; border:1px solid var(--kpi-accent); border-radius:50%;
+    box-shadow:0 0 5px #fff, 0 0 14px var(--kpi-glow), 0 6px 16px var(--kpi-glow), inset 0 -3px 6px var(--kpi-glow); pointer-events:none;
+}
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-value-row { display:flex; flex-direction:column; justify-content:center; gap:5px; }
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon { display:grid; place-items:center; width:36px; height:36px; background:transparent; color:var(--kpi-accent); filter:drop-shadow(0 0 5px var(--kpi-glow)); }
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon svg,
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon img { width:33px; height:33px; stroke-width:2; }
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-value-row > strong { color:#fff; font-size:32px; line-height:1; }
+body[data-page="dashboard"] .dashboard-kpi-card > p { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; gap:2px; color:#fff; font-size:13px; font-weight:650; line-height:1.2; }
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-year { display:none; }
+body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-year-dot { display:none; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card {
+    color:#061e4b;
+    background:radial-gradient(ellipse at 80% 0%, var(--kpi-tint), transparent 65%), linear-gradient(145deg, rgba(249,253,255,.23), rgba(224,243,255,.19) 55%, rgba(248,253,255,.24));
+    box-shadow:inset 0 2px 5px #fff, inset 0 -3px 7px rgba(255,255,255,.9), 0 7px 14px rgba(14,100,146,.2);
+}
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="active"] { --kpi-accent:#f58c00; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="disposed"] { --kpi-accent:#00bb63; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="today"] { --kpi-accent:#087df3; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="overdue"] { --kpi-accent:#fa254c; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="po"] { --kpi-accent:#8c28ef; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card[data-kpi-card="total"] { --kpi-accent:#0085ef; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon { filter:none; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-value-row > strong,
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card > p { color:#071b49; }
+body.light-theme[data-page="dashboard"] .dashboard-kpi-card::after { box-shadow:0 3px 4px var(--kpi-tint), inset 0 -3px 3px var(--kpi-glow); }
+body[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card:hover,
+body.light-theme[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card:hover { border-color:var(--kpi-accent); }
+body[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card:focus-visible { outline:3px solid var(--kpi-accent); outline-offset:3px; }
+@media (max-width:767px) {
+    body[data-page="dashboard"] .dashboard-kpi-grid .dashboard-kpi-card { min-height:150px; padding:13px 8px 32px; border-radius:19px; }
+    body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon { width:32px; height:32px; }
+    body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon svg,
+    body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-icon img { width:30px; height:30px; }
+    body[data-page="dashboard"] .dashboard-kpi-card .dashboard-kpi-value-row > strong { font-size:29px; }
+    body[data-page="dashboard"] .dashboard-kpi-card > p { font-size:12px; }
+    body[data-page="dashboard"] .dashboard-kpi-card::after { bottom:19px; height:10px; }
+}

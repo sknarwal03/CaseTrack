@@ -1,0 +1,27 @@
+﻿import { test } from '@playwright/test';
+import { installLocalOnlyNetworkGuard, openCases } from './helpers.js';
+import { writeFile, mkdir } from 'node:fs/promises';
+import AxeBuilder from '@axe-core/playwright';
+const dir='docs/ui-ux-audit/topbar-final-qa/evidence';
+test('isolated topbar audit', async ({page}) => {
+ test.setTimeout(300000); await mkdir(dir,{recursive:true}); await installLocalOnlyNetworkGuard(page); await openCases(page); await page.goto('/CaseTrack/pages/dashboard.html'); await page.locator('#appTopbar').waitFor();
+ const data={viewports:[],pages:[],checks:{},axe:[]};
+ const sizes=[[320,568],[360,640],[375,667],[390,844],[414,896],[430,932],[600,800],[768,1024],[820,1180],[1024,768],[872,768],[980,633],[1024,600],[1280,720],[1366,768],[1440,900],[1536,864],[1920,1080],[2560,1440],[3840,2160],[767,768],[769,768],[779,768],[780,768],[781,768]];
+ for(const theme of ['dark','light']) {
+   await page.evaluate(t=>{localStorage.setItem('caseTrackTheme',t)},theme); await page.reload(); await page.locator('#appTopbar').waitFor();
+   for(const [width,height] of sizes){ await page.setViewportSize({width,height}); await page.waitForTimeout(40);
+    const m=await page.evaluate(()=>{const selectors=['.topbar-brand','.search','.ai-topbar-button','#themeToggle','#notificationToggle','.profile-trigger'];const h=document.querySelector('#appTopbar').getBoundingClientRect();const items=selectors.map(s=>{let e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);return {selector:s,x:r.x,y:r.y,w:r.width,h:r.height,display:c.display,visible:r.width>0&&r.height>0}});const visible=items.filter(x=>x.visible);const overlaps=[];for(let i=0;i<visible.length;i++)for(let j=i+1;j<visible.length;j++){let a=visible[i],b=visible[j];if(a.x<b.x+b.w-1&&b.x<a.x+a.w-1&&a.y<b.y+b.h-1&&b.y<a.y+a.h-1)overlaps.push([a.selector,b.selector]);}return {viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,header:{x:h.x,y:h.y,w:h.width,h:h.height},items,overlaps,brandSource:document.querySelector('#topbarBrandImage').currentSrc,brandImage:document.querySelector('#topbarBrandImage').complete&&document.querySelector('#topbarBrandImage').naturalWidth>0}});
+    data.viewports.push({theme,width,height,...m}); if([[320,568],[768,1024],[1366,768]].some(([w,h])=>w===width&&h===height))await page.locator('#appTopbar').screenshot({path:`${dir}/topbar-${theme}-${width}x${height}.png`,animations:'disabled'});
+   }
+   await page.setViewportSize({width:1366,height:768}); const axe=await new AxeBuilder({page}).include('#appTopbar').analyze();data.axe.push({theme,violations:axe.violations.map(v=>({id:v.id,impact:v.impact,help:v.help,nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))});
+ }
+ await page.evaluate(()=>{localStorage.setItem('caseTrackTheme','dark')});await page.reload();await page.locator('#appTopbar').waitFor();
+ const paths=['dashboard','cases','fir-register','fir-index','fir-statusmap','register-diary','po-cases','disposed-cases','report','settings','all-judges','manage-io','admin-panel'];
+ for(const name of paths){try{await page.goto(`/CaseTrack/pages/${name}.html`,{waitUntil:'domcontentloaded',timeout:12000});await page.waitForTimeout(400);data.pages.push({page:name,url:page.url(),topbar:await page.locator('#appTopbar').count(),search:await page.locator('#globalSearch').count()});}catch(e){data.pages.push({page:name,error:String(e).slice(0,180)});}}
+ await page.goto('/CaseTrack/pages/dashboard.html');await page.locator('#appTopbar').waitFor();
+ const bell=page.locator('#notificationToggle');await bell.click();data.checks.notificationOpen=await page.locator('#notificationPanel').evaluate(e=>e.classList.contains('show'));await page.keyboard.press('Escape');data.checks.notificationClosedOnEscape=!(await page.locator('#notificationPanel').evaluate(e=>e.classList.contains('show')));await page.locator('body').click({position:{x:800,y:160}});
+ await page.locator('.profile-trigger').click();data.checks.profileOpen=await page.locator('.profile-dropdown').evaluate(e=>e.classList.contains('open'));await page.keyboard.press('Escape');data.checks.profileClosedOnEscape=!(await page.locator('.profile-dropdown').evaluate(e=>e.classList.contains('open')));
+ await page.locator('#globalSearch').fill('synthetic-nonexistent-search');await page.waitForTimeout(1000);data.checks.searchNoResults=(await page.locator('#globalSearchResults').innerText()).includes('No matching');await page.keyboard.press('Escape');data.checks.searchEscape=await page.locator('#globalSearchResults').isHidden();
+ for(const count of [0,1,3,9,10,99,100]){await page.evaluate(n=>window.dispatchEvent(new CustomEvent('caseTrackNotificationsUpdated',{detail:{notifications:Array.from({length:n},()=>({title:'Synthetic',message:'Synthetic'}))}})),count);data.checks[`badge${count}`]=await bell.evaluate(e=>({count:e.dataset.count,content:getComputedStyle(e,'::after').content,display:getComputedStyle(e,'::after').display,width:getComputedStyle(e,'::after').width}));}
+ await writeFile(`${dir}/measurements.json`,JSON.stringify(data,null,2));
+});

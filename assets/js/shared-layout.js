@@ -61,6 +61,7 @@ const TOPBAR_HTML = /* html */ `
             <source id="topbarBrandCompactSource" media="(max-width: 767px)" srcset="${BRANDING_ASSETS.dark.icon}">
             <img id="topbarBrandImage" class="topbar-brand-image" src="${BRANDING_ASSETS.dark.logo}" alt="">
         </picture>
+        <img class="topbar-brand-wordmark" src="${BRANDING_ASSETS.dark.logo}" alt="" aria-hidden="true">
     </a>
     <div class="global-search-wrap">
     <label class="search" for="globalSearch">
@@ -70,7 +71,7 @@ const TOPBAR_HTML = /* html */ `
     <div class="global-search-results" id="globalSearchResults" role="listbox" hidden></div>
     </div>
     <div class="profile">
-        <a class="ai-topbar-button" href="ai-assistant-prototype.html" title="Open the isolated AI Assistant prototype" aria-label="Open AI Assistant prototype">
+        <a class="ai-topbar-button" href="ai-assistant-prototype.html" title="Open the isolated AI Assistant prototype" aria-label="CaseTrack AI: Open AI Assistant prototype">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>
             <span>CaseTrack AI</span>
         </a>
@@ -169,6 +170,8 @@ function applyTheme(theme) {
     const compactBrandSource = document.getElementById("topbarBrandCompactSource");
     const branding = BRANDING_ASSETS[isLight ? "light" : "dark"];
     if (brandLogo) brandLogo.src = branding.logo;
+    const wordmark = document.querySelector(".topbar-brand-wordmark");
+    if (wordmark) wordmark.src = branding.logo;
     if (compactBrandSource) compactBrandSource.srcset = branding.icon;
 
     const settingsSwitch = document.getElementById("themeSwitch");
@@ -176,7 +179,7 @@ function applyTheme(theme) {
 
     const btn = document.getElementById("themeToggle");
     if (btn) {
-        btn.textContent = isLight ? "☀" : "☼";
+        btn.innerHTML = '<svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 2v2.1M12 19.9V22M2 12h2.1M19.9 12H22M4.93 4.93l1.49 1.49m11.16 11.16 1.49 1.49m0-14.14-1.49 1.49M6.42 17.58l-1.49 1.49"/></svg>';
         btn.setAttribute("aria-label", isLight ? "Switch to dark theme" : "Switch to light theme");
         btn.setAttribute("aria-pressed", String(isLight));
     }
@@ -268,22 +271,37 @@ function initNotifications() {
             if (notification.caseId) {
                 item.type = "button";
                 item.addEventListener("click", async () => {
+                    const previousError = item.querySelector('[role="alert"]');
+                    if (previousError) previousError.remove();
+                    const showError = message => {
+                        const status = document.createElement("small");
+                        status.setAttribute("role", "alert");
+                        status.textContent = message;
+                        item.append(status);
+                    };
                     const caseCollection = notification.caseCollection || 'cases';
                     const caseKey = `${caseCollection}:${notification.caseId}`;
                     let caseItem = casesById.get(caseKey);
                     if (!caseItem) {
                         try {
-                            const snapshot = await getDoc(doc(db, caseCollection, notification.caseId));
-                            if (!snapshot.exists()) throw new Error("The case no longer exists.");
-                            caseItem = { id: snapshot.id, _collectionName: caseCollection, ...snapshot.data() };
+                            const snapshot = await getDocFromServer(doc(db, caseCollection, notification.caseId));
+                            if (!snapshot.exists()) {
+                                showError("This case no longer exists.");
+                                return;
+                            }
+                            caseItem = { ...snapshot.data(), id: snapshot.id, _collectionName: caseCollection };
                             casesById.set(caseKey, caseItem);
                         } catch (error) {
-                            console.error(`Could not load case ${notification.caseId} from its hearing reminder:`, error);
+                            console.error("Could not load the case for this hearing reminder:", error);
+                            showError(error?.code === "permission-denied"
+                                ? "You don't have permission to open this case."
+                                : "Could not load this case. Please try again.");
                             return;
                         }
                     }
                     if (typeof window.openNotificationDateDialog !== "function") {
                         console.error("The date update dialog is unavailable for this hearing reminder.");
+                        showError("The date update dialog is unavailable. Please try again.");
                         return;
                     }
                     void window.openNotificationDateDialog(caseItem);
@@ -389,6 +407,11 @@ function initNotifications() {
             panel.classList.remove("show");
         }
     });
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape" || !panel.classList.contains("show")) return;
+        panel.classList.remove("show");
+        toggle.focus();
+    });
 }
 
 /* =========================================================
@@ -419,6 +442,7 @@ function applyProfileAvatar(gender = getProfileAvatarGender()) {
         image.alt = "";
         image.setAttribute("aria-hidden", "true");
         container.replaceChildren(image);
+        container.setAttribute("role", "img");
         container.setAttribute("aria-label", imageUrl === PROFILE_AVATARS[selection] ? `${selection === "female" ? "Female" : "Male"} profile avatar` : "Profile picture");
         container.removeAttribute("title");
     });

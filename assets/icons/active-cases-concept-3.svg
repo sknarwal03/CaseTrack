@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Active Cases court icon concept</title>
+  <defs><linearGradient id="ink" x1="10" y1="8" x2="55" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="#ffc15a"/><stop offset=".52" stop-color="#ffb027"/><stop offset="1" stop-color="#ed8900"/></linearGradient></defs>
+  <path d="m13 23 19-12 19 12H13ZM17 28v17m10-17v17m10-17v17m10-17v17M12 51h40" stroke="url(#ink)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="47" r="8" fill="#ffb027" stroke="#ffb027" stroke-width="2"/>
+  <path d="m46 43 5 4-5 4v-8Z" fill="white"/>
+</svg>

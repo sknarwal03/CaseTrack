@@ -1,0 +1,42 @@
+[
+  {
+    "theme": "dark",
+    "width": 375,
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 768,
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1366,
+    "violations": []
+  },
+  {
+    "theme": "dark",
+    "width": 1920,
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 768,
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 1366,
+    "violations": []
+  },
+  {
+    "theme": "light",
+    "width": 1920,
+    "violations": []
+  }
+]

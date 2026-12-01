@@ -1,0 +1,12 @@
+{
+  "browser": "Microsoft Edge",
+  "version": "158.0.4370.45",
+  "viewport": "1366x768",
+  "theme": "default dark",
+  "observations": {
+    "search": true,
+    "bar": true,
+    "overflow": false,
+    "backdrop": "blur(16px) saturate(1.45)"
+  }
+}

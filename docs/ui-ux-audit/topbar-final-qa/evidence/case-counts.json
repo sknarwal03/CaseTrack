@@ -1,0 +1,10 @@
+{
+  "total": 102,
+  "counts": {
+    "PASS": 76,
+    "FAIL": 5,
+    "BLOCKED": 3,
+    "NOT TESTED": 18,
+    "NOT APPLICABLE": 0
+  }
+}

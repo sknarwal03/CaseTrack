@@ -1,0 +1,3798 @@
+{
+  "viewports": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "height": 568,
+      "viewport": 320,
+      "scrollWidth": 320,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 310,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 32,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 159,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 202,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 262,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "height": 640,
+      "viewport": 360,
+      "scrollWidth": 360,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 72,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 199,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 242,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 302,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 375,
+      "height": 667,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 365,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 87,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 214,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 257,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 317,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 380,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 84,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 225,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 268,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 328,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 414,
+      "height": 896,
+      "viewport": 414,
+      "scrollWidth": 414,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 404,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 108,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 249,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 292,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 352,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 430,
+      "height": 932,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 420,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 124,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 265,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 308,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 368,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 600,
+      "height": 800,
+      "viewport": 600,
+      "scrollWidth": 600,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 590,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 38,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 117,
+          "y": 11.5,
+          "w": 202.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 347.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 478,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 538,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 758,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 264.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 515.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 646,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 706,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 820,
+      "height": 1180,
+      "viewport": 820,
+      "scrollWidth": 820,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 810,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 302.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 497.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 636,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 693,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 756,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 768,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1014,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 177,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 193,
+          "y": 16,
+          "w": 461.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 695.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 834,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 891,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 954,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 872,
+      "height": 768,
+      "viewport": 872,
+      "scrollWidth": 872,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 862,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 354.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 549.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 688,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 745,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 808,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 980,
+      "height": 633,
+      "viewport": 980,
+      "scrollWidth": 980,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 970,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 462.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 657.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 796,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 853,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 916,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "height": 600,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1014,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 177,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 193,
+          "y": 16,
+          "w": 461.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 695.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 834,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 891,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 954,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1280,
+      "height": 720,
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1270,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 692.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 951.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1090,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1147,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1210,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "height": 768,
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1356,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 778.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1037.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1176,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1233,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1296,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1430,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 852.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1111.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1250,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1307,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1370,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1536,
+      "height": 864,
+      "viewport": 1536,
+      "scrollWidth": 1536,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1526,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 948.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1207.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1346,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1403,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1466,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "height": 1080,
+      "viewport": 1920,
+      "scrollWidth": 1920,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1910,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 1332.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1591.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1730,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1787,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1850,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 2560,
+      "height": 1440,
+      "viewport": 2560,
+      "scrollWidth": 2560,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 2550,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 1972.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 2231.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 2370,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 2427,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 2490,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 3840,
+      "height": 2160,
+      "viewport": 3840,
+      "scrollWidth": 3840,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 3830,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 3252.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 3511.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 3650,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 3707,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 3770,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 767,
+      "height": 768,
+      "viewport": 767,
+      "scrollWidth": 767,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 757,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 38,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 117,
+          "y": 11.5,
+          "w": 369.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 514.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 645,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 705,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 769,
+      "height": 768,
+      "viewport": 769,
+      "scrollWidth": 769,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 759,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 265.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 516.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 647,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 707,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 779,
+      "height": 768,
+      "viewport": 779,
+      "scrollWidth": 779,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 769,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 275.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 526.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 657,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 717,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 780,
+      "height": 768,
+      "viewport": 780,
+      "scrollWidth": 780,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 770,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 276.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 527.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 658,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 718,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "dark",
+      "width": 781,
+      "height": 768,
+      "viewport": 781,
+      "scrollWidth": 781,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 771,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 263.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 458.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 597,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 654,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 717,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-dark.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "height": 568,
+      "viewport": 320,
+      "scrollWidth": 320,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 310,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 32,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 159,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 202,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 262,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "height": 640,
+      "viewport": 360,
+      "scrollWidth": 360,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 350,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 72,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 199,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 242,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 302,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 375,
+      "height": 667,
+      "viewport": 375,
+      "scrollWidth": 375,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 365,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 58,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 102,
+          "y": 11.5,
+          "w": 87,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 214,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 257,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 317,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "viewport": 390,
+      "scrollWidth": 390,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 380,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 84,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 225,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 268,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 328,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 414,
+      "height": 896,
+      "viewport": 414,
+      "scrollWidth": 414,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 404,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 108,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 249,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 292,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 352,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 430,
+      "height": 932,
+      "viewport": 430,
+      "scrollWidth": 430,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 420,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 34,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 113,
+          "y": 11.5,
+          "w": 124,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 265,
+          "y": 11.5,
+          "w": 38,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 308,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 368,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 600,
+      "height": 800,
+      "viewport": 600,
+      "scrollWidth": 600,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 590,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 38,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 117,
+          "y": 11.5,
+          "w": 202.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 347.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 478,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 538,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "height": 1024,
+      "viewport": 768,
+      "scrollWidth": 768,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 758,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 264.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 515.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 646,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 706,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 820,
+      "height": 1180,
+      "viewport": 820,
+      "scrollWidth": 820,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 810,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 302.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 497.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 636,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 693,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 756,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 768,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1014,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 177,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 193,
+          "y": 16,
+          "w": 461.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 695.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 834,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 891,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 954,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 872,
+      "height": 768,
+      "viewport": 872,
+      "scrollWidth": 872,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 862,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 354.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 549.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 688,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 745,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 808,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 980,
+      "height": 633,
+      "viewport": 980,
+      "scrollWidth": 980,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 970,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 462.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 657.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 796,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 853,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 916,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "height": 600,
+      "viewport": 1024,
+      "scrollWidth": 1024,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1014,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 177,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 193,
+          "y": 16,
+          "w": 461.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 695.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 834,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 891,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 954,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1280,
+      "height": 720,
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1270,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 692.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 951.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1090,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1147,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1210,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "height": 768,
+      "viewport": 1366,
+      "scrollWidth": 1366,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1356,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 778.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1037.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1176,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1233,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1296,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "viewport": 1440,
+      "scrollWidth": 1440,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1430,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 852.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1111.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1250,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1307,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1370,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1536,
+      "height": 864,
+      "viewport": 1536,
+      "scrollWidth": 1536,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1526,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 948.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1207.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1346,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1403,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1466,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "height": 1080,
+      "viewport": 1920,
+      "scrollWidth": 1920,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 1910,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 1332.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 1591.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 1730,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 1787,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 1850,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 2560,
+      "height": 1440,
+      "viewport": 2560,
+      "scrollWidth": 2560,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 2550,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 1972.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 2231.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 2370,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 2427,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 2490,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 3840,
+      "height": 2160,
+      "viewport": 3840,
+      "scrollWidth": 3840,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 3830,
+        "h": 60
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 6,
+          "y": 6,
+          "w": 202,
+          "h": 58,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 218,
+          "y": 16,
+          "w": 3252.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 3511.96875,
+          "y": 16,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 3650,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 3707,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 3770,
+          "y": 13,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 767,
+      "height": 768,
+      "viewport": 767,
+      "scrollWidth": 767,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 757,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 38,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 117,
+          "y": 11.5,
+          "w": 369.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 514.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 645,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 705,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-icon-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 769,
+      "height": 768,
+      "viewport": 769,
+      "scrollWidth": 769,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 759,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 265.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 516.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 647,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 707,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 779,
+      "height": 768,
+      "viewport": 779,
+      "scrollWidth": 779,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 769,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 275.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 526.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 657,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 717,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 780,
+      "height": 768,
+      "viewport": 780,
+      "scrollWidth": 780,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 770,
+        "h": 51
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 69,
+          "y": 6,
+          "w": 144,
+          "h": 49,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 223,
+          "y": 11.5,
+          "w": 276.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 527.96875,
+          "y": 11.5,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 658,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 0,
+          "display": "none",
+          "visible": false
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 718,
+          "y": 8.5,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    },
+    {
+      "theme": "light",
+      "width": 781,
+      "height": 768,
+      "viewport": 781,
+      "scrollWidth": 781,
+      "header": {
+        "x": 5,
+        "y": 5,
+        "w": 771,
+        "h": 50
+      },
+      "items": [
+        {
+          "selector": ".topbar-brand",
+          "x": 0,
+          "y": 6,
+          "w": 154,
+          "h": 48,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".search",
+          "x": 164,
+          "y": 11,
+          "w": 263.96875,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": ".ai-topbar-button",
+          "x": 458.96875,
+          "y": 11,
+          "w": 125.03125,
+          "h": 38,
+          "display": "flex",
+          "visible": true
+        },
+        {
+          "selector": "#themeToggle",
+          "x": 597,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": "#notificationToggle",
+          "x": 654,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "grid",
+          "visible": true
+        },
+        {
+          "selector": ".profile-trigger",
+          "x": 717,
+          "y": 8,
+          "w": 44,
+          "h": 44,
+          "display": "flex",
+          "visible": true
+        }
+      ],
+      "overlaps": [],
+      "brandSource": "http://127.0.0.1:5185/CaseTrack/assets/images/branding/casetrack-logo-light.webp",
+      "brandImage": true
+    }
+  ],
+  "pages": [
+    {
+      "page": "dashboard",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/dashboard.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "cases",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/cases.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "fir-register",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/fir-register.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "fir-index",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/fir-index.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "fir-statusmap",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/fir-statusmap.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "register-diary",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/register-diary.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "po-cases",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/po-cases.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "disposed-cases",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/disposed-cases.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "report",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/report.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "settings",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/settings.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "all-judges",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/all-judges.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "manage-io",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/manage-io.html",
+      "topbar": 1,
+      "search": 1
+    },
+    {
+      "page": "admin-panel",
+      "url": "http://127.0.0.1:5185/CaseTrack/pages/admin-panel.html",
+      "topbar": 1,
+      "search": 1
+    }
+  ],
+  "checks": {
+    "notificationOpen": true,
+    "notificationClosedOnEscape": false,
+    "profileOpen": true,
+    "profileClosedOnEscape": true,
+    "searchNoResults": true,
+    "searchEscape": true,
+    "badge0": {
+      "count": "0",
+      "content": "\"0\"",
+      "display": "none",
+      "width": "27%"
+    },
+    "badge1": {
+      "count": "1",
+      "content": "\"1\"",
+      "display": "grid",
+      "width": "12px"
+    },
+    "badge3": {
+      "count": "3",
+      "content": "\"3\"",
+      "display": "grid",
+      "width": "12px"
+    },
+    "badge9": {
+      "count": "9",
+      "content": "\"9\"",
+      "display": "grid",
+      "width": "12px"
+    },
+    "badge10": {
+      "count": "10",
+      "content": "\"10\"",
+      "display": "grid",
+      "width": "12px"
+    },
+    "badge99": {
+      "count": "99",
+      "content": "\"99\"",
+      "display": "grid",
+      "width": "12px"
+    },
+    "badge100": {
+      "count": "100",
+      "content": "\"100\"",
+      "display": "grid",
+      "width": "12px"
+    }
+  },
+  "axe": [
+    {
+      "theme": "dark",
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": [
+            {
+              "target": [
+                ".pd-avatar"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": [
+                ".ai-topbar-button"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "violations": [
+        {
+          "id": "aria-prohibited-attr",
+          "impact": "serious",
+          "help": "Elements must only use permitted ARIA attributes",
+          "nodes": [
+            {
+              "target": [
+                ".pd-avatar"
+              ],
+              "summary": "Fix all of the following:\n  aria-label attribute cannot be used on \"div\" elements with no valid role attribute."
+            }
+          ]
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "help": "Elements must have their visible text as part of their accessible name",
+          "nodes": [
+            {
+              "target": [
+                ".ai-topbar-button"
+              ],
+              "summary": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
