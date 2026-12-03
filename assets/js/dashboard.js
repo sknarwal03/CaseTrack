@@ -252,10 +252,10 @@ function updateDashboardTimeGreeting() {
     const timeIcon = document.querySelector('.dashboard-sun');
     if (timeIcon) {
         const icons = {
-            morning: '<svg viewBox="0 0 48 48"><path d="M8 31a16 16 0 0 1 32 0M24 5v7m-14 2 5 5m18 0 5-5M4 37h40M11 42h26"/></svg>',
-            afternoon: '<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="8"/><path d="M24 3v6m0 30v6M3 24h6m30 0h6M9.15 9.15l4.25 4.25m21.2 21.2 4.25 4.25m0-29.7-4.25 4.25m-21.2 21.2-4.25 4.25"/></svg>',
-            evening: '<svg viewBox="0 0 48 48"><path d="M8 30a16 16 0 0 1 32 0M24 7v7m-14 1 5 5m18 0 5-5M4 34h40M11 40h26"/></svg>',
-            night: '<svg viewBox="0 0 48 48"><path d="M35 7a18 18 0 1 0 7 31A19 19 0 0 1 35 7Z"/></svg>',
+            morning: '<svg viewBox="0 0 48 48"><defs><linearGradient id="greeting-glow" x2=".7" y2="1"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc329"/><stop offset="1" stop-color="#e98108"/></linearGradient></defs><path class="greeting-core" d="M12 31a12 12 0 0 1 24 0Z"/><path class="greeting-rays" d="M24 5v5M9.5 13.5l3.5 3.5M38.5 13.5 35 17M5 32h38M11 38h26M16 42h16"/></svg>',
+            afternoon: '<svg viewBox="0 0 48 48"><defs><linearGradient id="greeting-glow" x2=".7" y2="1"><stop stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffc329"/><stop offset="1" stop-color="#e98108"/></linearGradient></defs><circle class="greeting-core" cx="24" cy="24" r="10"/><path class="greeting-rays" d="M24 3v5m0 32v5M3 24h5m32 0h5M9.2 9.2l3.6 3.6m22.4 22.4 3.6 3.6m0-29.6-3.6 3.6M12.8 35.2l-3.6 3.6"/></svg>',
+            evening: '<svg viewBox="0 0 48 48"><defs><linearGradient id="greeting-glow" x2=".7" y2="1"><stop stop-color="#ffe2aa"/><stop offset=".5" stop-color="#ff9b55"/><stop offset="1" stop-color="#df4c36"/></linearGradient></defs><path class="greeting-core" d="M12 30a12 12 0 0 1 24 0Z"/><path class="greeting-rays" d="M24 6v5M10 14l3.5 3.5M38 14l-3.5 3.5M5 31h38M10 37h28M16 42h16"/></svg>',
+            night: '<svg viewBox="0 0 48 48"><defs><linearGradient id="greeting-glow" x2=".7" y2="1"><stop stop-color="#fff"/><stop offset=".55" stop-color="#c8efff"/><stop offset="1" stop-color="#72b8db"/></linearGradient></defs><path class="greeting-core" d="M30 7a15 15 0 1 0 12 25A14 14 0 0 1 30 7Z"/><path class="greeting-rays" d="M36 8v6m-3-3h6M40 19v4m-2-2h4"/></svg>',
         };
         timeIcon.dataset.timeOfDay = timeOfDay;
         timeIcon.innerHTML = icons[timeOfDay];
