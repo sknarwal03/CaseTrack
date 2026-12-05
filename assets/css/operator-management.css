@@ -27,6 +27,17 @@
     white-space: nowrap;
 }
 
+.admin-user-manage:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* Only Users pagination controls: make in-flight requests visibly unavailable. */
+:is(#adminUsersLoadMore, #adminUsersRetry, #adminUsersRefresh):disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
 /* Keep the shared table's violet UID accent in dark mode, but use the
    existing light-theme primary text color for the Admin Users table. */
 body.light-theme .admin-users-table td:first-child {
@@ -64,7 +75,7 @@ body.light-theme .admin-users-table td:first-child {
     max-height: calc(100dvh - 32px);
     overflow-y: auto;
     color: var(--text);
-    background: var(--panel);
+    background: var(--panel, var(--surface));
     border: 1px solid var(--line);
     border-radius: 16px;
 }
@@ -153,7 +164,7 @@ body.light-theme #roleManagementDialog {
 
 body.light-theme #operatorCredentialsDialog {
     color: var(--text);
-    background: var(--panel);
+    background: var(--panel, var(--surface));
     border-color: var(--line);
 }
 
@@ -166,4 +177,10 @@ body.light-theme #operatorCredentialsDialog {
         align-items: stretch;
         flex-direction: column;
     }
+}
+
+/* Keep long account identifiers readable in the existing confirmation dialog. */
+#roleManagementTarget {
+    overflow-wrap: anywhere;
+    min-width: 0;
 }

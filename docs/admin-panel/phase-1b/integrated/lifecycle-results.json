@@ -1,0 +1,2344 @@
+[
+  {
+    "id": "PR-01",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "none",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": true
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 2,
+        "passwordResetGateOwner": {
+          "operationId": "60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c",
+          "executionId": "912ff053-4958-4ff0-8768-c3547d58dcb0",
+          "securityEpoch": 1
+        },
+        "updatedAt": 11
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "912ff053-4958-4ff0-8768-c3547d58dcb0",
+        "securityEpoch": 1,
+        "phase": "completed",
+        "step": "finalized",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "confirmed",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": 11,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": null,
+        "executionId": null,
+        "actorUid": "synthetic-admin",
+        "operationKind": null,
+        "state": "idle",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c-completed",
+          "value": {
+            "action": "password_reset_completed",
+            "operationId": "60cd40a3-9aeb-43e5-a7b2-747ccbde3c1c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "finalized",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 3,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 36,
+        "writes": 12,
+        "transactions": 8,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-02",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "initial Auth disabled",
+    "result": {
+      "status": 409,
+      "code": "target_changed",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": true,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": true,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": false,
+        "securityRevision": 0,
+        "passwordResetGateOwner": null
+      },
+      "audit": [],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 2,
+        "writes": 0,
+        "transactions": 0,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-03",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "Auth read rejected",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": false,
+        "securityRevision": 0,
+        "passwordResetGateOwner": null
+      },
+      "audit": [],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 2,
+        "writes": 0,
+        "transactions": 0,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-04",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "reserved before commit",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": false,
+        "securityRevision": 0,
+        "passwordResetGateOwner": null
+      },
+      "audit": [],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 8,
+        "writes": 0,
+        "transactions": 1,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-05",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "reserved after commit",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "126fdb84-e990-4355-842b-97495ddf912c",
+          "executionId": "770b4a65-3da8-46d8-8325-d42ef7de5d9f",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "126fdb84-e990-4355-842b-97495ddf912c",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "770b4a65-3da8-46d8-8325-d42ef7de5d9f",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "reserved",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "not_attempted",
+        "lastFailureStage": "reservation",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 5,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "126fdb84-e990-4355-842b-97495ddf912c",
+        "executionId": "770b4a65-3da8-46d8-8325-d42ef7de5d9f",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 5
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/126fdb84-e990-4355-842b-97495ddf912c-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "126fdb84-e990-4355-842b-97495ddf912c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/126fdb84-e990-4355-842b-97495ddf912c-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "126fdb84-e990-4355-842b-97495ddf912c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 5
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 11,
+        "writes": 7,
+        "transactions": 2,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-10",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "password_update_confirmed before commit",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "be30ca75-08b7-4dc8-8e43-e019be1d1103",
+          "executionId": "9119cbe7-29ab-45b6-85c1-f4842b40402a",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "be30ca75-08b7-4dc8-8e43-e019be1d1103",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "9119cbe7-29ab-45b6-85c1-f4842b40402a",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "password_update",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 10,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "be30ca75-08b7-4dc8-8e43-e019be1d1103",
+        "executionId": "9119cbe7-29ab-45b6-85c1-f4842b40402a",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 10
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/be30ca75-08b7-4dc8-8e43-e019be1d1103-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "be30ca75-08b7-4dc8-8e43-e019be1d1103",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/be30ca75-08b7-4dc8-8e43-e019be1d1103-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "be30ca75-08b7-4dc8-8e43-e019be1d1103",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_intent",
+            "occurredAt": 10
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 34,
+        "writes": 10,
+        "transactions": 8,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-12",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "finalized before commit",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb",
+          "executionId": "9e2db4e8-9382-440f-8a16-2ee26046bfb7",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "9e2db4e8-9382-440f-8a16-2ee26046bfb7",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_confirmed",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "confirmed",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "finalization",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb",
+        "executionId": "9e2db4e8-9382-440f-8a16-2ee26046bfb7",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "bba08f72-bbc0-4313-bf7b-5f0b3ec7fedb",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_confirmed",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 3,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 42,
+        "writes": 11,
+        "transactions": 9,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-13",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "finalized before commit",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "4e9e9ace-3fb9-411a-a3a6-d94941780bb4",
+          "executionId": "ec279aa7-96ef-4dab-92d4-b48378db81f9",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "4e9e9ace-3fb9-411a-a3a6-d94941780bb4",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "ec279aa7-96ef-4dab-92d4-b48378db81f9",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_confirmed",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "confirmed",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "finalization",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "4e9e9ace-3fb9-411a-a3a6-d94941780bb4",
+        "executionId": "ec279aa7-96ef-4dab-92d4-b48378db81f9",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/4e9e9ace-3fb9-411a-a3a6-d94941780bb4-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "4e9e9ace-3fb9-411a-a3a6-d94941780bb4",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/4e9e9ace-3fb9-411a-a3a6-d94941780bb4-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "4e9e9ace-3fb9-411a-a3a6-d94941780bb4",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_confirmed",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 3,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 42,
+        "writes": 11,
+        "transactions": 9,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-06",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "revocation response rejected; actual service effect not inferred",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "c8d03c92-1ed5-4690-9996-45791f899d7c",
+          "executionId": "2161ec01-a482-4531-96e7-b9ad1ecd29b2",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "c8d03c92-1ed5-4690-9996-45791f899d7c",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "2161ec01-a482-4531-96e7-b9ad1ecd29b2",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "revocation_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "unknown",
+        "lastFailureStage": "revocation",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 7,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "c8d03c92-1ed5-4690-9996-45791f899d7c",
+        "executionId": "2161ec01-a482-4531-96e7-b9ad1ecd29b2",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 7
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/c8d03c92-1ed5-4690-9996-45791f899d7c-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "c8d03c92-1ed5-4690-9996-45791f899d7c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/c8d03c92-1ed5-4690-9996-45791f899d7c-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "c8d03c92-1ed5-4690-9996-45791f899d7c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "revocation_intent",
+            "occurredAt": 7
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 1,
+        "revoke": 1,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 22,
+        "writes": 8,
+        "transactions": 4,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-07",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "revocation response rejected; actual service effect not inferred",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "4fa67f41-e431-4733-87ad-957f76c12acb",
+          "executionId": "57c14306-0ba4-4d91-b725-c59ef8f314a8",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "4fa67f41-e431-4733-87ad-957f76c12acb",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "57c14306-0ba4-4d91-b725-c59ef8f314a8",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "revocation_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "unknown",
+        "lastFailureStage": "revocation",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 7,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "4fa67f41-e431-4733-87ad-957f76c12acb",
+        "executionId": "57c14306-0ba4-4d91-b725-c59ef8f314a8",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 7
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/4fa67f41-e431-4733-87ad-957f76c12acb-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "4fa67f41-e431-4733-87ad-957f76c12acb",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/4fa67f41-e431-4733-87ad-957f76c12acb-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "4fa67f41-e431-4733-87ad-957f76c12acb",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "revocation_intent",
+            "occurredAt": 7
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 1,
+        "revoke": 1,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 22,
+        "writes": 8,
+        "transactions": 4,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-08",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "password call rejects before/after mock application",
+    "result": {
+      "status": 503,
+      "code": "service_rejected",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "3fb6077c-62d8-4c4f-b033-d00720bafcee",
+          "executionId": "0a1d6674-6372-403c-8340-5ed586d6a9c7",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "3fb6077c-62d8-4c4f-b033-d00720bafcee",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "0a1d6674-6372-403c-8340-5ed586d6a9c7",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "password_update",
+        "lastErrorClass": "service_rejected",
+        "createdAt": 4,
+        "updatedAt": 10,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "3fb6077c-62d8-4c4f-b033-d00720bafcee",
+        "executionId": "0a1d6674-6372-403c-8340-5ed586d6a9c7",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 10
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/3fb6077c-62d8-4c4f-b033-d00720bafcee-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "3fb6077c-62d8-4c4f-b033-d00720bafcee",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/3fb6077c-62d8-4c4f-b033-d00720bafcee-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "3fb6077c-62d8-4c4f-b033-d00720bafcee",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_intent",
+            "occurredAt": 10
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 34,
+        "writes": 10,
+        "transactions": 7,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-09",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "password call rejects before/after mock application",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "d4597079-30cd-4f05-b3f0-2cb06cbd20c9",
+          "executionId": "f0b12f70-d88d-41de-a036-e1f6026bac3d",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "d4597079-30cd-4f05-b3f0-2cb06cbd20c9",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "f0b12f70-d88d-41de-a036-e1f6026bac3d",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "password_update",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 10,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "d4597079-30cd-4f05-b3f0-2cb06cbd20c9",
+        "executionId": "f0b12f70-d88d-41de-a036-e1f6026bac3d",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 10
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/d4597079-30cd-4f05-b3f0-2cb06cbd20c9-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "d4597079-30cd-4f05-b3f0-2cb06cbd20c9",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/d4597079-30cd-4f05-b3f0-2cb06cbd20c9-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "d4597079-30cd-4f05-b3f0-2cb06cbd20c9",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_intent",
+            "occurredAt": 10
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 34,
+        "writes": 10,
+        "transactions": 7,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-11",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "actor revoked after password applies",
+    "result": {
+      "status": 403,
+      "code": "authorization_changed",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "de485233-8eea-4c0d-9eda-0ca70a24cfdd",
+          "executionId": "f9d42fa1-ce7c-4271-bc90-7f8e047bc06d",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "de485233-8eea-4c0d-9eda-0ca70a24cfdd",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "f9d42fa1-ce7c-4271-bc90-7f8e047bc06d",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": "password_update",
+        "lastErrorClass": "authorization_changed",
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "de485233-8eea-4c0d-9eda-0ca70a24cfdd",
+        "executionId": "f9d42fa1-ce7c-4271-bc90-7f8e047bc06d",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/de485233-8eea-4c0d-9eda-0ca70a24cfdd-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "de485233-8eea-4c0d-9eda-0ca70a24cfdd",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/de485233-8eea-4c0d-9eda-0ca70a24cfdd-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "de485233-8eea-4c0d-9eda-0ca70a24cfdd",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "password_update_intent",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 34,
+        "writes": 10,
+        "transactions": 8,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-14",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "hold transaction rejected",
+    "result": {
+      "status": 503,
+      "code": "outcome_unknown",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "1f248222-f809-4c9f-84b1-db09bb13ac05",
+          "executionId": "31980e56-1e0a-4994-bb7f-08e69dd9baa4",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "1f248222-f809-4c9f-84b1-db09bb13ac05",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "31980e56-1e0a-4994-bb7f-08e69dd9baa4",
+        "securityEpoch": 1,
+        "phase": "in_progress",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 8,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "1f248222-f809-4c9f-84b1-db09bb13ac05",
+        "executionId": "31980e56-1e0a-4994-bb7f-08e69dd9baa4",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "locked",
+        "updatedAt": 4
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/1f248222-f809-4c9f-84b1-db09bb13ac05-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "1f248222-f809-4c9f-84b1-db09bb13ac05",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 33,
+        "writes": 7,
+        "transactions": 7,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-15/PR-23",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "discard original successful response",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 2,
+        "passwordResetGateOwner": {
+          "operationId": "ccb66801-6736-446d-931c-6379529e9838",
+          "executionId": "ef5f0bc0-6cda-4454-b02f-3b554652afb3",
+          "securityEpoch": 1
+        },
+        "updatedAt": 11
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "ccb66801-6736-446d-931c-6379529e9838",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "ef5f0bc0-6cda-4454-b02f-3b554652afb3",
+        "securityEpoch": 1,
+        "phase": "completed",
+        "step": "finalized",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "confirmed",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": 11,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": null,
+        "executionId": null,
+        "actorUid": "synthetic-admin",
+        "operationKind": null,
+        "state": "idle",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/ccb66801-6736-446d-931c-6379529e9838-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "ccb66801-6736-446d-931c-6379529e9838",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/ccb66801-6736-446d-931c-6379529e9838-completed",
+          "value": {
+            "action": "password_reset_completed",
+            "operationId": "ccb66801-6736-446d-931c-6379529e9838",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "finalized",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 3,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 40,
+        "writes": 12,
+        "transactions": 8,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-16",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "new UUID during held operation",
+    "result": {
+      "status": 409,
+      "code": "account_security_hold",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "e0e8fea8-be8e-4423-9d41-c6a45f40cde9",
+          "executionId": "b2d1f9e7-71e9-487b-a33a-3df7415586ec",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "e0e8fea8-be8e-4423-9d41-c6a45f40cde9",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "b2d1f9e7-71e9-487b-a33a-3df7415586ec",
+        "securityEpoch": 1,
+        "phase": "recovery_required",
+        "step": "revocation_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "unknown",
+        "lastFailureStage": "revocation",
+        "lastErrorClass": "outcome_unknown",
+        "createdAt": 4,
+        "updatedAt": 7,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "e0e8fea8-be8e-4423-9d41-c6a45f40cde9",
+        "executionId": "b2d1f9e7-71e9-487b-a33a-3df7415586ec",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "recovery_required",
+        "updatedAt": 7
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/e0e8fea8-be8e-4423-9d41-c6a45f40cde9-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "e0e8fea8-be8e-4423-9d41-c6a45f40cde9",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/e0e8fea8-be8e-4423-9d41-c6a45f40cde9-recovery_required",
+          "value": {
+            "action": "password_reset_recovery_required",
+            "operationId": "e0e8fea8-be8e-4423-9d41-c6a45f40cde9",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "revocation_intent",
+            "occurredAt": 7
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 26,
+        "writes": 8,
+        "transactions": 5,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-18",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "original worker paused after revocation intent",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "e2652a21-0114-4c2e-b544-a509de543b67",
+          "executionId": "0a0ab5f9-8b15-455a-93bd-1b0293d2de41",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "e2652a21-0114-4c2e-b544-a509de543b67",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "0a0ab5f9-8b15-455a-93bd-1b0293d2de41",
+        "securityEpoch": 1,
+        "phase": "in_progress",
+        "step": "revocation_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "unknown",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 5,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "e2652a21-0114-4c2e-b544-a509de543b67",
+        "executionId": "0a0ab5f9-8b15-455a-93bd-1b0293d2de41",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "locked",
+        "updatedAt": 4
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/e2652a21-0114-4c2e-b544-a509de543b67-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "e2652a21-0114-4c2e-b544-a509de543b67",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 1,
+        "revoke": 1,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 19,
+        "writes": 5,
+        "transactions": 3,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-19",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "worker paused in password dispatch",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "b260ee21-ce73-426f-bc03-34f993483c73",
+          "executionId": "27e04840-d736-4f74-abf9-1a4c0829501c",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "b260ee21-ce73-426f-bc03-34f993483c73",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "27e04840-d736-4f74-abf9-1a4c0829501c",
+        "securityEpoch": 1,
+        "phase": "in_progress",
+        "step": "password_update_intent",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "unknown",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 8,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "b260ee21-ce73-426f-bc03-34f993483c73",
+        "executionId": "27e04840-d736-4f74-abf9-1a4c0829501c",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "locked",
+        "updatedAt": 4
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/b260ee21-ce73-426f-bc03-34f993483c73-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "b260ee21-ce73-426f-bc03-34f993483c73",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 2,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 31,
+        "writes": 7,
+        "transactions": 6,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-17",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "worker paused after reservation commit before external intent",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 1,
+        "passwordResetGateOwner": {
+          "operationId": "0dd0d9d8-66c6-4f53-9b77-e5adecb5362f",
+          "executionId": "e6d5fd8d-a3f0-4782-97c1-1867f04d244e",
+          "securityEpoch": 1
+        },
+        "updatedAt": 4
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "0dd0d9d8-66c6-4f53-9b77-e5adecb5362f",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "e6d5fd8d-a3f0-4782-97c1-1867f04d244e",
+        "securityEpoch": 1,
+        "phase": "pending",
+        "step": "reserved",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "not_attempted",
+        "revocationOutcome": "not_attempted",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 4,
+        "completedAt": null,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": "0dd0d9d8-66c6-4f53-9b77-e5adecb5362f",
+        "executionId": "e6d5fd8d-a3f0-4782-97c1-1867f04d244e",
+        "actorUid": "synthetic-admin",
+        "operationKind": "password_reset",
+        "state": "locked",
+        "updatedAt": 4
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/0dd0d9d8-66c6-4f53-9b77-e5adecb5362f-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "0dd0d9d8-66c6-4f53-9b77-e5adecb5362f",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 11,
+        "writes": 4,
+        "transactions": 1,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-20",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "Operator caller",
+    "result": {
+      "status": 403,
+      "code": "authorization_changed",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": false,
+        "securityRevision": 0,
+        "passwordResetGateOwner": null
+      },
+      "audit": [],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 8,
+        "writes": 0,
+        "transactions": 1,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-21",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "protected Admin target",
+    "result": {
+      "status": 404,
+      "code": "target_changed",
+      "credentialsReturned": false
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "admin",
+          "status": "active"
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 0
+      },
+      "role": {
+        "role": "admin",
+        "status": "active"
+      },
+      "audit": [],
+      "dispatch": {
+        "get": 1,
+        "revoke": 0,
+        "password": 0,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 8,
+        "writes": 0,
+        "transactions": 1,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": "PR-24",
+    "environment": "isolated in-memory transaction/Auth adapters, not Firebase",
+    "injection": "scan all journal, audit and role data",
+    "result": {
+      "status": 200,
+      "code": null,
+      "credentialsReturned": true
+    },
+    "state": {
+      "initialState": {
+        "auth": {
+          "uid": "synthetic-operator",
+          "email": "synthetic@example.test",
+          "disabled": false,
+          "passwordVersion": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false,
+          "securityRevision": 0,
+          "passwordResetGateOwner": null
+        },
+        "operation": null,
+        "coordination": null
+      },
+      "auth": {
+        "uid": "synthetic-operator",
+        "email": "synthetic@example.test",
+        "disabled": false,
+        "passwordVersion": 1
+      },
+      "role": {
+        "role": "operator",
+        "status": "active",
+        "policeStationId": "synthetic-station",
+        "mustChangePassword": true,
+        "securityRevision": 2,
+        "passwordResetGateOwner": {
+          "operationId": "79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c",
+          "executionId": "2ddbf46c-d76d-48c3-93c8-568497153cd7",
+          "securityEpoch": 1
+        },
+        "updatedAt": 11
+      },
+      "operation": {
+        "schemaVersion": 2,
+        "gateSecurityRevision": 1,
+        "action": "temporary_password_reset",
+        "requestId": "79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c",
+        "actorUid": "synthetic-admin",
+        "targetUid": "synthetic-operator",
+        "executionId": "2ddbf46c-d76d-48c3-93c8-568497153cd7",
+        "securityEpoch": 1,
+        "phase": "completed",
+        "step": "finalized",
+        "originalDisabled": false,
+        "originalMustChangePassword": false,
+        "originalRole": "operator",
+        "originalStatus": "active",
+        "originalPoliceStationId": "synthetic-station",
+        "originalRoleUpdateTime": 2,
+        "passwordOutcome": "confirmed",
+        "revocationOutcome": "confirmed",
+        "lastFailureStage": null,
+        "lastErrorClass": null,
+        "createdAt": 4,
+        "updatedAt": 11,
+        "completedAt": 11,
+        "credentialReplayable": false
+      },
+      "coordination": {
+        "schemaVersion": 1,
+        "epoch": 1,
+        "activeOperationId": null,
+        "executionId": null,
+        "actorUid": "synthetic-admin",
+        "operationKind": null,
+        "state": "idle",
+        "updatedAt": 11
+      },
+      "audit": [
+        {
+          "path": "userRoles/synthetic-operator/history/79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c-reserved",
+          "value": {
+            "action": "password_reset_reserved",
+            "operationId": "79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "reserved",
+            "occurredAt": 4
+          }
+        },
+        {
+          "path": "userRoles/synthetic-operator/history/79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c-completed",
+          "value": {
+            "action": "password_reset_completed",
+            "operationId": "79cbbddd-cc9b-4a3c-8d9e-b5d5c587ec3c",
+            "actorUid": "synthetic-admin",
+            "targetUid": "synthetic-operator",
+            "securityEpoch": 1,
+            "step": "finalized",
+            "occurredAt": 11
+          }
+        }
+      ],
+      "dispatch": {
+        "get": 3,
+        "revoke": 1,
+        "password": 1,
+        "disabledWrites": 0
+      },
+      "metrics": {
+        "reads": 36,
+        "writes": 12,
+        "transactions": 8,
+        "retries": 0
+      }
+    },
+    "status": "PASS"
+  }
+]

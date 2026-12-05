@@ -1,0 +1,54 @@
+✔ Operator create accepts no password and rejects password-bearing requests (5.5477ms)
+✔ setup email uses a random custom token without creating a Firebase Auth reset action code (2.6653ms)
+✔ delivery failure is surfaced without logging or returning the setup token (1.7804ms)
+✔ setup token purpose is required, allowlisted, and included in every newly issued record (11.887ms)
+✔ token purpose/epoch replacement, legacy denial and consuming-release prohibition (14.7042ms)
+✖ concurrent setup token claims have one winner (3.55ms)
+✔ setup email generates an unpredictable-format token when no test token factory is supplied (1.2577ms)
+✔ password setup URL rejects untrusted schemes, credentials, and non-handler paths (0.8834ms)
+✔ rate-limit keys coalesce IPv4 /24, IPv6 /56, and mapped loopback addresses (17.7845ms)
+✔ persistent limiter enforces a fixed window and survives limiter reconstruction (8.2974ms)
+✔ concurrent limiter attempts cannot exceed the configured threshold (8.2198ms)
+✔ validation uses server-stored purpose and returns only frontend metadata (3.5674ms)
+✔ validation fails generically for invalid or purpose-less tokens and rejects client purpose (1.8147ms)
+✔ method, content type, payload size, CORS preflight, and origin are checked (1.5661ms)
+✔ limiter failures fail closed and validation logs never include token material (2.341ms)
+✔ server password rule matches the documented 12–128 Unicode code-point policy (0.6504ms)
+✔ completion succeeds for both stored purposes and performs claim, Auth update, then finalization (4.9709ms)
+✔ completion rejects invalid, missing-purpose, wrong-purpose, and ineligible tokens generically (2.6741ms)
+✔ completion validates all required fields and password length before rate limiting (1.8079ms)
+✔ claim failure never calls Auth; concurrent completions make exactly one claim and password update (2.4365ms)
+✔ Auth and Firestore failures retain consuming claims and never release or retry (2.3174ms)
+✔ completion limiter and HTTP controls fail closed without exposing credential details (2.0185ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 21
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4807.0667
+
+✖ failing tests:
+
+test at functions\tests\operator-email.test.cjs:142:1
+✖ concurrent setup token claims have one winner (3.55ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      false,
+  +   false
+  -   true
+    ]
+  
+      at TestContext.<anonymous> (E:\Projects\Case Management Codex\functions\tests\operator-email.test.cjs:152:12)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ false, false ],
+    expected: [ false, true ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

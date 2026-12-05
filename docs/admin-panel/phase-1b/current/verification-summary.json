@@ -1,0 +1,37 @@
+{
+  "overall": "PARTIALLY_IMPLEMENTED",
+  "productionResetEnabled": false,
+  "stats": {
+    "functions": {
+      "tests": 75,
+      "pass": 75,
+      "fail": 0
+    },
+    "app": {
+      "tests": 100,
+      "pass": 99,
+      "fail": 1
+    },
+    "core": {
+      "tests": 49,
+      "pass": 49,
+      "fail": 0
+    },
+    "pagination": {
+      "tests": 30,
+      "pass": 30,
+      "fail": 0
+    }
+  },
+  "engineOverhead": {
+    "reads": 28,
+    "writes": 11,
+    "transactions": 6,
+    "retries": 0
+  },
+  "browserCombinations": 16,
+  "screenshots": 80,
+  "fullCoordination": "BLOCKED",
+  "authenticatedAdminRoute": "BLOCKED",
+  "legacyB3EmulatorRegression": "FAIL"
+}

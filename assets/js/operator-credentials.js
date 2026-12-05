@@ -17,11 +17,26 @@ export function showOperatorTemporaryCredentials({ email, operatorUid, temporary
     if (!dialog.open) dialog.showModal();
 }
 
-dialog?.addEventListener("close", () => {
+export function clearOperatorTemporaryCredentials() {
+    if (dialog?.open) dialog.close();
     if (loginId) loginId.value = "";
     if (uid) uid.value = "";
     if (password) password.value = "";
     if (status) status.textContent = "";
+}
+
+dialog?.addEventListener("close", clearOperatorTemporaryCredentials);
+
+dialog?.addEventListener("keydown", event => {
+    if (event.key !== "Tab") return;
+    const controls = [...dialog.querySelectorAll("button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex='0']")]
+        .filter(control => control.getClientRects().length > 0);
+    const first = controls[0], last = controls.at(-1);
+    if (!first) { event.preventDefault(); return; }
+    if ((!event.shiftKey && document.activeElement === last) || (event.shiftKey && document.activeElement === first)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+    }
 });
 
 for (const button of dialog?.querySelectorAll("[data-copy-credential]") || []) {

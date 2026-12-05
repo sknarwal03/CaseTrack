@@ -1,0 +1,38 @@
+✔ 0 users: all unique users reachable in pages of 50 (71.7909ms)
+✔ 1 users: all unique users reachable in pages of 50 (19.5696ms)
+✔ 49 users: all unique users reachable in pages of 50 (21.8236ms)
+✔ 50 users: all unique users reachable in pages of 50 (12.8149ms)
+✔ 51 users: all unique users reachable in pages of 50 (17.1056ms)
+✔ 100 users: all unique users reachable in pages of 50 (11.7747ms)
+✔ 101 users: all unique users reachable in pages of 50 (34.8944ms)
+✔ 250 users: all unique users reachable in pages of 50 (40.042ms)
+✔ 50 users with a continuation token keeps Load More visible (12.0401ms)
+✔ duplicate UIDs within and across pages are ignored and count remains unique (14.9503ms)
+✔ network failure preserves rows and cursor; Retry resumes the failed page (10.1357ms)
+✔ double-clicks do not issue concurrent requests and busy state is restored (29.3317ms)
+✔ refresh discards stale success response before starting replacement (8.8213ms)
+✔ refresh discards stale error response before starting replacement (6.7434ms)
+✔ refresh discards stale forbidden response before starting replacement (7.0511ms)
+✔ refresh discards stale json response before starting replacement (16.7408ms)
+✔ backend rejects cursor: preserve rows, disable invalid continuation, Reload users recovers (24.1453ms)
+✔ malformed or repeated continuation "" preserves prior rows (11.5133ms)
+✔ malformed or repeated continuation "invalid/token" preserves prior rows (16.9214ms)
+✔ malformed or repeated continuation "MQ" preserves prior rows (35.1375ms)
+✔ empty page with continuation is not mistaken for exhaustion (19.8966ms)
+✔ 401 refreshes token once; persistent 401 stays denied (5.1962ms)
+✔ 403 denies access and clears loaded records on subsequent requests (6.5208ms)
+✔ sign-out invalidates an outstanding response (34.9204ms)
+✔ initial network failure can be retried without an accidental continuation (12.8336ms)
+✔ an abort-aware fetch releases the request lock and runs the queued refresh (11.6827ms)
+✔ successful forced token refresh preserves the requested page (17.8722ms)
+✔ keyboard focus moves to Refresh when the final continuation disappears (59.881ms)
+✔ an earlier continuation token cannot create a pagination cycle (11.3226ms)
+✔ subsequent HTTP 500 preserves loaded users and re-enables retry controls (6.1175ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1353.4593

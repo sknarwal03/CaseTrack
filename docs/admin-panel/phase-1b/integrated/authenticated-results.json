@@ -1,0 +1,16 @@
+{
+  "expiredBearerFixture": "PASS; emulator token expiry fixture, not forged production JWT",
+  "firstChangeHoldDenial": "PASS",
+  "revokedReconciliationGuard": "PASS",
+  "revokedSession": "PASS",
+  "actualRolePromotionDemotion": "PASS",
+  "actualProvisioningReplay": "PASS",
+  "environment": "loopback demo Auth/Firestore; real Express HTTP; actual exported handlers",
+  "authenticatedSettings": "PASS",
+  "metadataStatus": "PASS",
+  "firstPasswordChange": "PASS",
+  "productionResetGate": "CLOSED",
+  "resetCompletion": "direct core injection only; not production HTTP enablement",
+  "directAuthMutationUnderHold": "SUCCEEDED; global prevention NOT ESTABLISHED",
+  "noCredentialsPersisted": true
+}

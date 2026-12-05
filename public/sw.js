@@ -1,4 +1,4 @@
-const CACHE_VERSION = "casetrack-shell-v7";
+const CACHE_VERSION = "casetrack-shell-v11";
 const APP_BASE = "/CaseTrack/";
 const SHELL = [
   APP_BASE,
@@ -23,6 +23,8 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
+  // Never intercept credential or security-operation endpoints, including GET status.
+  if (/\/(resetOperatorPassword|getPasswordResetOperation|reconcilePasswordResetOperation|changeOwnPassword|completeOperatorFirstPasswordChange|completeOperatorPasswordSetup)(?:\/|$)/.test(url.pathname)) return;
   if (request.method !== "GET" || url.origin !== self.location.origin || !url.pathname.startsWith(APP_BASE)) return;
   // Keep authenticated pages and all application data out of persistent caches.
   if (url.pathname.includes("/pages/") && !url.pathname.endsWith("/login.html")) return;

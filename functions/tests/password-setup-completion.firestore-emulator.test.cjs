@@ -69,11 +69,12 @@ test("Password Setup completion is one-time and fail-closed with Auth/Firestore 
         const roleRef = db.collection("userRoles").doc(uid);
         const tokenRef = db.collection("operatorSetupActionCodes").doc(uid);
         await roleRef.set({
-            role: "operator", status: "active", mustChangePassword: roleState,
+            role: "operator", status: "active", securityRevision:0, passwordResetGateOwner:null, mustChangePassword: purpose === "initial_setup",
             policeStationId: "synthetic_station_b3", unrelatedField: "preserve-me"
         });
         const token = randomBytes(32).toString("base64url");
         await registry.register(uid, token, purpose);
+        if(roleState !== (purpose === "initial_setup"))await roleRef.update({mustChangePassword:roleState});
         const created = { uid, email, initialPassword, token, roleRef, tokenRef, purpose };
         fixtures.push(created);
         return created;
@@ -134,8 +135,10 @@ test("Password Setup completion is one-time and fail-closed with Auth/Firestore 
         assert.equal((await post(handler(), { uid: revoked.uid, token: revoked.token, password: `Synthetic-${randomUUID()}!` })).statusCode, 400);
 
         const used = await fixture("password_recovery", false);
-        assert.equal(await registry.claim(used.uid, used.token, "already-used", "password_recovery"), true);
-        assert.equal(await registry.markUsed(used.uid, "already-used", "password_recovery"), true);
+        const usedAttempt=randomUUID();
+        assert.equal(await registry.claim(used.uid,used.token,usedAttempt,'password_recovery'),true);
+        await registry.beginPassword(used.uid,usedAttempt,'password_recovery');await registry.confirmPassword(used.uid,usedAttempt,'password_recovery');
+        assert.equal(await registry.markUsed(used.uid,usedAttempt,'password_recovery'),true);
         assert.equal((await post(handler(), { uid: used.uid, token: used.token, password: `Synthetic-${randomUUID()}!` })).statusCode, 400);
 
         const legacy = await fixture("initial_setup", true);
@@ -166,25 +169,25 @@ test("Password Setup completion is one-time and fail-closed with Auth/Firestore 
 
         // Concurrent completion requests have one Firestore claim winner and
         // exactly one Auth password update.
-        const concurrent = await fixture("initial_setup", true);
-        let concurrentUpdates = 0;
-        const concurrentAuth = {
-            getUser: uid => auth.getUser(uid),
-            async updateUser(uid, fields) {
-                concurrentUpdates += 1;
-                return auth.updateUser(uid, fields);
-            }
-        };
-        const concurrentHandler = handler({ auth: concurrentAuth });
-        const concurrentPassword = `Synthetic-${randomUUID()}-Concurrent!`;
-        const concurrentResponses = await Promise.all([
-            post(concurrentHandler, { uid: concurrent.uid, token: concurrent.token, password: concurrentPassword }),
-            post(concurrentHandler, { uid: concurrent.uid, token: concurrent.token, password: `Synthetic-${randomUUID()}-Loser!` })
-        ]);
-        assert.deepEqual(concurrentResponses.map(response => response.statusCode).sort(), [200, 400]);
-        assert.equal(concurrentUpdates, 1);
-        assert.equal((await concurrent.tokenRef.get()).data().status, "used");
-        assert.equal((await signIn(authHost, concurrent.email, concurrentPassword)).status, 200);
+        for (const preferred of [null,0,1]) {
+            const concurrent = await fixture("initial_setup", true);
+            let concurrentUpdates=0, releasePreferred;
+            const preferredClaim=new Promise(resolve=>{releasePreferred=resolve;});
+            const concurrentAuth={getUser:uid=>auth.getUser(uid),async updateUser(uid,fields){concurrentUpdates++;return auth.updateUser(uid,fields);}};
+            const passwords=[`Synthetic-${randomUUID()}-A!`,`Synthetic-${randomUUID()}-B!`];
+            const handlers=passwords.map((_,index)=>handler({auth:concurrentAuth,registry:{...registry,async claim(...args){
+                if(preferred!==null && index!==preferred)await preferredClaim;
+                try{return await registry.claim(...args);}finally{if(index===preferred)releasePreferred();}
+            }}}));
+            const responses=await Promise.all(passwords.map((password,index)=>post(handlers[index],{uid:concurrent.uid,token:concurrent.token,password})));
+            assert.deepEqual(responses.map(r=>r.statusCode).sort(),[200,400]);
+            const winner=responses.findIndex(r=>r.statusCode===200);
+            if(preferred!==null)assert.equal(winner,preferred);
+            assert.equal(concurrentUpdates,1);
+            assert.equal((await concurrent.tokenRef.get()).data().status,"used");
+            assert.equal((await signIn(authHost,concurrent.email,passwords[winner])).status,200);
+            assert.equal((await signIn(authHost,concurrent.email,passwords[1-winner])).status,400);
+        }
 
         // A transport exception after Auth has committed models an ambiguous
         // timeout/restart: preserve consuming, mark a safe stage, and never retry.

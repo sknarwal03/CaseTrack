@@ -266,6 +266,12 @@ service cloud.firestore {
     }
 
     // Role state is trusted only when written by the Admin SDK Functions.
+    // Security journals/configuration are exclusively server-managed. No Admin browser exception.
+    match /passwordResetOperations/{operationId} { allow read, write: if false; }
+    match /accountSecurityOperations/{uid}/{document=**} { allow read, write: if false; }
+    match /systemControl/passwordResetAuthorities/{document=**} { allow read, write: if false; }
+    match /operatorSetupActionCodes/{uid} { allow read, write: if false; }
+
     // Users may read only their own role record; no client role mutation is allowed.
     match /userRoles/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;

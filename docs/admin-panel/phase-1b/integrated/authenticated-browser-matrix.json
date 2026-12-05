@@ -1,0 +1,133 @@
+{
+  "environment": "actual authenticated application/shared layout; real theme toggle; reset dispatch disabled",
+  "results": [
+    {
+      "width": 320,
+      "height": 640,
+      "theme": "dark",
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-320-admin.png"
+    },
+    {
+      "width": 320,
+      "height": 640,
+      "theme": "light",
+      "documentWidth": 320,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-320-admin.png"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "dark",
+      "documentWidth": 360,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-360-admin.png"
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "theme": "light",
+      "documentWidth": 360,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-360-admin.png"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-390-admin.png"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "documentWidth": 390,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-390-admin.png"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "dark",
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-768-admin.png"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "theme": "light",
+      "documentWidth": 768,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-768-admin.png"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "documentWidth": 1024,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-1024-admin.png"
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "documentWidth": 1024,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-1024-admin.png"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "dark",
+      "documentWidth": 1366,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-1366-admin.png"
+    },
+    {
+      "width": 1366,
+      "height": 768,
+      "theme": "light",
+      "documentWidth": 1366,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-1366-admin.png"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "theme": "dark",
+      "documentWidth": 1536,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-1536-admin.png"
+    },
+    {
+      "width": 1536,
+      "height": 864,
+      "theme": "light",
+      "documentWidth": 1536,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-1536-admin.png"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "dark",
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/dark-1920-admin.png"
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "theme": "light",
+      "documentWidth": 1920,
+      "horizontalOverflow": false,
+      "screenshot": "authenticated-browser/light-1920-admin.png"
+    }
+  ]
+}

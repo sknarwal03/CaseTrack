@@ -1,0 +1,9 @@
+# Deployed Rules and IAM — BLOCKED
+
+Read-only command: node scripts/review-phase1b-cloud-readonly.cjs. Intended project from .firebaserc: casetrack-97a4e. Uses existing Firebase CLI APIs: select existing project/default account, list/get Rules release/ruleset and project getIamPolicy only; no setters/data/Auth-user API.
+
+Actual result: stage select-existing-cli-account, accountAvailable:false, sanitized code authenticated-read-only-review-unavailable. No active release/ruleset/IAM policy was retrieved. No missing permission name can truthfully be asserted because account selection failed before an authenticated authorization response. gcloud CLI unavailable; no installation or new IAM grant attempted.
+
+Owner needs usable read-only identity/session for Rules release/ruleset access and effective IAM review, or authenticated provenance-bearing exports. Project getIamPolicy alone would not establish inherited/group/custom-role/service-account effective permissions; those need additional read-only evidence. Safe alternative is owner-supplied active release/version/content and applicable policy exports with provenance, excluding credentials.
+
+Local candidate adds explicit deny coverage for reset/parent/S1/setup/config/history, preserving own-role read and legitimate app data access. Real emulator Rules15/15 passed; Admin/Operator/anonymous direct get/list/create/update/delete denied on security paths and role mutations denied. This is not equality with deployed Rules. Evidence integrated/cloud-readonly-review.json and final-emulator-verification.log. No Rules/IAM deployment or modification occurred. Runtime Settings policy validation uses read-only Admin projectConfigManager().getProjectConfig(); failure denies mutation rather than assuming no policy. Deployed policy provenance is not established by the emulator default-config read.

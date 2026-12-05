@@ -1,0 +1,61 @@
+
+> case-management-codex@3.1.0 test:phase1b
+> node --test functions/tests/password-reset-security.test.cjs functions/tests/password-reset-concurrency.test.cjs functions/tests/password-reset-http.test.cjs test/password-reset-ui.test.mjs
+
+✔ CC-01 different resets for same UID: one owner and one application dispatch (23.7823ms)
+✔ CC-02 concurrent same-ID requests: replay does not resume an existing intent (7.4572ms)
+✔ CC-03 different UIDs make progress while another Auth request is pending (6.683ms)
+✔ CC-13 stale execution ID cannot finalize or clear a changed ownership record (3.6075ms)
+✔ CC-14 suspension adapter invalidates in-flight reset, preserves hold and disabled state (5.3371ms)
+✔ CC-15 actor authority loss before password intent prevents password dispatch (4.7648ms)
+✔ CC-18 retryable transaction callback never contains an Auth mutation (3.3533ms)
+✔ shared availability guard rejects active and unresolved ownership without releasing it (3.9766ms)
+✔ existing consuming setup blocks reservation; other setup states remain policy-blocked (2.7165ms)
+✔ new audit cannot overwrite a reserved-event collision (4.3991ms)
+✔ HTTP success, metadata-only replay, legacy contract and idempotency mismatch (27.7651ms)
+✔ PR-22 reconciliation is unavailable even to an active Admin; no state changes (4.3767ms)
+✔ actual root status/reset/reconciliation authorization rejects missing (16.7447ms)
+✔ actual root status/reset/reconciliation authorization rejects revoked-token (8.1158ms)
+✔ actual root status/reset/reconciliation authorization rejects operator (14.7054ms)
+✔ actual root status/reset/reconciliation authorization rejects inactive-admin (7.1309ms)
+✔ actual root status/reset/reconciliation authorization rejects password-pending-admin (5.971ms)
+✔ actual production root reset stays cutover-blocked, while authorized status is safe (10.232ms)
+✔ PR-01 successful password-only reset, explicit revocation, exact schemas and measured overhead (25.2312ms)
+✔ PR-02 initially disabled target is never enabled or mutated (1.409ms)
+✔ PR-03 failure before reservation has no mutations (2.155ms)
+✔ PR-04 injected reserved transaction/audit failure before commit (2.6159ms)
+✔ PR-05 injected reserved transaction/audit failure after commit (5.6553ms)
+✔ PR-10 injected password_update_confirmed transaction/audit failure before commit (5.9123ms)
+✔ PR-12 injected finalized transaction/audit failure before commit (6.3184ms)
+✔ PR-13 injected finalized transaction/audit failure before commit (10.4668ms)
+✔ PR-06 revocation rejection/timeout never reaches password (5.0374ms)
+✔ PR-07 revocation rejection/timeout never reaches password (6.078ms)
+✔ PR-08 password failure/ambiguity is never retried (3.2475ms)
+✔ PR-09 password failure/ambiguity is never retried (3.0703ms)
+✔ PR-11 final caller authorization loss prevents success and credential delivery (2.8936ms)
+✔ PR-14 failure recording unavailable leaves durable unknown intent and existing hold (3.2001ms)
+✔ PR-15/23 completed response lost: replay metadata only, no credential regeneration (6.1804ms)
+✔ PR-16 new request ID cannot bypass an unresolved hold (5.4757ms)
+✔ PR-17/18 interrupted intent cannot be resumed by a duplicate worker (8.4127ms)
+✔ PR-19 interrupted password intent cannot be replayed (4.3584ms)
+✔ PR-17 worker paused after reservation cannot be taken over or release its gate (2.3427ms)
+✔ PR-20/21 active Admin, target role and immutable bindings are enforced (4.6896ms)
+✔ PR-24 no credential in durable state and no disabled property in any Auth dispatch (3.1117ms)
+✔ uncertain final commit is positively read back without another password update (4.5232ms)
+✔ schemas reject arbitrary fields, missing fields and unsafe epochs (3.9502ms)
+✔ cutover remains closed and cannot be bypassed by calling the production readiness function (2.4043ms)
+✔ UI per-target lock blocks duplicates across buttons; header/body ID remains stable on retry (21.0923ms)
+✔ UI discards delayed credentials after signout (6.0999ms)
+✔ UI discards delayed credentials after pagehide (5.121ms)
+✔ UI discards delayed credentials after navigation (4.2515ms)
+✔ UI discards delayed credentials after accountchange (5.2126ms)
+✔ UI rejects mismatched operation target and ignores raw credential-bearing error text (5.2003ms)
+✔ PWA never intercepts reset, status or reconciliation endpoint requests (3.5227ms)
+ℹ tests 49
+ℹ suites 0
+ℹ pass 49
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 798.4969

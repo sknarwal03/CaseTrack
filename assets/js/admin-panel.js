@@ -1,12 +1,15 @@
 import { auth } from "@config/firebase-config.js";
 import { getIdToken, onAuthStateChanged } from "firebase/auth";
 import { functionsEndpoint } from "./firebase-functions.js";
-import { showOperatorTemporaryCredentials } from "./operator-credentials.js";
+import { showOperatorTemporaryCredentials, clearOperatorTemporaryCredentials } from "./operator-credentials.js";
 
 const USERS_ENDPOINT = functionsEndpoint("listUserRoles");
 const STATIONS_ENDPOINT = functionsEndpoint("policeStations");
 const ROLE_TRANSITION_ENDPOINT = functionsEndpoint("manageUserRole");
 const RESET_OPERATOR_PASSWORD_ENDPOINT = functionsEndpoint("resetOperatorPassword");
+const RESET_OPERATOR_STATUS_ENDPOINT = functionsEndpoint("getPasswordResetOperation");
+const resetInFlight = new Map();
+let resetContextGeneration = 0;
 const PAGE_SIZE = 50;
 const PENDING_TRANSITIONS_KEY = "caseTrackPendingRoleTransitions";
 
@@ -28,6 +31,7 @@ const roleTarget = document.getElementById("roleManagementTarget");
 const roleStatus = document.getElementById("roleManagementStatus");
 const roleSubmitButton = document.getElementById("roleManagementSubmit");
 const roleCancelButton = document.getElementById("roleManagementCancel");
+const roleStationRetry = document.getElementById("roleStationRetry");
 
 let activeUser = null;
 let sessionGeneration = 0;
@@ -37,18 +41,31 @@ let requestInProgress = false;
 let loadMoreRequested = false;
 let loadedRecordCount = 0;
 let refreshRequested = false;
+let usersListGeneration = 0;
+let usersRequestController = null;
+let paginationTokenRejected = false;
+const loadedUserUids = new Set();
+const consumedPageTokens = new Set();
 let stationsForTransitions = null;
+let stationNames = null;
+let stationNamesVersion = 0;
+let stationListVersion = 0;
 let selectedRecord = null;
 let transitionInProgress = false;
 let pendingTransition = null;
+let roleDialogGeneration = 0;
+let roleStationLoading = false;
 
-function setUsersStatus(message, { showRetry = false, loading = false } = {}) {
+function setUsersStatus(message, { showRetry = false, loading = false, loadingMore = false } = {}) {
     usersStatus.textContent = message;
     retryButton.hidden = !showRetry;
-    retryButton.disabled = loading;
-    loadMoreButton.disabled = loading || requestInProgress;
+    retryButton.disabled = loading || requestInProgress;
+    retryButton.textContent = paginationTokenRejected ? "Reload users" : "Retry";
+    loadMoreButton.disabled = loading || requestInProgress || paginationTokenRejected;
+    loadMoreButton.textContent = loadingMore ? "Loading more users…" : "Load more";
     refreshButton.disabled = loading || requestInProgress;
-    loadMoreButton.hidden = showRetry || !hasMore;
+    // Continuation comes from the service, independently of Retry visibility.
+    loadMoreButton.hidden = !hasMore;
 }
 
 function renderMessageRow(message) {
@@ -61,18 +78,49 @@ function renderMessageRow(message) {
     usersTableBody.appendChild(row);
 }
 
+function identityText(record) {
+    const safe = value => typeof value === "string" && value.trim() && value.length <= 320 && !/[\u0000-\u001f\u007f-\u009f]/u.test(value) ? value.trim() : null;
+    return [safe(record.displayName), safe(record.email), record.uid].filter(Boolean).join(" · ");
+}
+function stationText(record) {
+    if (!record.policeStationId) return record.role === "admin" ? "Stationless or unavailable" : "Unassigned or unavailable";
+    if (!stationNames) return "Station unavailable (ID: " + record.policeStationId + ")";
+    return stationNames.get(record.policeStationId) || "Station not found (ID: " + record.policeStationId + ")";
+}
+async function refreshUserStationNames() {
+    if (!activeUser) return;
+    const user = activeUser, generation = sessionGeneration, version = ++stationNamesVersion;
+    stationNames = null;
+    updateUserStations();
+    try {
+        const stations = await loadStationsForTransitions();
+        if (!isCurrentSession(user, generation) || version !== stationNamesVersion) return;
+        stationNames = new Map(stations.filter(s => s.id && s.name.trim() && s.name.length <= 120 && !/[\u0000-\u001f\u007f-\u009f]/u.test(s.name)).map(s => [s.id, s.name.trim()]));
+    } catch { if (!isCurrentSession(user, generation) || version !== stationNamesVersion) return; }
+    updateUserStations();
+}
+function updateUserStations() {
+    for (const cell of usersTableBody.querySelectorAll?.("[data-user-station]") || []) {
+        const id = cell.getAttribute("data-user-station");
+        cell.textContent = stationText({policeStationId:id, role:"operator"});
+    }
+    if (selectedRecord && roleDialog.open) roleTarget.textContent = identityText(selectedRecord) + " — " + selectedRecord.role + ", " + selectedRecord.status + " · " + stationText(selectedRecord);
+}
 function appendUserRecords(records) {
     const fragment = document.createDocumentFragment();
     for (const record of records) {
+        if (loadedUserUids.has(record.uid)) continue;
+        loadedUserUids.add(record.uid);
         const row = document.createElement("tr");
         const displayStatus = record.status === "active" && record.mustChangePassword === true
             ? "active · temporary password"
             : record.status;
-        for (const value of [record.uid, record.role, displayStatus, record.policeStationId]) {
+        for (const [index, value] of [identityText(record), record.role, displayStatus, stationText(record)].entries()) {
             const cell = document.createElement("td");
             cell.textContent = value === null || value === undefined || value === ""
                 ? "—"
                 : String(value);
+            if (index === 3 && record.policeStationId) cell.setAttribute("data-user-station", record.policeStationId);
             row.appendChild(cell);
         }
         const actionCell = document.createElement("td");
@@ -93,8 +141,17 @@ function appendUserRecords(records) {
                 resetButton.className = "po-filter admin-user-manage";
                 resetButton.textContent = "Reset temporary password";
                 resetButton.setAttribute("aria-label", `Reset temporary password for ${record.uid}`);
-                resetButton.addEventListener("click", () => void resetOperatorPassword(record.uid, resetButton));
+                resetButton.disabled = true;
+                resetButton.setAttribute("aria-describedby", "adminResetUnavailable");
                 actionCell.appendChild(resetButton);
+                const statusButton = document.createElement("button");
+                statusButton.type = "button";
+                statusButton.className = "po-filter admin-user-manage";
+                statusButton.textContent = "Reset status";
+                statusButton.setAttribute("aria-label", `Inspect password reset status for ${record.uid}`);
+                statusButton.setAttribute("data-reset-uid", record.uid);
+                statusButton.addEventListener("click", () => void inspectOperatorPasswordReset(record.uid));
+                actionCell.appendChild(statusButton);
             }
         } else {
             actionCell.textContent = record.uid === activeUser?.uid ? "Current account" : "—";
@@ -103,41 +160,118 @@ function appendUserRecords(records) {
         fragment.appendChild(row);
     }
     usersTableBody.appendChild(fragment);
+    loadedRecordCount = loadedUserUids.size;
 }
 
 async function resetOperatorPassword(uid, button) {
-    if (!activeUser || button.disabled) return;
-    button.disabled = true;
+    if (!activeUser || button.disabled || resetInFlight.has(uid)) return;
+    const user = activeUser, generation = sessionGeneration, resetGeneration = resetContextGeneration;
+    const path = window.location.pathname;
+    const current = () => isCurrentSession(user, generation) && resetGeneration === resetContextGeneration && path === window.location.pathname;
+    const request = {};
+    resetInFlight.set(uid, request);
+    setResetBusy(uid, true);
     const priorText = button.textContent;
     button.textContent = "Resetting…";
+    usersStatus.textContent = "Processing password reset. Completion has not yet been confirmed.";
     try {
-        const token = await getIdToken(activeUser);
+        const requestId = resetRequestId(user.uid, uid, true);
+        const token = await getIdToken(user);
+        if (!current()) return;
         const response = await fetch(RESET_OPERATOR_PASSWORD_ENDPOINT, {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
-            body: JSON.stringify({ uid })
+            cache: "no-store",
+            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json", "Idempotency-Key": requestId },
+            body: JSON.stringify({ uid, requestId })
         });
-        if (response.status === 401) throw new Error("Session expired. Sign in again.");
-        if (response.status === 403) throw new Error("Only an active Admin can reset an Operator password.");
+        if (!current()) return;
         const payload = await response.json().catch(() => ({}));
-        if (!response.ok || payload?.operator?.uid !== uid
-            || typeof payload.operator.email !== "string"
-            || typeof payload.temporaryPassword !== "string") {
-            throw new Error(payload.error || "A temporary password could not be issued. Retry later.");
+        if (!current()) return;
+        if (!response.ok) {
+            usersStatus.textContent = payload?.operation?.operationId === requestId && payload.operation.targetUid === uid
+                && payload.operation.recoveryRequired ? resetOperationMessage(payload.operation) : resetMessage(response.status, payload.code, requestId);
+            return;
         }
-        showOperatorTemporaryCredentials({
-            email: payload.operator.email,
-            operatorUid: uid,
-            temporaryPassword: payload.temporaryPassword
-        });
-        usersStatus.textContent = "Temporary password issued. Copy it from the credentials dialog and share it privately.";
-    } catch (error) {
-        usersStatus.textContent = error.message || "A temporary password could not be issued.";
+        if (payload?.operation?.operationId !== requestId || payload.operation.targetUid !== uid) {
+            usersStatus.textContent = "The reset response could not be verified. Inspect reset status before another action.";
+            return;
+        }
+        if (payload.operation.phase === "completed" && payload.operation.credentialsAvailable === true
+            && payload?.operator?.uid === uid && typeof payload.operator.email === "string"
+            && typeof payload.temporaryPassword === "string" && payload.temporaryPassword.length >= 12) {
+            showOperatorTemporaryCredentials({ email: payload.operator.email, operatorUid: uid, temporaryPassword: payload.temporaryPassword });
+            usersStatus.textContent = "Reset completion confirmed. Copy the one-time credentials from the credentials dialog.";
+        } else usersStatus.textContent = resetOperationMessage(payload.operation);
+    } catch {
+        if (current()) usersStatus.textContent = "Reset outcome is unconfirmed. Inspect reset status; do not start a different operation.";
     } finally {
-        button.disabled = false;
-        button.textContent = priorText;
+        if (current() && resetInFlight.get(uid) === request) {
+            resetInFlight.delete(uid);
+            setResetBusy(uid, false);
+            if (button.isConnected !== false) button.textContent = priorText;
+        }
     }
 }
+
+function resetRequestId(actorUid, uid, create) {
+    const key = `caseTrackPasswordReset:${actorUid}:${uid}`;
+    const saved = sessionStorage.getItem(key);
+    if (saved && /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(saved)) return saved;
+    if (!create) return null;
+    if (saved) throw new Error("invalid-operation-metadata");
+    const id = crypto.randomUUID();
+    sessionStorage.setItem(key, id); // Identifier only: never a credential or response payload.
+    return id;
+}
+
+function setResetBusy(uid, busy) {
+    for (const control of document.querySelectorAll("[data-reset-uid]")) {
+        if (control.getAttribute("data-reset-uid") === uid) control.disabled = busy;
+    }
+}
+
+function resetMessage(status, code, operationId) {
+    if (status === 401) return "Session expired. Sign in again, then inspect reset status.";
+    if (status === 403) return "Password reset requires current active Admin authorization.";
+    if (status === 426) return "Update the application before resetting passwords.";
+    if (code === "coordination_cutover_required") return "Password resets are unavailable until the coordinated security cutover is approved and verified.";
+    if (code === "setup_coordination_policy_required") return "An existing setup record requires an approved coordination policy. No password was issued.";
+    if (status === 409) return `Account-security conflict. Inspect reset operation ${operationId}; do not bypass the hold.`;
+    return `Reset is unconfirmed or requires security review. Inspect operation ${operationId}.`;
+}
+
+function resetOperationMessage(operation) {
+    if (operation.phase === "completed") return "This reset completed previously. Credentials cannot be replayed. Lost credentials require authorized security review.";
+    if (operation.phase === "failed_safely_recovered") return "The operation is recorded as safely recovered; no credentials are available.";
+    if (operation.recoveryRequired || operation.phase === "recovery_required") return "Recovery required. The security hold remains; owner or designated security-authority review is required.";
+    return "Reset processing is recorded. Status inspection cannot repeat a password change or release the security hold.";
+}
+
+async function inspectOperatorPasswordReset(uid) {
+    if (!activeUser || resetInFlight.has(uid)) return;
+    const user = activeUser, generation = sessionGeneration, context = resetContextGeneration, path = window.location.pathname;
+    const current = () => isCurrentSession(user, generation) && context === resetContextGeneration && path === window.location.pathname;
+    try {
+        const operationId = resetRequestId(user.uid, uid, false);
+        if (!operationId) { usersStatus.textContent = "No reset operation identifier is saved for this account in this session."; return; }
+        const token = await getIdToken(user);
+        if (!current()) return;
+        const url = new URL(RESET_OPERATOR_STATUS_ENDPOINT, window.location.origin);
+        url.searchParams.set("operationId", operationId);
+        const response = await fetch(url, { cache: "no-store", headers: { Authorization: `Bearer ${token}` } });
+        if (!current()) return;
+        const payload = await response.json().catch(() => ({}));
+        if (!current()) return;
+        usersStatus.textContent = response.ok && payload?.operation?.operationId === operationId && payload.operation.targetUid === uid
+            ? resetOperationMessage(payload.operation) : resetMessage(response.status, payload.code, operationId);
+    } catch { if (current()) usersStatus.textContent = "Reset status is unavailable. The security hold has not been released."; }
+}
+
+window.addEventListener("pagehide", () => {
+    resetContextGeneration += 1;
+    resetInFlight.clear();
+    if (typeof clearOperatorTemporaryCredentials === "function") clearOperatorTemporaryCredentials();
+});
 
 function roleActionsFor(record) {
     if (record.status === "revoked") return [["reactivate", "Reactivate account"]];
@@ -154,28 +288,71 @@ function roleActionsFor(record) {
 async function loadStationsForTransitions() {
     if (stationsForTransitions) return stationsForTransitions;
     if (!activeUser) throw new Error("authentication-required");
-    const token = await getIdToken(activeUser);
-    if (!isCurrentSession(activeUser, sessionGeneration)) return [];
+    const user = activeUser;
+    const generation = sessionGeneration;
+    const token = await getIdToken(user);
+    if (!isCurrentSession(user, generation)) return [];
     const response = await fetch(STATIONS_ENDPOINT, {
         method: "GET",
         headers: { Authorization: "Bearer ".concat(token) }
     });
-    if (!isCurrentSession(activeUser, sessionGeneration)) return [];
+    if (!isCurrentSession(user, generation)) return [];
     if (!response.ok) throw new Error(`station-list-http-${response.status}`);
     const payload = await response.json();
     if (!Array.isArray(payload?.stations) || payload.stations.some(station =>
         !station || typeof station.id !== "string" || typeof station.name !== "string")) {
         throw new Error("invalid-station-response");
     }
-    stationsForTransitions = payload.stations;
-    return stationsForTransitions;
+    return payload.stations;
+}
+
+async function refreshRoleStations(record, dialogGeneration, restoreFocus = false) {
+    const version = stationListVersion;
+    roleStationLoading = true;
+    roleStationRetry.disabled = true;
+    try {
+        const stations = await loadStationsForTransitions();
+        if (!roleDialog.open || transitionInProgress || selectedRecord !== record || dialogGeneration !== roleDialogGeneration || version !== stationListVersion) return;
+        const selectedStation = roleStationSelect.value;
+        const seen = new Set();
+        stationsForTransitions = stations;
+        roleStationSelect.replaceChildren(new Option("Select a police station", ""));
+        for (const station of stations) {
+            if (seen.has(station.id)) continue;
+            seen.add(station.id);
+            roleStationSelect.add(new Option(station.name, station.id));
+        }
+        if (seen.has(selectedStation)) roleStationSelect.value = selectedStation;
+        const retryHadFocus = restoreFocus && (document.activeElement === roleStationRetry || document.activeElement === document.body);
+        roleStationRetry.hidden = true;
+        if (retryHadFocus) (roleStationField.hidden ? roleActionSelect : roleStationSelect).focus({ preventScroll: true });
+        if (roleStatus.textContent.startsWith("Police stations could not be") || roleStatus.textContent === "Loading police stations…" || roleStatus.textContent === "No police stations available.") roleStatus.textContent = seen.size ? "" : "No police stations available.";
+        else if (!seen.size && !roleStatus.textContent) roleStatus.textContent = "No police stations available.";
+    } catch {
+        if (roleDialog.open && !transitionInProgress && selectedRecord === record && dialogGeneration === roleDialogGeneration && version === stationListVersion) {
+            roleStatus.textContent = roleStationSelect.options.length > 1
+                ? "Police stations could not be refreshed. Previously loaded options may be out of date."
+                : "Police stations could not be loaded. Retry to make Admin demotion available.";
+            roleStationRetry.hidden = false;
+        }
+    } finally {
+        if (dialogGeneration === roleDialogGeneration && version === stationListVersion) {
+            roleStationLoading = false;
+            roleStationRetry.disabled = transitionInProgress;
+        }
+    }
 }
 
 async function openRoleDialog(record) {
+    if (transitionInProgress || roleDialog.open) return;
+    const dialogGeneration = ++roleDialogGeneration;
     selectedRecord = record;
     pendingTransition = null;
-    roleTarget.textContent = `${record.uid} — ${record.role}, ${record.status}`;
+    roleTarget.textContent = `${identityText(record)} — ${record.role}, ${record.status} · ${stationText(record)}`;
     roleStatus.textContent = "";
+    roleStationLoading = false;
+    roleStationRetry.hidden = true;
+    roleStationRetry.disabled = false;
     roleReason.value = "";
     roleActionSelect.replaceChildren(new Option("Select an action", ""));
     for (const [value, label] of roleActionsFor(record)) {
@@ -188,18 +365,7 @@ async function openRoleDialog(record) {
     roleDialog.showModal();
 
     if (record.role === "admin" && record.status === "active") {
-        try {
-            const stations = await loadStationsForTransitions();
-            if (selectedRecord?.uid !== record.uid) return;
-            roleStationSelect.replaceChildren(new Option("Select a police station", ""));
-            for (const station of stations) {
-                roleStationSelect.add(new Option(station.name, station.id));
-            }
-        } catch {
-            if (selectedRecord?.uid === record.uid) {
-                roleStatus.textContent = "Police stations could not be loaded; Admin demotion is unavailable until the local endpoint recovers.";
-            }
-        }
+        await refreshRoleStations(record, dialogGeneration);
     }
 }
 
@@ -286,7 +452,13 @@ async function submitRoleTransition(event) {
     transitionInProgress = true;
     roleSubmitButton.disabled = true;
     roleCancelButton.disabled = true;
+    roleActionSelect.disabled = true;
+    roleStationSelect.disabled = true;
+    roleReason.disabled = true;
+    roleStationRetry.disabled = true;
     roleStatus.textContent = "Applying the server-authorized role change…";
+    roleStatus.tabIndex = -1;
+    roleStatus.focus();
 
     try {
         const send = async forceRefresh => {
@@ -308,6 +480,7 @@ async function submitRoleTransition(event) {
         if (!response || !isCurrentSession(user, generation)) return;
 
         const payload = await response.json().catch(() => ({}));
+        if (!isCurrentSession(user, generation)) return;
         if (!response.ok) {
             roleStatus.textContent = typeof payload.error === "string"
                 ? payload.error
@@ -315,6 +488,7 @@ async function submitRoleTransition(event) {
             if (response.status === 401) roleStatus.textContent = "Your session could not be authenticated. Sign in again.";
             if (response.status === 403) roleStatus.textContent = payload.error || "An active Admin account is required.";
             if (response.status === 503) roleStatus.textContent = `${payload.error || "The transition outcome is incomplete."} Retry this same request before starting a different transition.`;
+            else if (response.status === 408 || response.status >= 500) roleStatus.textContent = "The transition outcome is unknown. Retry with the same inputs and request ID before starting another change.";
             if (response.status === 409) void refreshUsers();
             return;
         }
@@ -335,8 +509,10 @@ async function submitRoleTransition(event) {
         pendingTransition = null;
         roleStatus.textContent = `${selectedRecord.uid} is now ${payload.user.status} ${payload.user.role}.`;
         roleDialog.close();
+        refreshButton.focus({ preventScroll: true });
         void refreshUsers();
     } catch (error) {
+        if (!isCurrentSession(user, generation)) return;
         console.error("Role transition request failed:", error);
         roleStatus.textContent = "The transition outcome is unknown. Retry with the same inputs and request ID before starting another change.";
     } finally {
@@ -344,6 +520,14 @@ async function submitRoleTransition(event) {
             transitionInProgress = false;
             roleSubmitButton.disabled = false;
             roleCancelButton.disabled = false;
+            roleActionSelect.disabled = false;
+            roleStationSelect.disabled = false;
+            roleReason.disabled = false;
+            roleStationRetry.disabled = roleStationLoading;
+            if (roleDialog.open) roleSubmitButton.focus({ preventScroll: true });
+            if (roleDialog.open && !stationsForTransitions && selectedRecord?.role === "admin" && selectedRecord.status === "active") {
+                void refreshRoleStations(selectedRecord, roleDialogGeneration);
+            }
         }
     }
 }
@@ -353,9 +537,9 @@ function isCurrentSession(user, generation) {
         && auth.currentUser?.uid === user.uid;
 }
 
-async function requestUserPage(user, generation, cursor, forceRefresh = false) {
+async function requestUserPage(user, generation, listGeneration, cursor, signal, forceRefresh = false) {
     const token = await getIdToken(user, forceRefresh);
-    if (!isCurrentSession(user, generation)) return null;
+    if (!isCurrentUsersList(user, generation, listGeneration)) return null;
 
     const url = new URL(USERS_ENDPOINT, window.location.origin);
     url.searchParams.set("limit", String(PAGE_SIZE));
@@ -363,27 +547,40 @@ async function requestUserPage(user, generation, cursor, forceRefresh = false) {
 
     return fetch(url, {
         method: "GET",
+        signal,
         headers: { Authorization: `Bearer ${token}` }
     });
 }
 
+function isCurrentUsersList(user, generation, listGeneration) {
+    return isCurrentSession(user, generation) && listGeneration === usersListGeneration;
+}
+
 async function loadUsersPage({ retry = false } = {}) {
-    if (!activeUser || requestInProgress) return;
+    if (!activeUser || requestInProgress || paginationTokenRejected) return;
 
     const user = activeUser;
     const generation = sessionGeneration;
+    const listGeneration = usersListGeneration;
+    const isCurrent = () => isCurrentUsersList(user, generation, listGeneration);
+    const controller = new AbortController();
+    usersRequestController = controller;
+    const requestFocus = document.activeElement;
     const cursor = retry ? pageToken : (loadMoreRequested ? pageToken : null);
     const isNextPage = Boolean(cursor);
     requestInProgress = true;
     loadMoreRequested = false;
     retryButton.disabled = true;
     loadMoreButton.disabled = true;
+    usersTableBody.setAttribute("aria-busy", "true");
 
     if (isNextPage) {
-        setUsersStatus("Loading more users…", { loading: true });
+        setUsersStatus("Loading more users…", { loading: true, loadingMore: true });
     } else {
         usersTableBody.replaceChildren();
         loadedRecordCount = 0;
+        loadedUserUids.clear();
+        consumedPageTokens.clear();
         setUsersStatus("Loading user role records…", { loading: true });
         renderMessageRow("Loading user role records…");
     }
@@ -391,22 +588,22 @@ async function loadUsersPage({ retry = false } = {}) {
     try {
         let response;
         try {
-            response = await requestUserPage(user, generation, cursor);
+            response = await requestUserPage(user, generation, listGeneration, cursor, controller.signal);
         } catch (error) {
-            if (!isCurrentSession(user, generation)) return;
+            if (!isCurrent()) return;
             if (error?.code?.startsWith("auth/")) throw new Error("session-token-unavailable");
             throw new Error("endpoint-unavailable");
         }
-        if (!isCurrentSession(user, generation)) return;
+        if (!response || !isCurrent()) return;
 
         if (response.status === 401) {
             try {
-                response = await requestUserPage(user, generation, cursor, true);
+                response = await requestUserPage(user, generation, listGeneration, cursor, controller.signal, true);
             } catch (error) {
                 if (error?.code?.startsWith("auth/")) throw new Error("session-token-unavailable");
                 throw new Error("endpoint-unavailable");
             }
-            if (!response || !isCurrentSession(user, generation)) return;
+            if (!response || !isCurrent()) return;
         }
 
         if (response.status === 403) {
@@ -414,6 +611,8 @@ async function loadUsersPage({ retry = false } = {}) {
             pageToken = null;
             hasMore = false;
             loadedRecordCount = 0;
+            loadedUserUids.clear();
+            consumedPageTokens.clear();
             adminContent.hidden = true;
             accessStatus.textContent = "Access denied. An active admin account is required.";
             accessStatus.hidden = false;
@@ -423,15 +622,21 @@ async function loadUsersPage({ retry = false } = {}) {
         if (response.status === 401) {
             throw new Error("session-unauthorized");
         }
+        if (response.status === 400 && isNextPage) {
+            paginationTokenRejected = true;
+            throw new Error("pagination-token-rejected");
+        }
         if (!response.ok) {
             throw new Error(`endpoint-http-${response.status}`);
         }
 
         const payload = await response.json();
-        if (!isCurrentSession(user, generation)) return;
+        if (!isCurrent()) return;
         if (!payload || !Array.isArray(payload.users)
-            || !(payload.nextPageToken === null || typeof payload.nextPageToken === "string")
-            || payload.users.some(record => !record || typeof record.uid !== "string"
+            || !(payload.nextPageToken === null || (typeof payload.nextPageToken === "string"
+                && /^[A-Za-z0-9_-]{1,2000}$/.test(payload.nextPageToken)
+                && payload.nextPageToken !== cursor && !consumedPageTokens.has(payload.nextPageToken)))
+            || payload.users.some(record => !record || typeof record.uid !== "string" || !record.uid.trim()
                 || !(record.role === null || typeof record.role === "string")
                 || !(record.status === null || typeof record.status === "string")
                 || !(record.policeStationId === null || typeof record.policeStationId === "string"))) {
@@ -443,7 +648,7 @@ async function loadUsersPage({ retry = false } = {}) {
         adminContent.hidden = false;
         accessStatus.hidden = true;
         accessRetryButton.hidden = true;
-        loadedRecordCount += payload.users.length;
+        if (cursor) consumedPageTokens.add(cursor);
         pageToken = payload.nextPageToken;
         hasMore = Boolean(pageToken);
 
@@ -454,9 +659,11 @@ async function loadUsersPage({ retry = false } = {}) {
             setUsersStatus(`Showing ${loadedRecordCount} user-role record${loadedRecordCount === 1 ? "" : "s"}.`);
         }
     } catch (error) {
-        if (!isCurrentSession(user, generation)) return;
+        if (!isCurrent()) return;
         console.error("Could not load Admin Panel user records:", error);
-        const message = error?.message === "endpoint-unavailable"
+        const message = error?.message === "pagination-token-rejected"
+            ? "The pagination token was rejected. Existing users are preserved. Reload users to restart the list."
+            : error?.message === "endpoint-unavailable"
             ? "The Users service is unavailable. Check connectivity and retry."
             : error?.message === "session-unauthorized" || error?.message === "session-token-unavailable"
                 ? "Your session could not be authenticated. Sign in again, then retry."
@@ -475,62 +682,115 @@ async function loadUsersPage({ retry = false } = {}) {
     } finally {
         if (isCurrentSession(user, generation)) {
             requestInProgress = false;
-            retryButton.disabled = false;
-            loadMoreButton.disabled = false;
-            refreshButton.disabled = false;
-            loadMoreButton.hidden = retryButton.hidden || !hasMore;
+            usersRequestController = null;
+            usersTableBody.setAttribute("aria-busy", "false");
             if (refreshRequested) {
                 refreshRequested = false;
                 refreshUsers();
+            } else if (isCurrent()) {
+                setUsersStatus(usersStatus.textContent, { showRetry: !retryButton.hidden });
+                if ((loadMoreButton.hidden && document.activeElement === loadMoreButton)
+                    || (retryButton.hidden && document.activeElement === retryButton)
+                    || (document.activeElement === document.body
+                        && ((requestFocus === loadMoreButton && loadMoreButton.hidden)
+                            || (requestFocus === retryButton && retryButton.hidden)))) {
+                    refreshButton.focus({ preventScroll: true });
+                }
             }
         }
     }
 }
 
 function resetUsersForSession() {
+    resetContextGeneration += 1;
+    resetInFlight.clear();
+    if (typeof clearOperatorTemporaryCredentials === "function") clearOperatorTemporaryCredentials();
+    usersListGeneration += 1;
+    usersRequestController?.abort();
+    usersRequestController = null;
     pageToken = null;
     hasMore = false;
     loadMoreRequested = false;
     loadedRecordCount = 0;
+    loadedUserUids.clear();
+    consumedPageTokens.clear();
+    paginationTokenRejected = false;
     requestInProgress = false;
     refreshRequested = false;
     stationsForTransitions = null;
+    stationNames = null;
+    stationNamesVersion += 1;
+    stationListVersion += 1;
     selectedRecord = null;
     pendingTransition = null;
     transitionInProgress = false;
+    roleDialogGeneration += 1;
+    roleStationLoading = false;
+    roleStationRetry.hidden = true;
+    roleStationRetry.disabled = false;
+    roleSubmitButton.disabled = false;
+    roleCancelButton.disabled = false;
+    roleActionSelect.disabled = false;
+    roleStationSelect.disabled = false;
+    roleReason.disabled = false;
     if (roleDialog.open) roleDialog.close();
     usersTableBody.replaceChildren();
+    usersTableBody.setAttribute("aria-busy", "false");
     setUsersStatus("");
 }
 
 retryButton.addEventListener("click", () => {
-    void loadUsersPage({ retry: true });
+    if (paginationTokenRejected) refreshUsers();
+    else void loadUsersPage({ retry: true });
 });
 
 function refreshUsers() {
-    pageToken = null;
-    hasMore = false;
+    // Invalidate synchronously, including responses whose JSON is still pending.
+    usersListGeneration += 1;
     loadMoreRequested = false;
     if (requestInProgress) {
         refreshRequested = true;
+        usersRequestController?.abort();
         return;
     }
+    pageToken = null;
+    hasMore = false;
+    paginationTokenRejected = false;
     refreshRequested = false;
     void loadUsersPage();
 }
 
 refreshButton.addEventListener("click", refreshUsers);
 window.addEventListener("caseTrackOperatorCreated", refreshUsers);
+window.addEventListener("caseTrackPoliceStationsChanged", () => {
+    stationsForTransitions = null;
+    void refreshUserStationNames();
+    stationListVersion += 1;
+    if (roleDialog.open && !transitionInProgress && selectedRecord?.role === "admin" && selectedRecord.status === "active") {
+        void refreshRoleStations(selectedRecord, roleDialogGeneration);
+    }
+});
 accessRetryButton.addEventListener("click", () => {
     accessRetryButton.disabled = true;
     void loadUsersPage().finally(() => { accessRetryButton.disabled = false; });
 });
 roleActionSelect.addEventListener("change", updateRoleActionControls);
 roleForm.addEventListener("submit", submitRoleTransition);
-roleCancelButton.addEventListener("click", () => roleDialog.close());
+roleStationRetry.addEventListener("click", () => {
+    if (roleDialog.open && selectedRecord && !transitionInProgress && !roleStationLoading) {
+        roleStatus.textContent = "Loading police stations…";
+        void refreshRoleStations(selectedRecord, roleDialogGeneration, document.activeElement === roleStationRetry);
+    }
+});
+roleDialog.addEventListener("cancel", event => {
+    if (transitionInProgress) event.preventDefault();
+});
+roleCancelButton.addEventListener("click", () => {
+    if (!transitionInProgress) roleDialog.close();
+});
 
 loadMoreButton.addEventListener("click", () => {
-    if (!hasMore || requestInProgress) return;
+    if (!hasMore || requestInProgress || paginationTokenRejected) return;
     loadMoreRequested = true;
     void loadUsersPage();
 });
@@ -551,6 +811,7 @@ onAuthStateChanged(auth, user => {
     accessStatus.textContent = "Verifying admin access…";
     accessStatus.hidden = false;
     void loadUsersPage();
+    void refreshUserStationNames();
 }, error => {
     sessionGeneration += 1;
     activeUser = null;

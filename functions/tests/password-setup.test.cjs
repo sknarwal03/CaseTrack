@@ -325,6 +325,7 @@ function completionHarness({
         async isCurrentActiveToken(uid, token, storedPurpose) {
             calls.push(["active", uid, token, storedPurpose]); return active;
         },
+        async beginPassword(){},async verifyDispatch(){},async confirmPassword(){},
         async claim(uid, token, attemptId, storedPurpose) {
             calls.push(["claim", uid, token, attemptId, storedPurpose]); return claim(uid, token, attemptId, storedPurpose);
         },

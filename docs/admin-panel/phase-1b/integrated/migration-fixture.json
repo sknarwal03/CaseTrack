@@ -1,0 +1,1 @@
+﻿{"environment":"synthetic-offline-fixture","roles":[{"role":"operator"},{"role":"admin","securityRevision":4,"passwordResetGateOwner":null}],"operations":[{"schemaVersion":1,"phase":"recovery_required"},{"schemaVersion":2,"phase":"completed"}],"setup":[{"status":"issued"}]}

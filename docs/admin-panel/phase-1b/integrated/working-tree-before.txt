@@ -1,0 +1,33 @@
+ M assets/css/operator-management.css
+ M assets/css/shared.css
+ M assets/js/admin-panel.js
+ M assets/js/operator-credentials.js
+ M components/add-case/add-case.css
+ M docs/ui-ux-audit/MASTER-UI-UX-ISSUE-REGISTER.md
+ M functions/admin-role-management.cjs
+ M functions/index.js
+ M functions/save-fir-master.js
+ M package.json
+ M public/sw.js
+?? docs/admin-panel/
+?? functions/account-security-cutover.cjs
+?? functions/password-reset-http.cjs
+?? functions/password-reset-security.cjs
+?? functions/tests/admin-users-pagination.test.cjs
+?? functions/tests/helpers/
+?? functions/tests/password-change-gate.test.cjs
+?? functions/tests/password-reset-concurrency.test.cjs
+?? functions/tests/password-reset-http.test.cjs
+?? functions/tests/password-reset-security.test.cjs
+?? functions/tests/password-reset.firestore-emulator.test.cjs
+?? greeting-icons-preview.png
+?? scripts/investigate-password-reset.mjs
+?? scripts/report-phase1b-current.mjs
+?? scripts/review-phase1b-cloud-readonly.cjs
+?? scripts/run-phase1b-emulator-tests.cjs
+?? scripts/verify-admin-users-pagination.mjs
+?? scripts/verify-password-reset-ui.mjs
+?? test/admin-users-pagination.test.mjs
+?? test/helpers/
+?? test/password-reset-ui.test.mjs
+?? test/password-reset.rules.test.mjs

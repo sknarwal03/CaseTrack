@@ -12,12 +12,15 @@ const emailInput = document.getElementById("operatorEmail");
 const stationSelect = document.getElementById("operatorPoliceStation");
 const createButton = document.getElementById("operatorCreate");
 const status = document.getElementById("operatorStatus");
+const stationRetryButton = document.getElementById("operatorStationRetry");
 const resetRequestButton = document.getElementById("operatorResetRequest");
 
 let activeUser = null;
 let sessionGeneration = 0;
 let requestInProgress = false;
 let stationsLoaded = false;
+let stationLoadGeneration = 0;
+let stationLoading = false;
 
 function setStatus(message) {
     status.textContent = message;
@@ -61,13 +64,18 @@ async function authorizedFetch(user, generation, url, options = {}) {
     return response;
 }
 
-async function loadStationOptions(user, generation) {
+async function loadStationOptions(user, generation, restoreFocus = false) {
+    const loadGeneration = ++stationLoadGeneration;
+    const isCurrentLoad = () => loadGeneration === stationLoadGeneration && isCurrentSession(user, generation);
+    stationLoading = true;
+    stationRetryButton.disabled = true;
     stationsLoaded = false;
     createButton.disabled = true;
-    stationSelect.replaceChildren(new Option("Loading police stations…", ""));
+    setStatus("Loading police stations…");
+    if (stationSelect.options.length <= 1) stationSelect.replaceChildren(new Option("Loading police stations…", ""));
     try {
         const response = await authorizedFetch(user, generation, STATIONS_ENDPOINT);
-        if (!response || !isCurrentSession(user, generation)) return;
+        if (!response || !isCurrentLoad()) return;
         if (response.status === 401) throw new Error("Sign in again to create an Operator.");
         if (response.status === 403) throw new Error("An active admin account is required to create an Operator.");
         if (!response.ok) throw new Error("Police stations could not be loaded. Check connectivity and retry.");
@@ -76,20 +84,34 @@ async function loadStationOptions(user, generation) {
             !station || typeof station.id !== "string" || typeof station.name !== "string")) {
             throw new Error("The Police Station service returned an invalid response.");
         }
-
+        if (!isCurrentLoad()) return;
+        const selectedStation = stationSelect.value;
         stationSelect.replaceChildren(new Option("Select a police station", ""));
+        const seen = new Set();
         for (const station of payload.stations) {
+            if (seen.has(station.id)) continue;
+            seen.add(station.id);
             stationSelect.add(new Option(station.name, station.id));
         }
+        if (seen.has(selectedStation)) stationSelect.value = selectedStation;
         stationsLoaded = true;
-        createButton.disabled = !activeUser || payload.stations.length === 0;
-        setStatus(payload.stations.length
+        const retryHadFocus = restoreFocus && (document.activeElement === stationRetryButton || document.activeElement === document.body);
+        stationRetryButton.hidden = true;
+        if (retryHadFocus) stationSelect.focus({ preventScroll: true });
+        createButton.disabled = requestInProgress || !activeUser || seen.size === 0;
+        setStatus(seen.size
             ? "Select one existing police station."
             : "Create a police station in Police Station Master before creating an Operator.");
     } catch (error) {
-        if (!isCurrentSession(user, generation)) return;
-        stationSelect.replaceChildren(new Option("Police stations unavailable", ""));
-        setStatus(error?.message || "Police stations could not be loaded.");
+        if (!isCurrentLoad()) return;
+        if (stationSelect.options.length <= 1) stationSelect.replaceChildren(new Option("Police stations unavailable", ""));
+        setStatus(`${error?.message || "Police stations could not be loaded."}${stationSelect.options.length > 1 ? " Previously loaded options may be out of date." : ""}`);
+        stationRetryButton.hidden = false;
+    } finally {
+        if (isCurrentLoad()) {
+            stationLoading = false;
+            stationRetryButton.disabled = false;
+        }
     }
 }
 
@@ -152,6 +174,11 @@ form.addEventListener("submit", async event => {
             return;
         }
 
+        if(payload.credentialsAvailable===false && payload.operator?.email===email && payload.operator?.policeStationId===policeStationId && typeof payload.operator?.uid==='string'){
+            setStatus('This Operator request already completed. Credentials cannot be replayed. Review the account in Users.');
+            return;
+        }
+
         if (!payload?.operator || typeof payload.operator.uid !== "string"
             || payload.operator.email !== email
             || payload.operator.role !== "operator" || payload.operator.status !== "active"
@@ -189,9 +216,16 @@ form.addEventListener("submit", async event => {
 window.addEventListener("caseTrackPoliceStationsChanged", () => {
     if (activeUser) void loadStationOptions(activeUser, sessionGeneration);
 });
+stationRetryButton.addEventListener("click", () => {
+    if (activeUser && !stationLoading && !requestInProgress) void loadStationOptions(activeUser, sessionGeneration, document.activeElement === stationRetryButton);
+});
 
 onAuthStateChanged(auth, user => {
     sessionGeneration += 1;
+    stationLoadGeneration += 1;
+    stationLoading = false;
+    stationRetryButton.hidden = true;
+    stationRetryButton.disabled = false;
     activeUser = user;
     requestInProgress = false;
     stationsLoaded = false;

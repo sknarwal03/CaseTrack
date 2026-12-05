@@ -1,3 +1,4 @@
+const S=require("./account-security.cjs");
 const { createHash, randomBytes, timingSafeEqual } = require("node:crypto");
 const { FieldValue } = require("firebase-admin/firestore");
 
@@ -52,6 +53,8 @@ function isSetupToken(value) {
 
 function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSetupToken, fieldValue = FieldValue }) {
     const tokenReference = uid => db.collection("operatorSetupActionCodes").doc(uid);
+    const lockReference=uid=>db.collection("accountSecurityOperations").doc(uid);
+    const ts=()=>fieldValue.serverTimestamp();
     const roleReference = uid => db.collection("userRoles").doc(uid);
 
     async function register(uid, token, purpose) {
@@ -61,13 +64,18 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
         const issuedAt = now();
         const reference = tokenReference(uid);
         await db.runTransaction(async transaction => {
-            const current = await transaction.get(reference);
+            const [current,parent,role]=await Promise.all([transaction.get(reference),transaction.get(lockReference(uid)),transaction.get(roleReference(uid))]);
+            S.available(parent); S.check(S.roleProof(role.data()) && isRoleEligible(role.data(),purpose),"security_migration_required",503);
+            const nextEpoch=S.increment(parent.exists?parent.data().epoch:0);
             if (current.exists && current.data().status === "consuming") {
                 const error = new Error("Password setup is in progress. Retry after completion; contact support if it remains unavailable.");
                 error.code = "setup/in-progress";
                 throw error;
             }
+            transaction.set(lockReference(uid),S.idle({epoch:nextEpoch},uid,ts));
+            transaction.update(roleReference(uid),{securityRevision:S.revision(role.data()),updatedAt:ts()});
             transaction.set(reference, {
+                schemaVersion:2, issuedSecurityEpoch:nextEpoch,
                 tokenHash: hashToken(token),
                 purpose,
                 status: "issued",
@@ -86,7 +94,7 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
             const current = await tokenReference(uid).get();
             if (!current.exists) return null;
             const data = current.data();
-            if (data.status !== "issued" || !isSetupPurpose(data.purpose)
+            if (!S.validToken(data) || data.status !== "issued" || !isSetupPurpose(data.purpose)
                 || !isUnexpiredSetupToken(data, now())
                 || !equalHashes(data.tokenHash, hashToken(token))) return null;
             return data.purpose;
@@ -108,7 +116,8 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
                 || !isRoleEligible(role.data(), expectedPurpose)
                 || !current.exists) return false;
             const data = current.data();
-            return data.purpose === expectedPurpose
+            const parent=await lockReference(uid).get();
+            return S.validToken(data) && (!parent.exists || (S.validLock(parent.data()) && parent.data().state==="idle" && parent.data().epoch===data.issuedSecurityEpoch)) && data.purpose === expectedPurpose
                 && data.status === "issued"
                 && isUnexpiredSetupToken(data, now())
                 && equalHashes(data.tokenHash, hashToken(token));
@@ -117,53 +126,36 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
         }
     }
 
-    async function claim(uid, token, attemptId, expectedPurpose) {
-        if (typeof uid !== "string" || !uid || !isSetupToken(token)
-            || typeof attemptId !== "string" || !attemptId
-            || !isSetupPurpose(expectedPurpose)) return false;
-
-        const codeRef = tokenReference(uid);
-        const roleRef = roleReference(uid);
-        return db.runTransaction(async transaction => {
-            const [current, role] = await Promise.all([
-                transaction.get(codeRef),
-                transaction.get(roleRef)
-            ]);
-            if (!current.exists || !role.exists) return false;
-            const code = current.data();
-            const roleData = role.data();
-            if (code.status !== "issued" || !isUnexpiredSetupToken(code, now())
-                || !equalHashes(code.tokenHash, hashToken(token))
-                || code.purpose !== expectedPurpose
-                || !isRoleEligible(roleData, expectedPurpose)) return false;
-
-            transaction.update(codeRef, {
-                status: "consuming",
-                attemptId,
-                consumingAt: now(),
-                updatedAt: fieldValue.serverTimestamp()
-            });
+    async function claim(uid,token,attemptId,expectedPurpose) {
+        if(!S.UUID.test(attemptId)||!isSetupPurpose(expectedPurpose)||!isSetupToken(token))return false;
+        const executionId=require('node:crypto').randomUUID();
+        return db.runTransaction(async transaction=>{
+            const [current,role,parent,journal]=await Promise.all([transaction.get(tokenReference(uid)),transaction.get(roleReference(uid)),transaction.get(lockReference(uid)),transaction.get(lockReference(uid).collection('attempts').doc(attemptId))]);
+            const code=current.data(),r=role.data();
+            if(!S.validToken(code)||code.status!=='issued'||!isUnexpiredSetupToken(code,now())||!equalHashes(code.tokenHash,hashToken(token))||code.purpose!==expectedPurpose||!isRoleEligible(r,expectedPurpose)||!S.roleProof(r)||r.passwordResetGateOwner!==null||journal.exists)return false;
+            if(!parent.exists||!S.validLock(parent.data())||parent.data().state!=='idle'||parent.data().epoch!==code.issuedSecurityEpoch)return false;
+            const lock=S.acquire(parent,{operationId:attemptId,executionId,actorUid:uid,operationKind:'setup_completion'},ts);
+            const ctx={operationId:attemptId,executionId,actorUid:uid,targetUid:uid,securityEpoch:lock.epoch,operationKind:'setup_completion'};
+            transaction.set(lockReference(uid),lock);transaction.create(lockReference(uid).collection('attempts').doc(attemptId),S.attempt(ctx,ts));
+            transaction.update(roleReference(uid),{securityRevision:S.revision(r),updatedAt:ts()});
+            transaction.update(tokenReference(uid),{status:'consuming',attemptId,securityOperationId:attemptId,securityExecutionId:executionId,securityEpoch:lock.epoch,consumingAt:now(),updatedAt:ts()});return true;
+        });
+    }
+    async function passwordStep(uid,attemptId,purpose,from,to) {
+        return db.runTransaction(async tx=>{
+            const journalRef=lockReference(uid).collection('attempts').doc(attemptId);
+            const [token,parent,journal,role]=await Promise.all([tx.get(tokenReference(uid)),tx.get(lockReference(uid)),tx.get(journalRef),tx.get(roleReference(uid))]);
+            const c=token.data(),j=journal.data(),r=role.data();
+            S.check(S.validAttempt(j)&&j.operationId===attemptId&&j.targetUid===uid&&j.operationKind==='setup_completion'&&j.phase===from&&S.owns(parent.data(),j)&&c?.status==='consuming'&&c.attemptId===attemptId&&c.securityExecutionId===j.executionId&&c.securityEpoch===j.securityEpoch&&c.purpose===purpose&&isRoleEligible(r,purpose)&&S.roleProof(r)&&r.passwordResetGateOwner===null,'ownership_lost');
+            if(from!==to)tx.update(journalRef,{phase:to,passwordOutcome:to==='password_update_intent'?'unknown':'confirmed',updatedAt:ts()});
             return true;
         });
     }
+    const beginPassword=(uid,id,purpose)=>passwordStep(uid,id,purpose,'reserved','password_update_intent');
+    const verifyDispatch=(uid,id,purpose)=>passwordStep(uid,id,purpose,'password_update_intent','password_update_intent');
+    const confirmPassword=(uid,id,purpose)=>passwordStep(uid,id,purpose,'password_update_intent','password_update_confirmed');
 
-    async function markUsed(uid, attemptId, expectedPurpose) {
-        if (!isSetupPurpose(expectedPurpose)) return false;
-        const codeRef = tokenReference(uid);
-        return db.runTransaction(async transaction => {
-            const current = await transaction.get(codeRef);
-            if (!current.exists || current.data().status !== "consuming"
-                || current.data().attemptId !== attemptId
-                || current.data().purpose !== expectedPurpose) return false;
-            transaction.update(codeRef, {
-                status: "used",
-                tokenHash: fieldValue.delete(),
-                usedAt: now(),
-                updatedAt: fieldValue.serverTimestamp()
-            });
-            return true;
-        });
-    }
+    async function markUsed(uid,attemptId,purpose) { return finalizeCompletion(uid,attemptId,purpose); }
 
     // Password setup completion finalizes the token and the initial-setup role
     // flag in one Firestore transaction after Firebase Auth has confirmed the
@@ -179,13 +171,21 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
                 transaction.get(codeRef),
                 transaction.get(roleRef)
             ]);
+            const parent=await transaction.get(lockReference(uid));
+            const journalRef=lockReference(uid).collection("attempts").doc(attemptId);
+            const journal=await transaction.get(journalRef);
             if (!current.exists || !role.exists) return false;
             const code = current.data();
             const roleData = role.data();
             if (code.status !== "consuming" || code.attemptId !== attemptId
                 || code.purpose !== expectedPurpose
-                || !isRoleEligible(roleData, expectedPurpose)) return false;
+                || !isRoleEligible(roleData, expectedPurpose) || !S.roleProof(roleData) || roleData.passwordResetGateOwner!==null
+                || !S.validAttempt(journal.data()) || journal.data().operationId!==attemptId || journal.data().targetUid!==uid || journal.data().actorUid!==uid || journal.data().operationKind!=="setup_completion" || code.securityOperationId!==attemptId || journal.data().phase!=="password_update_confirmed" || !S.owns(parent.data(),journal.data())
+                || code.securityExecutionId!==journal.data().executionId || code.securityEpoch!==journal.data().securityEpoch) return false;
 
+            transaction.update(journalRef,{phase:"completed",completedAt:ts(),updatedAt:ts()});
+            transaction.set(lockReference(uid),S.idle(parent.data(),uid,ts));
+            transaction.update(roleRef,{securityRevision:S.revision(roleData),updatedAt:ts()});
             transaction.update(codeRef, {
                 status: "used",
                 tokenHash: fieldValue.delete(),
@@ -213,9 +213,13 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
         const codeRef = tokenReference(uid);
         return db.runTransaction(async transaction => {
             const current = await transaction.get(codeRef);
+            const parent=await transaction.get(lockReference(uid));
+            const journalRef=lockReference(uid).collection("attempts").doc(attemptId);
+            const journal=await transaction.get(journalRef);
             if (!current.exists || current.data().status !== "consuming"
                 || current.data().attemptId !== attemptId
                 || current.data().purpose !== expectedPurpose) return false;
+            if(S.validAttempt(journal.data())&&journal.data().phase!=="completed"){transaction.update(journalRef,{phase:"recovery_required",failureCode:stage==="finalization_failed"?"finalization_failed":"service_outcome_unknown",updatedAt:ts()});if(S.owns(parent.data(),journal.data()))transaction.update(lockReference(uid),{state:"recovery_required",updatedAt:ts()});}
             transaction.update(codeRef, {
                 completionFailureStage: stage,
                 completionFailureAt: now(),
@@ -225,30 +229,17 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
         });
     }
 
-    async function releaseAfterRejectedPassword(uid, attemptId, expectedPurpose) {
-        if (!isSetupPurpose(expectedPurpose)) return false;
-        const codeRef = tokenReference(uid);
-        return db.runTransaction(async transaction => {
-            const current = await transaction.get(codeRef);
-            if (!current.exists || current.data().status !== "consuming"
-                || current.data().attemptId !== attemptId
-                || current.data().purpose !== expectedPurpose) return false;
-            transaction.update(codeRef, {
-                status: "issued",
-                attemptId: fieldValue.delete(),
-                consumingAt: fieldValue.delete(),
-                updatedAt: fieldValue.serverTimestamp()
-            });
-            return true;
-        });
-    }
+    async function releaseAfterRejectedPassword() { return false; } // No approved consuming-release transition.
 
     async function revoke(uid) {
         if (typeof uid !== "string" || !uid) return false;
         const codeRef = tokenReference(uid);
         return db.runTransaction(async transaction => {
-            const current = await transaction.get(codeRef);
-            if (!current.exists || current.data().status !== "issued") return false;
+            const [current,parent,role]=await Promise.all([transaction.get(codeRef),transaction.get(lockReference(uid)),transaction.get(roleReference(uid))]);
+            S.available(parent); S.check(S.roleProof(role.data()),"security_migration_required",503);
+            if (!current.exists || !S.validToken(current.data()) || current.data().status !== "issued") return false;
+            transaction.set(lockReference(uid),S.idle({epoch:S.increment(parent.exists?parent.data().epoch:0)},uid,ts));
+            transaction.update(roleReference(uid),{securityRevision:S.revision(role.data()),updatedAt:ts()});
             transaction.update(codeRef, {
                 status: "revoked",
                 tokenHash: fieldValue.delete(),
@@ -259,7 +250,7 @@ function createSetupCodeRegistry({ db, auth, now = Date.now, hashToken = hashSet
     }
 
     return {
-        register,
+        register, beginPassword, verifyDispatch, confirmPassword,
         getCurrentPurpose,
         isCurrentActiveToken,
         claim,

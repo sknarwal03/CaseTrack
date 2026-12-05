@@ -73,7 +73,7 @@ test("Password Setup validation uses real Auth/Firestore emulators and rate limi
 
     try {
         const initialToken = randomBytes(32).toString("base64url");
-        await roleRef.set({ role: "operator", status: "active", mustChangePassword: true });
+        await roleRef.set({ role: "operator", status: "active", securityRevision:0, passwordResetGateOwner:null, mustChangePassword: true });
         await registry.register(uid, initialToken, "initial_setup");
         const initial = await postValidation(handler, { uid, token: initialToken });
         assert.equal(initial.statusCode, 200);
@@ -99,8 +99,10 @@ test("Password Setup validation uses real Auth/Firestore emulators and rate limi
 
         const usedToken = randomBytes(32).toString("base64url");
         await registry.register(uid, usedToken, "password_recovery");
-        assert.equal(await registry.claim(uid, usedToken, "used-attempt", "password_recovery"), true);
-        assert.equal(await registry.markUsed(uid, "used-attempt", "password_recovery"), true);
+        const usedAttempt=randomUUID();
+        assert.equal(await registry.claim(uid,usedToken,usedAttempt,'password_recovery'),true);
+        await registry.beginPassword(uid,usedAttempt,'password_recovery');await registry.confirmPassword(uid,usedAttempt,'password_recovery');
+        assert.equal(await registry.markUsed(uid,usedAttempt,'password_recovery'),true);
         assert.deepEqual((await postValidation(handler, { uid, token: usedToken })).body, { valid: false });
 
         const legacyToken = randomBytes(32).toString("base64url");

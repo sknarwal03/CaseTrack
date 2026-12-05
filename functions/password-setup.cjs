@@ -341,7 +341,10 @@ function createCompleteOperatorPasswordSetupHandler({
         }
 
         try {
+            await registry.beginPassword(body.uid,attemptId,purpose);
+            await registry.verifyDispatch(body.uid,attemptId,purpose);
             await auth.updateUser(body.uid, { password: body.password });
+            await registry.confirmPassword(body.uid,attemptId,purpose);
         } catch {
             // Admin Auth failures can be ambiguous at the network boundary.
             // Never release this claim or automatically retry the password write.

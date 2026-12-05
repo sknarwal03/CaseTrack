@@ -1,0 +1,1531 @@
+{
+  "status": "PASS",
+  "browser": "156.0.8078.4",
+  "environment": "Actual HTML/CSS/reset JS/credentials helper; synthetic mocked auth/fetch; all external resources blocked; NOT authenticated route/backend integration.",
+  "results": [
+    {
+      "theme": "dark",
+      "width": 320,
+      "screenshots": [
+        "screenshots/dark-320-available.png",
+        "screenshots/dark-320-loading.png",
+        "screenshots/dark-320-recovery-required.png",
+        "screenshots/dark-320-status.png",
+        "screenshots/dark-320-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 360,
+      "screenshots": [
+        "screenshots/dark-360-available.png",
+        "screenshots/dark-360-loading.png",
+        "screenshots/dark-360-recovery-required.png",
+        "screenshots/dark-360-status.png",
+        "screenshots/dark-360-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 390,
+      "screenshots": [
+        "screenshots/dark-390-available.png",
+        "screenshots/dark-390-loading.png",
+        "screenshots/dark-390-recovery-required.png",
+        "screenshots/dark-390-status.png",
+        "screenshots/dark-390-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 768,
+      "screenshots": [
+        "screenshots/dark-768-available.png",
+        "screenshots/dark-768-loading.png",
+        "screenshots/dark-768-recovery-required.png",
+        "screenshots/dark-768-status.png",
+        "screenshots/dark-768-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1024,
+      "screenshots": [
+        "screenshots/dark-1024-available.png",
+        "screenshots/dark-1024-loading.png",
+        "screenshots/dark-1024-recovery-required.png",
+        "screenshots/dark-1024-status.png",
+        "screenshots/dark-1024-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1366,
+      "screenshots": [
+        "screenshots/dark-1366-available.png",
+        "screenshots/dark-1366-loading.png",
+        "screenshots/dark-1366-recovery-required.png",
+        "screenshots/dark-1366-status.png",
+        "screenshots/dark-1366-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1536,
+      "screenshots": [
+        "screenshots/dark-1536-available.png",
+        "screenshots/dark-1536-loading.png",
+        "screenshots/dark-1536-recovery-required.png",
+        "screenshots/dark-1536-status.png",
+        "screenshots/dark-1536-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "dark",
+      "width": 1920,
+      "screenshots": [
+        "screenshots/dark-1920-available.png",
+        "screenshots/dark-1920-loading.png",
+        "screenshots/dark-1920-recovery-required.png",
+        "screenshots/dark-1920-status.png",
+        "screenshots/dark-1920-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 320,
+      "screenshots": [
+        "screenshots/light-320-available.png",
+        "screenshots/light-320-loading.png",
+        "screenshots/light-320-recovery-required.png",
+        "screenshots/light-320-status.png",
+        "screenshots/light-320-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": [
+              "color-contrast"
+            ]
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 256,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 320,
+          "document": 320,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 360,
+      "screenshots": [
+        "screenshots/light-360-available.png",
+        "screenshots/light-360-loading.png",
+        "screenshots/light-360-recovery-required.png",
+        "screenshots/light-360-status.png",
+        "screenshots/light-360-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 296,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 360,
+          "document": 360,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 390,
+      "screenshots": [
+        "screenshots/light-390-available.png",
+        "screenshots/light-390-loading.png",
+        "screenshots/light-390-recovery-required.png",
+        "screenshots/light-390-status.png",
+        "screenshots/light-390-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Copy",
+              "width": 326,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 390,
+          "document": 390,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 768,
+      "screenshots": [
+        "screenshots/light-768-available.png",
+        "screenshots/light-768-loading.png",
+        "screenshots/light-768-recovery-required.png",
+        "screenshots/light-768-status.png",
+        "screenshots/light-768-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 768,
+          "document": 768,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1024,
+      "screenshots": [
+        "screenshots/light-1024-available.png",
+        "screenshots/light-1024-loading.png",
+        "screenshots/light-1024-recovery-required.png",
+        "screenshots/light-1024-status.png",
+        "screenshots/light-1024-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1024,
+          "document": 1024,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1366,
+      "screenshots": [
+        "screenshots/light-1366-available.png",
+        "screenshots/light-1366-loading.png",
+        "screenshots/light-1366-recovery-required.png",
+        "screenshots/light-1366-status.png",
+        "screenshots/light-1366-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1366,
+          "document": 1366,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1536,
+      "screenshots": [
+        "screenshots/light-1536-available.png",
+        "screenshots/light-1536-loading.png",
+        "screenshots/light-1536-recovery-required.png",
+        "screenshots/light-1536-status.png",
+        "screenshots/light-1536-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1536,
+          "document": 1536,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    },
+    {
+      "theme": "light",
+      "width": 1920,
+      "screenshots": [
+        "screenshots/light-1920-available.png",
+        "screenshots/light-1920-loading.png",
+        "screenshots/light-1920-recovery-required.png",
+        "screenshots/light-1920-status.png",
+        "screenshots/light-1920-completed-redacted-dialog.png"
+      ],
+      "checks": [
+        {
+          "state": "available",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "loading",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "recovery-required",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "state": "status",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": false,
+          "passwordEmpty": true
+        },
+        {
+          "automatedDialogAccessibility": {
+            "violations": [],
+            "incomplete": []
+          }
+        },
+        {
+          "touchTargets": [
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Copy",
+              "width": 51.625,
+              "height": 44.296875,
+              "meets24": true,
+              "meets44": true
+            },
+            {
+              "label": "Close",
+              "width": 52.875,
+              "height": 34,
+              "meets24": true,
+              "meets44": false
+            }
+          ]
+        },
+        {
+          "state": "completed-redacted-dialog",
+          "viewport": 1920,
+          "document": 1920,
+          "dialogOpen": true,
+          "passwordEmpty": true
+        },
+        {
+          "phase1aAppendAndExhaustion": true,
+          "duplicateClickRequests": 1,
+          "nativeDialogTabContainment": true,
+          "escapeClearsCredentials": true
+        },
+        {
+          "changedAuthResponseDiscarded": true
+        }
+      ]
+    }
+  ]
+}

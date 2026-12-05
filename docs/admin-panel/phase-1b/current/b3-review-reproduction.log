@@ -1,0 +1,8 @@
+﻿Sanitized review reproduction: demo-casetrack-password-b3; loopback Auth/Firestore only.
+Command: firebase emulators:exec --only firestore,auth --project demo-casetrack-password-b3 --config firebase.json "node scripts/run-phase1b-emulator-tests.cjs"
+Exit: 1; tests:1; pass:0; fail:1
+Recorded assertion confirmed: True
+Test: Password Setup completion is one-time and fail-closed with Auth/Firestore emulators
+AssertionError [ERR_ASSERTION]: 400 !== 200
+at functions/tests/password-setup-completion.firestore-emulator.test.cjs:187:16
+Emulators shut down. CLI environment and verbose emulator/debug payloads intentionally omitted.

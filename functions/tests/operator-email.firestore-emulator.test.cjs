@@ -22,15 +22,15 @@ test("Firestore Emulator serializes concurrent token claims and persists token s
     const tokenRef = db.collection("operatorSetupActionCodes").doc(uid);
 
     try {
-        await roleRef.set({ role: "operator", status: "active", mustChangePassword: true });
+        await roleRef.set({ role: "operator", status: "active", securityRevision:0, passwordResetGateOwner:null, mustChangePassword: true });
         const registryA = createSetupCodeRegistry({ db, auth: {} });
         await registryA.register(uid, token, "initial_setup");
 
         // A fresh registry instance has no process-local token state; it must
         // observe the same Firestore record after being reconstructed.
         const registryAfterRestart = createSetupCodeRegistry({ db, auth: {} });
-        assert.equal(await registryAfterRestart.claim(uid, token, "attempt-a", "initial_setup"), true);
-        const concurrent = await registryA.claim(uid, token, "attempt-b", "initial_setup");
+        assert.equal(await registryAfterRestart.claim(uid, token, randomUUID(), "initial_setup"), true);
+        const concurrent = await registryA.claim(uid, token, randomUUID(), "initial_setup");
         assert.equal(concurrent, false);
         assert.equal((await tokenRef.get()).data().status, "consuming");
         assert.equal((await tokenRef.get()).data().purpose, "initial_setup");

@@ -1,0 +1,135 @@
+
+> case-management-codex@3.1.0 test
+> node --test test/fir-status.test.mjs test/hearing-date.test.mjs test/proceeding-fields.test.mjs test/firebase-project-policy.test.mjs test/fir-statusmap.test.mjs test/data-export.test.mjs test/report-pending-proceedings.test.mjs test/admin-users-pagination.test.mjs test/password-reset-ui.test.mjs
+
+✔ 0 users: all unique users reachable in pages of 50 (45.3672ms)
+✔ 1 users: all unique users reachable in pages of 50 (7.3651ms)
+✔ 49 users: all unique users reachable in pages of 50 (8.1716ms)
+✔ 50 users: all unique users reachable in pages of 50 (9.2232ms)
+✔ 51 users: all unique users reachable in pages of 50 (17.3031ms)
+✔ 100 users: all unique users reachable in pages of 50 (11.2203ms)
+✔ 101 users: all unique users reachable in pages of 50 (14.2583ms)
+✔ 250 users: all unique users reachable in pages of 50 (17.1595ms)
+✔ 50 users with a continuation token keeps Load More visible (10.024ms)
+✔ duplicate UIDs within and across pages are ignored and count remains unique (14.157ms)
+✔ network failure preserves rows and cursor; Retry resumes the failed page (13.4117ms)
+✔ double-clicks do not issue concurrent requests and busy state is restored (12.8179ms)
+✔ refresh discards stale success response before starting replacement (8.3986ms)
+✔ refresh discards stale error response before starting replacement (12.1748ms)
+✔ refresh discards stale forbidden response before starting replacement (7.2154ms)
+✔ refresh discards stale json response before starting replacement (10.5909ms)
+✔ backend rejects cursor: preserve rows, disable invalid continuation, Reload users recovers (11.0624ms)
+✔ malformed or repeated continuation "" preserves prior rows (6.3277ms)
+✔ malformed or repeated continuation "invalid/token" preserves prior rows (6.3042ms)
+✔ malformed or repeated continuation "MQ" preserves prior rows (14.2972ms)
+✔ empty page with continuation is not mistaken for exhaustion (7.3767ms)
+✔ 401 refreshes token once; persistent 401 stays denied (5.5968ms)
+✔ 403 denies access and clears loaded records on subsequent requests (10.958ms)
+✔ sign-out invalidates an outstanding response (10.8157ms)
+✔ initial network failure can be retried without an accidental continuation (15.5267ms)
+✔ an abort-aware fetch releases the request lock and runs the queued refresh (12.0817ms)
+✔ successful forced token refresh preserves the requested page (12.7713ms)
+✔ keyboard focus moves to Refresh when the final continuation disappears (7.4402ms)
+✔ an earlier continuation token cannot create a pagination cycle (12.6169ms)
+✔ subsequent HTTP 500 preserves loaded users and re-enables retry controls (18.9836ms)
+✔ CSV includes UTF-8 BOM, text identifiers, unicode, and escaped quotes/newlines (3.2194ms)
+✔ CSV neutralizes spreadsheet formula prefixes and handles empty values/datasets (0.6014ms)
+✔ date objects are formatted by local calendar date without UTC conversion (0.6039ms)
+✔ filtered/all scope selects the whole matching set and is independent of visible pagination (1.3139ms)
+✔ XLSX is a readable workbook with identifiers and user data stored as text (183.7004ms)
+✔ PDF definition requests repeated headers, landscape layout for wide tables, and unicode rows (1.4593ms)
+✔ empty PDF dataset produces a useful empty state (0.53ms)
+✔ normalizes established FIR status labels without changing canonical values (5.387ms)
+✔ FIR without proceedings remains under investigation (1.3834ms)
+✔ a new FIR master can exist without a fake court proceeding (1.5502ms)
+✔ one active Lower Court proceeding makes the FIR under trial (0.9939ms)
+✔ multiple proceedings remain active until every applicable proceeding is disposed (0.9759ms)
+✔ without a linked UCR record, a stored UCR or cancellation status resolves to investigation (0.7555ms)
+✔ court case makes the FIR under trial even when a UCR record is linked (0.5821ms)
+✔ FIR is disposed only when every relevant court proceeding is disposed (0.6517ms)
+✔ committed predecessor without an active Sessions successor is unresolved (0.8206ms)
+✔ unrecognized court status is unresolved instead of being assumed Under Trial (1.1271ms)
+✔ committed linked predecessor and disposed successor derive FIR disposed status (1.1461ms)
+✔ committed plus disposed is disposed unless any proceeding remains under trial (0.7015ms)
+✔ multiple active and completed court proceedings preserve the active FIR state (2.8059ms)
+✔ completed UT proceedings dispose the FIR even when a UCR remains pending (1.6108ms)
+✔ active proceedings reopen a previously disposed FIR (0.5817ms)
+✔ UCR details determine an untraced FIR status without a court proceeding (0.7106ms)
+✔ a cancellation UCR record maps to the FIR-level Cancelled status (0.4238ms)
+✔ FIR identity requires number, year, and police station (2.046ms)
+✔ legacy mapping keeps original document IDs and hearing history (0.9612ms)
+✔ unique FIR count uses stable master IDs for multiple linked proceedings (0.5694ms)
+✔ distinct police stations remain separate FIR identities (0.5385ms)
+✔ stable police station IDs define FIR identity even when display names match (0.307ms)
+✔ premium status palette maps exactly and preserves unknown as neutral (4.5627ms)
+✖ statusmap cells, legend, counters, and popup share the approved CSS color tokens (133.0277ms)
+✔ canonical FIR status presentation keeps FIR and linked-case meanings distinct (5.8973ms)
+✔ a registered FIR without proceedings follows the canonical UI rule (3.6467ms)
+✔ UCR and cancellation records use the premium gold color (118.9867ms)
+✔ any applicable active linked court case keeps FIR status UT and red (1.0245ms)
+✔ Disposed is green only when all applicable court proceedings meet canonical disposal rules (1.5512ms)
+✔ legacy proceedings associated by FIR identity contribute to canonical status (0.8639ms)
+✔ linked legacy counterparts are not counted twice during status derivation (1.1419ms)
+✔ year and authorized station filtering uses the complete FIR identity scope (2.661ms)
+✔ sequential grid includes missing FIR numbers and preserves stored leading zeroes (3.0138ms)
+✔ duplicate numbers make one neutral outlined cell and are reported separately (0.9321ms)
+✔ registered records without a valid number remain visible and count as registered (0.6665ms)
+✔ invalid, zero, and unsafe FIR numbers are not placed in the sequence (0.4269ms)
+✔ FIR details link preserves year and opens the existing FIR Register record (0.8151ms)
+✔ next hearing selects the earliest current/future next entry across linked proceedings (2.2963ms)
+✔ a 1,000 FIR year builds one sequence without duplicate slots (28.0335ms)
+✔ production and explicit emulator use the same station authorization path (12.3474ms)
+✔ endpoints reject unknown projects, mode mismatches and invalid function names (1.773ms)
+✔ selects the latest hearing stage chronologically across day, month, and year boundaries (4.0697ms)
+✔ preserves the first stage when hearings share the same date (0.5853ms)
+✔ ignores invalid or unstaged dates and returns the active stage as fallback (0.3884ms)
+✔ compares legacy calendar dates and ISO dates chronologically (0.8962ms)
+✔ UI per-target lock blocks duplicates across buttons; header/body ID remains stable on retry (42.4954ms)
+✔ UI discards delayed credentials after signout (12.3901ms)
+✔ UI discards delayed credentials after pagehide (9.0782ms)
+✔ UI discards delayed credentials after navigation (12.6927ms)
+✔ UI discards delayed credentials after accountchange (11.9712ms)
+✔ UI rejects mismatched operation target and ignores raw credential-bearing error text (12.2766ms)
+✔ PWA never intercepts reset, status or reconciliation endpoint requests (5.2457ms)
+✔ saving two proceedings preserves their independent IO, accused, witness and highlight data (6.2807ms)
+✔ counts recognized active statuses and exact In Progress alias (9.085ms)
+✔ counts each distinct court proceeding for one FIR (0.6942ms)
+✔ excludes committed and disposed proceeding records individually (0.7171ms)
+✔ excludes UCR and cancellation records through the existing classifier (0.5226ms)
+✔ counts unknown and missing linked statuses separately for data-quality warning (0.5511ms)
+✔ does not infer a missing proceeding status from FIR-level caseStatus (0.41ms)
+✔ hearing dates and PO flags do not affect status-based eligibility (0.6009ms)
+✔ deduplicates repeated document paths and existing legacyCaseId equivalents only (0.4848ms)
+✔ leaves separate document IDs distinct and does not group by FIR (0.684ms)
+✔ export summary row uses the shared metric result and exact label (1.2696ms)
+ℹ tests 100
+ℹ suites 0
+ℹ pass 99
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3346.9171
+
+✖ failing tests:
+
+test at test\fir-statusmap.test.mjs:47:1
+✖ statusmap cells, legend, counters, and popup share the approved CSS color tokens (133.0277ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + undefined
+  - '#5B8DEF'
+  
+      at file:///E:/Projects/Case%20Management%20Codex/test/fir-statusmap.test.mjs:60:16
+      at Array.forEach (<anonymous>)
+      at TestContext.<anonymous> (file:///E:/Projects/Case%20Management%20Codex/test/fir-statusmap.test.mjs:57:30)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: '#5B8DEF',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

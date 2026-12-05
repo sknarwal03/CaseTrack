@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-04",
+  "policy": "21/21 OWNER APPROVED",
+  "localImplementation": "PARTIAL; participating writer fences integrated, reconciliation HTTP contract gap remains",
+  "globalAuthPrevention": "NOT ESTABLISHED",
+  "productionRelease": "BLOCKED",
+  "productionResetEnabled": false,
+  "phase1b": [
+    {
+      "total": 160,
+      "pass": 160,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 11319.576
+    }
+  ],
+  "app": [
+    {
+      "total": 100,
+      "pass": 99,
+      "fail": 1,
+      "skipped": 0,
+      "durationMs": 9725.0897
+    }
+  ],
+  "pagination": [
+    {
+      "total": 30,
+      "pass": 30,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 1353.4593
+    }
+  ],
+  "functionsFinal": [
+    {
+      "total": 15,
+      "pass": 15,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 26650.1894
+    },
+    {
+      "total": 194,
+      "pass": 194,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 101994.5271
+    }
+  ],
+  "priorFunctionsEmulator": [
+    {
+      "total": 171,
+      "pass": 171,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 67686.0371
+    }
+  ],
+  "initialFunctionsWithoutEmulators": [
+    {
+      "total": 140,
+      "pass": 132,
+      "fail": 3,
+      "skipped": 5,
+      "durationMs": 40645.936
+    }
+  ],
+  "integrationUnits": [
+    {
+      "total": 99,
+      "pass": 99,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 3399.4543
+    }
+  ],
+  "baselineApp": [
+    {
+      "total": 100,
+      "pass": 99,
+      "fail": 1,
+      "skipped": 0,
+      "durationMs": 3346.9171
+    }
+  ],
+  "baselinePhase1b": [
+    {
+      "total": 49,
+      "pass": 49,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 798.4969
+    }
+  ]
+}

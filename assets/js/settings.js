@@ -1,3 +1,4 @@
+import { functionsEndpoint } from "./firebase-functions.js";
 import { auth, db } from "@config/firebase-config.js";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import {
@@ -5,7 +6,7 @@ import {
     onAuthStateChanged,
     reauthenticateWithCredential,
     updateProfile,
-    updatePassword
+    getIdToken
 } from "firebase/auth";
 
 /* Theme handled by shared-layout.js */
@@ -18,6 +19,9 @@ const passwordChangeForm = document.querySelector('#passwordChangeForm');
 const passwordChangeStatus = document.querySelector('#passwordChangeStatus');
 const submitPasswordChange = document.querySelector('#submitPasswordChange');
 let previousBodyOverflow = '';
+let passwordContextGeneration=0;
+let passwordRequestId=null, passwordRequestActor=null, passwordRequestPending=false;
+window.addEventListener('pagehide',()=>{passwordContextGeneration++;passwordChangeForm?.reset();passwordRequestActor=null;});
 
 const profileEditForm = document.querySelector('#profileEditForm');
 const profileDisplayNameInput = document.querySelector('#profileDisplayNameInput');
@@ -117,6 +121,7 @@ function setProfileName(name) {
 }
 
 onAuthStateChanged(auth, user => {
+    passwordContextGeneration++;passwordRequestId=null;passwordRequestActor=null;passwordChangeForm?.reset();
     profileUser = user;
     void loadPreferences(user);
     if (!user) return;
@@ -207,6 +212,7 @@ function openPasswordChange() {
 }
 
 function closePasswordChange() {
+    passwordContextGeneration++;passwordChangeForm?.reset();
     if (!passwordChangeModal) return;
     passwordChangeModal.classList.remove('show');
     passwordChangeModal.setAttribute('aria-hidden', 'true');
@@ -226,6 +232,7 @@ document.addEventListener('keydown', event => {
 passwordChangeForm?.addEventListener('submit', async event => {
     event.preventDefault();
     const user = auth.currentUser;
+    const generation=passwordContextGeneration;
     const currentPassword = document.getElementById('currentPassword')?.value || '';
     const newPassword = document.getElementById('newPassword')?.value || '';
     const confirmPassword = document.getElementById('confirmPassword')?.value || '';
@@ -237,16 +244,26 @@ passwordChangeForm?.addEventListener('submit', async event => {
         if (passwordChangeStatus) passwordChangeStatus.textContent = 'New passwords do not match.';
         return;
     }
+    if(passwordRequestPending)return;
+    passwordRequestPending=true;
     submitPasswordChange.disabled = true;
     if (passwordChangeStatus) passwordChangeStatus.textContent = 'Updating password…';
     try {
         await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, currentPassword));
-        await updatePassword(user, newPassword);
+        if(auth.currentUser?.uid!==user.uid||generation!==passwordContextGeneration)throw new Error('session_changed');
+        if(passwordRequestActor!==user.uid){passwordRequestId=crypto.randomUUID();passwordRequestActor=user.uid;}
+        const token=await getIdToken(user,true);
+        const response=await fetch(functionsEndpoint('changeOwnPassword'),{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json',Authorization:`Bearer ${token}`,'Idempotency-Key':passwordRequestId},body:JSON.stringify({requestId:passwordRequestId,newPassword})});
+        const result=await response.json();
+        if(auth.currentUser?.uid!==user.uid||generation!==passwordContextGeneration||passwordRequestActor!==user.uid)return;
+        if(response.ok&&result.phase==='completed'){passwordRequestId=null;passwordRequestActor=null;passwordChangeStatus.textContent='The earlier request already completed. This submission did not change the password.';return;}
+        if(!response.ok||result.completed!==true)throw new Error('password_change_not_confirmed');
+        passwordRequestId=null;passwordRequestActor=null;
         if (passwordChangeStatus) passwordChangeStatus.textContent = 'Password updated successfully.';
         passwordChangeForm.reset();
         setTimeout(closePasswordChange, 1000);
     } catch (error) {
-        console.error('Error changing password:', error);
+        if(auth.currentUser?.uid!==user.uid)return;
         const message = ['auth/wrong-password', 'auth/invalid-credential'].includes(error.code)
             ? 'Current password is incorrect.'
             : error.code === 'auth/weak-password'
@@ -256,6 +273,8 @@ passwordChangeForm?.addEventListener('submit', async event => {
                     : 'Could not update password. Check your sign-in and try again.';
         if (passwordChangeStatus) passwordChangeStatus.textContent = message;
     } finally {
+        passwordChangeForm.reset();
+        passwordRequestPending=false;
         submitPasswordChange.disabled = false;
     }
 });

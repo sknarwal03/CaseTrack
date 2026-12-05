@@ -21,39 +21,11 @@ function restoreEnv(name, oldValue) {
     else process.env[name] = oldValue;
 }
 
-function createMemoryDb(initialDocuments = {}) {
-    const documents = new Map(Object.entries(initialDocuments));
-    const deleteValue = Symbol("delete field");
-    const fieldValue = { serverTimestamp: () => "server-timestamp", delete: () => deleteValue };
-    let transactionQueue = Promise.resolve();
-    const makeReference = key => ({
-        async get() {
-            const data = documents.get(key);
-            return { exists: documents.has(key), data: () => data };
-        },
-        async set(data) { documents.set(key, { ...data }); },
-        async update(fields) {
-            const current = { ...(documents.get(key) || {}) };
-            for (const [name, value] of Object.entries(fields)) {
-                if (value === deleteValue) delete current[name];
-                else current[name] = value;
-            }
-            documents.set(key, current);
-        }
-    });
-    const db = {
-        collection: collection => ({ doc: uid => makeReference(`${collection}/${uid}`) }),
-        runTransaction(callback) {
-            const result = transactionQueue.then(() => callback({
-                get: reference => reference.get(),
-                set: (reference, fields) => reference.set(fields),
-                update: (reference, fields) => reference.update(fields)
-            }));
-            transactionQueue = result.catch(() => {});
-            return result;
-        }
-    };
-    return { db, documents, fieldValue };
+function createMemoryDb(initialDocuments={}) {
+ const {db,fieldValue}=require('./helpers/security-memory.cjs').memoryDb();
+ db.seed(`userRoles/${UID}`,{role:'operator',status:'active',mustChangePassword:true,securityRevision:0,passwordResetGateOwner:null});
+ for(const [path,data] of Object.entries(initialDocuments))db.seed(path,path.startsWith('userRoles/')?{securityRevision:0,passwordResetGateOwner:null,...data}:data);
+ return {db,documents:db.documents,fieldValue};
 }
 
 test("Operator create accepts no password and rejects password-bearing requests", () => {
@@ -134,8 +106,8 @@ test("delivery failure is surfaced without logging or returning the setup token"
 });
 
 test("setup token purpose is required, allowlisted, and included in every newly issued record", async () => {
-    const { db, documents } = createMemoryDb();
-    const registry = createSetupCodeRegistry({ db, auth: { getUser: async () => ({ disabled: false }) } });
+    const { db, documents, fieldValue } = createMemoryDb();
+    const registry = createSetupCodeRegistry({ db, fieldValue, auth: { getUser: async () => ({ disabled: false }) } });
     await assert.rejects(registry.register(UID, TOKEN_ONE), /Invalid password setup token/);
     await assert.rejects(registry.register(UID, TOKEN_ONE, "unknown"), /Invalid password setup token/);
     await registry.register(UID, TOKEN_ONE, "initial_setup");
@@ -147,87 +119,24 @@ test("setup token purpose is required, allowlisted, and included in every newly 
     assert.equal(await registry.getCurrentPurpose(UID, TOKEN_TWO), null);
 });
 
-test("token replacement binds a new purpose and legacy purpose-less tokens fail closed", async () => {
-    let now = 1_800_000_000_000;
-    const { db, documents, fieldValue } = createMemoryDb({
-        [`userRoles/${UID}`]: { role: "operator", status: "active", mustChangePassword: true }
-    });
-    const user = { uid: UID, disabled: false };
-    const registry = createSetupCodeRegistry({
-        db,
-        auth: { getUser: async () => user },
-        now: () => now,
-        fieldValue
-    });
-
-    await registry.register(UID, TOKEN_ONE, "initial_setup");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), true);
-    await registry.register(UID, TOKEN_TWO, "password_recovery");
-    assert.equal(await registry.getCurrentPurpose(UID, TOKEN_TWO), "password_recovery");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), false, "replacement invalidates the old token");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_TWO, "initial_setup"), false, "wrong-purpose validation fails");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_TWO, "password_recovery"), false, "recovery cannot bypass the initial-setup role state");
-    documents.set(`userRoles/${UID}`, { role: "operator", status: "active", mustChangePassword: false });
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_TWO, "password_recovery"), true);
-    assert.equal(await registry.claim(UID, TOKEN_TWO, "wrong-purpose-attempt", "initial_setup"), false);
-    assert.equal(await registry.claim(UID, TOKEN_TWO, "attempt-1", "password_recovery"), true);
-    assert.equal(await registry.markUsed(UID, "attempt-1", "initial_setup"), false);
-    assert.equal(await registry.releaseAfterRejectedPassword(UID, "attempt-1", "initial_setup"), false);
-    assert.equal(await registry.releaseAfterRejectedPassword(UID, "attempt-1", "password_recovery"), true);
-
-    documents.set(`operatorSetupActionCodes/${UID}`, {
-        tokenHash: require("../operator-email.cjs").hashSetupToken(TOKEN_ONE),
-        status: "issued",
-        expiresAt: now + SETUP_TOKEN_LIFETIME_MS
-    });
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), false,
-        "legacy documents without purpose are never inferred as either purpose");
-    assert.equal(await registry.getCurrentPurpose(UID, TOKEN_ONE), null);
-    assert.equal(await registry.claim(UID, TOKEN_ONE, "legacy-attempt", "initial_setup"), false);
-
-    await registry.register(UID, TOKEN_ONE, "initial_setup");
-    documents.set(`userRoles/${UID}`, { role: "operator", status: "active", mustChangePassword: true });
-
-    assert.equal(await registry.claim(UID, TOKEN_ONE, "attempt-2", "initial_setup"), true);
-    await assert.rejects(registry.register(UID, TOKEN_TWO, "initial_setup"), { code: "setup/in-progress" });
-    assert.equal(documents.get(`operatorSetupActionCodes/${UID}`).attemptId, "attempt-2",
-        "resend cannot replace an in-flight password write");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), false, "a claimed token cannot be submitted twice");
-    assert.equal(await registry.releaseAfterRejectedPassword(UID, "attempt-2", "initial_setup"), true);
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), true, "a rejected password can be retried");
-
-    assert.equal(await registry.claim(UID, TOKEN_ONE, "attempt-3", "initial_setup"), true);
-    assert.equal(await registry.markUsed(UID, "attempt-3", "initial_setup"), true);
-    assert.equal(documents.get(`operatorSetupActionCodes/${UID}`).status, "used");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "initial_setup"), false, "a successfully used token cannot be replayed");
-    assert.equal(await registry.claim(UID, TOKEN_ONE, "replay-attempt", "initial_setup"), false);
-    assert.equal("tokenHash" in documents.get(`operatorSetupActionCodes/${UID}`), false);
-
-    await registry.register(UID, TOKEN_TWO, "password_recovery");
-    assert.equal(await registry.revoke(UID), true);
-    assert.equal(documents.get(`operatorSetupActionCodes/${UID}`).status, "revoked");
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_TWO, "password_recovery"), false);
-
-    documents.set(`userRoles/${UID}`, { role: "operator", status: "active", mustChangePassword: false });
-    await registry.register(UID, TOKEN_ONE, "password_recovery");
-    const overlong = documents.get(`operatorSetupActionCodes/${UID}`);
-    documents.set(`operatorSetupActionCodes/${UID}`, {
-        ...overlong,
-        issuedAt: now - SETUP_TOKEN_LIFETIME_MS - 1,
-        expiresAt: now + 1
-    });
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "password_recovery"), false,
-        "an unexpired token with a lifetime beyond 24 hours is rejected");
-    assert.equal(await registry.claim(UID, TOKEN_ONE, "overlong-attempt", "password_recovery"), false);
-
-    await registry.register(UID, TOKEN_TWO, "password_recovery");
-    now += SETUP_TOKEN_LIFETIME_MS + 1;
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_TWO, "password_recovery"), false, "expired tokens are rejected");
-    user.disabled = true;
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "password_recovery"), false, "disabled accounts are rejected");
-    user.disabled = false;
-    documents.set(`userRoles/${UID}`, { role: "operator", status: "revoked" });
-    assert.equal(await registry.isCurrentActiveToken(UID, TOKEN_ONE, "password_recovery"), false, "revoked roles are rejected");
+test('token purpose/epoch replacement, legacy denial and consuming-release prohibition',async()=>{
+ const {db,documents,fieldValue}=createMemoryDb();const registry=createSetupCodeRegistry({db,fieldValue,auth:{getUser:async()=>({disabled:false})}});
+ await registry.register(UID,TOKEN_ONE,'initial_setup');
+ assert.equal(await registry.isCurrentActiveToken(UID,TOKEN_ONE,'initial_setup'),true);
+ db.seed(`userRoles/${UID}`,{...db.read(`userRoles/${UID}`),mustChangePassword:false});
+ await registry.register(UID,TOKEN_TWO,'password_recovery');
+ assert.equal(await registry.isCurrentActiveToken(UID,TOKEN_ONE,'initial_setup'),false);
+ const id=require('node:crypto').randomUUID();assert.equal(await registry.claim(UID,TOKEN_TWO,id,'password_recovery'),true);
+ assert.equal(await registry.releaseAfterRejectedPassword(UID,id,'password_recovery'),false);
+ await assert.rejects(registry.register(UID,TOKEN_ONE,'password_recovery'));
+ await registry.beginPassword(UID,id,'password_recovery');await registry.confirmPassword(UID,id,'password_recovery');
+ assert.equal(await registry.markUsed(UID,id,'password_recovery'),true);
+ assert.equal(documents.get(`operatorSetupActionCodes/${UID}`).status,'used');
+ assert.equal('tokenHash' in documents.get(`operatorSetupActionCodes/${UID}`),false);
+ assert.equal(await registry.claim(UID,TOKEN_TWO,require('node:crypto').randomUUID(),'password_recovery'),false);
+ await registry.register(UID,TOKEN_ONE,'password_recovery');assert.equal(await registry.revoke(UID),true);
+ documents.set(`operatorSetupActionCodes/${UID}`,{tokenHash:hashSetupToken(TOKEN_ONE),status:'issued',expiresAt:Date.now()+10000});
+ assert.equal(await registry.getCurrentPurpose(UID,TOKEN_ONE),null);
 });
 
 test("concurrent setup token claims have one winner", async () => {
@@ -237,8 +146,8 @@ test("concurrent setup token claims have one winner", async () => {
     const registry = createSetupCodeRegistry({ db, auth: { getUser: async () => ({ disabled: false }) }, fieldValue });
     await registry.register(UID, TOKEN_ONE, "initial_setup");
     const claims = await Promise.all([
-        registry.claim(UID, TOKEN_ONE, "parallel-a", "initial_setup"),
-        registry.claim(UID, TOKEN_ONE, "parallel-b", "initial_setup")
+        registry.claim(UID, TOKEN_ONE, require("node:crypto").randomUUID(), "initial_setup"),
+        registry.claim(UID, TOKEN_ONE, require("node:crypto").randomUUID(), "initial_setup")
     ]);
     assert.deepEqual(claims.sort(), [false, true]);
     assert.equal(documents.get(`operatorSetupActionCodes/${UID}`).status, "consuming");

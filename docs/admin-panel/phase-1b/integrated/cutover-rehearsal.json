@@ -1,0 +1,12 @@
+{
+  "environment": "synthetic offline protocol/rollback rehearsal; no deployment artifact rolled back",
+  "status": "PASS",
+  "newDispatchDenied": true,
+  "oldUidContractRejected": true,
+  "unresolvedEvidenceUnchanged": true,
+  "epochReset": false,
+  "gateRestored": false,
+  "recordDeleted": false,
+  "evidenceDigest": "04946e140edebe97d9bb3862a4d6944a550ba18f4b9209434d64a610a29ffbf0",
+  "productionQuiescence": "NOT ESTABLISHED"
+}

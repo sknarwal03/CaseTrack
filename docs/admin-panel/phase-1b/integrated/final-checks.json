@@ -1,0 +1,13 @@
+{
+  "syntaxFiles": 25,
+  "syntaxFailures": [],
+  "gitDiffCheckExit": 0,
+  "credentialPatternLogFiles": 0,
+  "launchEnvironmentsRedacted": 7,
+  "matrixCombinations": 16,
+  "matrixScreenshots": 80,
+  "realAuthCombinations": 16,
+  "realAuthOverflowCases": [],
+  "brokenRelativeLinks": [],
+  "productionResetReady": false
+}

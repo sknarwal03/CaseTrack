@@ -20,6 +20,8 @@ exports.listUserRoles = adminRoleManagement.listUserRoles;
 exports.policeStations = adminRoleManagement.policeStations;
 exports.createOperator = adminRoleManagement.createOperator;
 exports.resetOperatorPassword = adminRoleManagement.resetOperatorPassword;
+exports.getPasswordResetOperation = adminRoleManagement.getPasswordResetOperation;
+exports.reconcilePasswordResetOperation = adminRoleManagement.reconcilePasswordResetOperation;
 exports.completeOperatorFirstPasswordChange = adminRoleManagement.completeOperatorFirstPasswordChange;
 exports.manageUserRole = adminRoleManagement.manageUserRole;
 exports.getMyAccess = adminRoleManagement.getMyAccess;
@@ -48,3 +50,5 @@ exports.completeOperatorPasswordSetup = onRequest(
         allowedOrigins: adminRoleManagement.ALLOWED_BROWSER_ORIGINS
     })
 );
+
+exports.changeOwnPassword=adminRoleManagement.changeOwnPassword;

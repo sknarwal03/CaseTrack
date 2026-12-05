@@ -1,0 +1,20 @@
+
+> case-management-codex@3.1.0 test:phase1b:browser
+> node scripts/verify-password-reset-ui.mjs
+
+PASS dark/320: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/360: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/390: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/768: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/1024: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/1366: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/1536: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS dark/1920: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/320: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/360: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/390: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/768: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/1024: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/1366: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/1536: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response
+PASS light/1920: reset/status/loading/recovery/dialog/focus/privacy/pagination/stale response

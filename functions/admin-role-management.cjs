@@ -1,7 +1,12 @@
+const accountSecurity=require("./account-security.cjs");
+const {createSelfPasswordEndpoint}=require("./self-password-http.cjs");
 const { initializeApp } = require("firebase-admin/app");
 const { getAuth } = require("firebase-admin/auth");
 const { FieldPath, FieldValue, getFirestore } = require("firebase-admin/firestore");
 const { randomBytes, randomUUID } = require("node:crypto");
+const { createPasswordResetSecurity } = require("./password-reset-security.cjs");
+const { createPasswordResetEndpoints } = require("./password-reset-http.cjs");
+const { coordinatedWritersReady } = require("./account-security-cutover.cjs");
 
 const DEFAULT_PAGE_SIZE = 50;
 const MAX_PAGE_SIZE = 100;
@@ -180,7 +185,7 @@ function isActiveAdminRole(role) {
         && (role.policeStationId === undefined || role.policeStationId === null);
 }
 
-function createListUserRolesHandler({ verifyIdToken, getRole, listRolePage }) {
+function createListUserRolesHandler({ verifyIdToken, getRole, listRolePage, getUserProfiles = async () => [] }) {
     return async (req, res) => {
         if (!applyCorsAndPreflight(req, res, { methods: ["GET"] })) return;
 
@@ -204,8 +209,14 @@ function createListUserRolesHandler({ verifyIdToken, getRole, listRolePage }) {
 
         try {
             const page = await listRolePage(pageRequest);
+            const records = page.documents.map(approvedRoleRecord);
+            let profiles = [];
+            try { profiles = records.length ? await getUserProfiles(records.map(record => record.uid)) : []; } catch { /* Identity lookup may be unavailable; preserve UID fallback. */ }
+            const byUid = new Map(profiles.map(profile => [profile.uid, profile]));
+            const safeIdentity = value => typeof value === "string" && value.trim() && value.length <= 320 && !/[\u0000-\u001f\u007f-\u009f]/u.test(value) ? value.trim() : null;
+            res.set("Cache-Control", "no-store, max-age=0");
             res.status(200).json({
-                users: page.documents.map(approvedRoleRecord),
+                users: records.map(record => ({ ...record, displayName: safeIdentity(byUid.get(record.uid)?.displayName), email: safeIdentity(byUid.get(record.uid)?.email) })),
                 nextPageToken: page.nextCursor
                     ? Buffer.from(page.nextCursor, "utf8").toString("base64url")
                     : null
@@ -325,13 +336,7 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
                 }
                 if (existing.phase === "completed") return { kind: "completed", operation: existing };
                 if (existing.phase === "duplicate_email") return { kind: "duplicate" };
-                if (existing.leaseUntil > currentTime) return { kind: "busy" };
-                transaction.update(reference, {
-                    leaseToken,
-                    leaseUntil: currentTime + 60_000,
-                    updatedAt: FieldValue.serverTimestamp()
-                });
-                return { kind: "reserved", operation: existing, leaseToken, reference };
+                return { kind: "busy" }; // Interrupted requests retain evidence; no takeover.
             }
 
             const operation = {
@@ -345,6 +350,10 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
                 createdAt: FieldValue.serverTimestamp(),
                 updatedAt: FieldValue.serverTimestamp()
             };
+            const parentRef=db.collection('accountSecurityOperations').doc(operation.targetUid);
+            const parent=await transaction.get(parentRef);
+            const owned=accountSecurity.acquire(parent,{operationId:requestId,executionId:leaseToken,actorUid,operationKind:'operator_provisioning'},()=>FieldValue.serverTimestamp());
+            transaction.set(parentRef,owned);
             transaction.create(reference, operation);
             return { kind: "reserved", operation, leaseToken, reference };
         });
@@ -356,6 +365,11 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
             if (!snapshot.exists || snapshot.data().leaseToken !== leaseToken) {
                 throw new Error("Operator provisioning lease was lost.");
             }
+            const parentRef=db.collection('accountSecurityOperations').doc(snapshot.data().targetUid),parent=await transaction.get(parentRef);
+            const actor=await transaction.get(db.collection('userRoles').doc(parent.data()?.actorUid||'invalid'));
+            accountSecurity.check(accountSecurity.admin(actor.data()),'authorization_changed',403);
+            accountSecurity.check(accountSecurity.validLock(parent.data())&&parent.data().state==='locked'&&parent.data().executionId===leaseToken&&parent.data().operationKind==='operator_provisioning','ownership_lost');
+            if(fields.phase==='completed')transaction.set(parentRef,accountSecurity.idle(parent.data(),parent.data().actorUid,()=>FieldValue.serverTimestamp()));
             transaction.update(reference, {
                 ...fields,
                 leaseUntil: now() + 60_000,
@@ -373,6 +387,10 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
                 transaction.get(historyReference),
                 transaction.get(reference)
             ]);
+            const parent=await transaction.get(db.collection('accountSecurityOperations').doc(operation.targetUid));
+            const currentActor=await transaction.get(db.collection('userRoles').doc(actorUid));
+            accountSecurity.check(accountSecurity.admin(currentActor.data()),'authorization_changed',403);
+            accountSecurity.check(accountSecurity.validLock(parent.data())&&parent.data().state==='locked'&&parent.data().executionId===leaseToken&&parent.data().operationKind==='operator_provisioning','ownership_lost');
             if (!operationSnapshot.exists || operationSnapshot.data().leaseToken !== leaseToken) {
                 throw new Error("Operator provisioning lease was lost.");
             }
@@ -396,7 +414,7 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
                 role: "operator",
                 status: "active",
                 policeStationId: operation.policeStationId,
-                mustChangePassword: true,
+                mustChangePassword: true, securityRevision:1, passwordResetGateOwner:null,
                 createdAt: timestamp,
                 createdBy: actorUid,
                 updatedAt: timestamp,
@@ -436,7 +454,10 @@ function createOperatorProvisioningStore({ db, auth, now = Date.now, uuid = rand
 
     async function ownsLease(reference, leaseToken) {
         const snapshot = await reference.get();
-        return snapshot.exists && snapshot.data().leaseToken === leaseToken;
+        if(!snapshot.exists||snapshot.data().leaseToken!==leaseToken)return false;
+        const parent=await db.collection('accountSecurityOperations').doc(snapshot.data().targetUid).get();
+        const actor=await db.collection('userRoles').doc(parent.data()?.actorUid||'invalid').get();
+        return accountSecurity.admin(actor.data())&&accountSecurity.validLock(parent.data())&&parent.data().state==='locked'&&parent.data().executionId===leaseToken&&parent.data().operationKind==='operator_provisioning';
     }
 
     return { reserve, updateOperation, commitRoleAndHistory, release, ownsLease, auth, db };
@@ -503,42 +524,7 @@ function createOperatorHandler({ verifyIdToken, getRole, stationExists, store, a
             return;
         }
         if (reservation.kind === "completed") {
-            const issuedPassword = passwordFactory();
-            try {
-                const roleRef = store.db.collection("userRoles").doc(reservation.operation.targetUid);
-                const account = await auth.getUser(reservation.operation.targetUid);
-                if (account.email?.toLowerCase() !== input.email) throw new Error("Conflicting Auth account state.");
-                const canReset = await store.db.runTransaction(async transaction => {
-                    const roleSnapshot = await transaction.get(roleRef);
-                    if (!roleSnapshot.exists || roleSnapshot.data().role !== "operator"
-                        || roleSnapshot.data().status !== "active"
-                        || roleSnapshot.data().policeStationId !== input.policeStationId) return false;
-                    transaction.update(roleRef, {
-                        mustChangePassword: true,
-                        updatedAt: FieldValue.serverTimestamp()
-                    });
-                    return true;
-                });
-                if (!canReset) {
-                    res.status(409).json({ error: "This Operator account has changed. Refresh Users and review its current status." });
-                    return;
-                }
-                await auth.updateUser(reservation.operation.targetUid, { disabled: true });
-                await auth.updateUser(reservation.operation.targetUid, { password: issuedPassword, disabled: false });
-            } catch (error) {
-                console.error("Operator temporary password rotation failed.", error?.code || "unknown");
-                res.status(503).json({ error: "A temporary password could not be issued. Retry with the same request ID." });
-                return;
-            }
-            res.status(200).json({ operator: {
-                uid: reservation.operation.targetUid,
-                email: input.email,
-                role: "operator",
-                status: "active",
-                policeStationId: reservation.operation.policeStationId,
-                mustChangePassword: true
-            }, temporaryPassword: issuedPassword });
-            return;
+            return res.status(200).json({operator:{uid:reservation.operation.targetUid,email:input.email,role:'operator',status:'active',policeStationId:reservation.operation.policeStationId},credentialsAvailable:false});
         }
 
         const { operation, leaseToken, reference } = reservation;
@@ -555,12 +541,13 @@ function createOperatorHandler({ verifyIdToken, getRole, stationExists, store, a
                 if (error?.code !== "auth/user-not-found") throw error;
                 account = null;
             }
-            if (account && account.email?.toLowerCase() !== input.email) {
+            if (account) {
                 throw new Error("Conflicting Auth account state.");
             }
             if (!account) {
                 accountTouched = true;
                 try {
+                    accountSecurity.check(await store.ownsLease(reference,leaseToken),"ownership_lost");
                     account = await auth.createUser({
                         uid: operation.targetUid,
                         email: input.email,
@@ -578,7 +565,7 @@ function createOperatorHandler({ verifyIdToken, getRole, stationExists, store, a
                 }
             }
             accountTouched = true;
-            await auth.updateUser(operation.targetUid, { password: issuedPassword, disabled: true });
+            accountSecurity.check(await store.ownsLease(reference,leaseToken),"ownership_lost");
             await store.updateOperation(reference, leaseToken, { phase: "auth_created" });
             currentPhase = "auth_created";
 
@@ -587,6 +574,7 @@ function createOperatorHandler({ verifyIdToken, getRole, stationExists, store, a
             currentPhase = "role_committed";
 
             stage = "enable-account";
+            accountSecurity.check(await store.ownsLease(reference,leaseToken),"ownership_lost");
             await auth.updateUser(operation.targetUid, { disabled: false });
 
             stage = "complete-journal";
@@ -708,13 +696,7 @@ function createRoleTransitionStore({ db, auth, now = Date.now, uuid = randomUUID
                     return { kind: "mismatch" };
                 }
                 if (existing.phase === "completed") return { kind: "completed", operation: existing };
-                if (existing.leaseUntil > currentTime) return { kind: "busy" };
-                transaction.update(reference, {
-                    leaseToken,
-                    leaseUntil: currentTime + 60_000,
-                    updatedAt: FieldValue.serverTimestamp()
-                });
-                return { kind: "reserved", operation: existing, leaseToken, reference };
+                return { kind: "busy" }; // Interrupted requests retain evidence; no takeover.
             }
 
             const operation = {
@@ -826,8 +808,16 @@ function createRoleTransitionStore({ db, auth, now = Date.now, uuid = randomUUID
             const nextAdminCount = governance.activeAdminCount + adminCountDelta;
             if (nextAdminCount < 1) return { kind: "last-admin" };
 
+            accountSecurity.check(accountSecurity.roleProof(previous),'security_migration_required',503);
+            const parentRef=db.collection('accountSecurityOperations').doc(operation.targetUid);
+            const parent=await transaction.get(parentRef);
+            let applySuspension;
+            if(operation.action==='revoke')applySuspension=await createPasswordResetSecurity({db,auth,fieldValue:FieldValue}).prepareSuspension(transaction,operation.targetUid);
+            else accountSecurity.available(parent);
+            const parentOwner=operation.action==='revoke' ? null : accountSecurity.acquire(parent,{operationId:reference.id,executionId:leaseToken,actorUid,operationKind:'role_transition'},()=>FieldValue.serverTimestamp());
             const timestamp = FieldValue.serverTimestamp();
             const roleUpdate = {
+                securityRevision:accountSecurity.revision(previous),
                 role: nextRole,
                 status: nextStatus,
                 updatedAt: timestamp,
@@ -845,6 +835,8 @@ function createRoleTransitionStore({ db, auth, now = Date.now, uuid = randomUUID
                 status: nextStatus,
                 policeStationId: nextStationId
             };
+            if(applySuspension)applySuspension();
+            if(parentOwner)transaction.set(parentRef,parentOwner);
             transaction.update(targetReference, roleUpdate);
             transaction.create(historyReference, {
                 action,
@@ -878,6 +870,11 @@ function createRoleTransitionStore({ db, auth, now = Date.now, uuid = randomUUID
             const snapshot = await transaction.get(reference);
             if (!snapshot.exists || snapshot.data().leaseToken !== leaseToken) {
                 throw new Error("Role transition lease was lost.");
+            }
+            const parentRef=db.collection('accountSecurityOperations').doc(snapshot.data().targetUid),parent=await transaction.get(parentRef);
+            if(snapshot.data().action!=='revoke'){
+                accountSecurity.check(accountSecurity.validLock(parent.data())&&parent.data().state==='locked'&&parent.data().executionId===leaseToken&&parent.data().operationKind==='role_transition','ownership_lost');
+                transaction.set(parentRef,accountSecurity.idle(parent.data(),parent.data().actorUid,()=>FieldValue.serverTimestamp()));
             }
             transaction.update(reference, {
                 phase: "completed",
@@ -916,6 +913,7 @@ function createRoleTransitionStore({ db, auth, now = Date.now, uuid = randomUUID
                 await auth.updateUser(operation.targetUid, { disabled: true });
             }
             if (operation.action === "reactivate" && targetAccount.disabled) {
+                await db.runTransaction(async tx=>{const [parent,current]=await Promise.all([tx.get(db.collection('accountSecurityOperations').doc(operation.targetUid)),tx.get(db.collection('userRoles').doc(operation.targetUid))]);accountSecurity.check(accountSecurity.validLock(parent.data())&&parent.data().state==='locked'&&parent.data().executionId===reservation.leaseToken&&current.data()?.status==='active','ownership_lost');const actor=await tx.get(db.collection('userRoles').doc(actorUid));accountSecurity.check(accountSecurity.admin(actor.data()),'authorization_changed',403);});
                 await auth.updateUser(operation.targetUid, { disabled: false });
             }
             await complete(reservation.reference, reservation.leaseToken, result);
@@ -1012,7 +1010,10 @@ function createManageUserRoleHandler({ verifyIdToken, getRole, transitionStore }
 }
 
 async function verifyIdToken(token) {
-    return getAuth(app).verifyIdToken(token, true);
+    const claims=await getAuth(app).verifyIdToken(token,true);
+    // These endpoints address only the default project's user namespace.
+    if(claims.firebase?.tenant)throw Object.assign(new Error('Unsupported tenant scope'),{code:'auth/tenant-id-mismatch'});
+    return claims;
 }
 
 async function getCallerRole(uid) {
@@ -1110,7 +1111,8 @@ exports.listUserRoles = onRequest(
     createListUserRolesHandler({
         verifyIdToken,
         getRole: getCallerRole,
-        listRolePage
+        listRolePage,
+        getUserProfiles: async uids => (await getAuth(app).getUsers(uids.map(uid => ({ uid })))).users
     })
 );
 exports.policeStations = onRequest(
@@ -1134,64 +1136,20 @@ exports.createOperator = onRequest(
 );
 exports.resetOperatorPassword = onRequest(
     { region: "us-central1" },
-    async (req, res) => {
-        if (!applyCorsAndPreflight(req, res, {
-            methods: ["POST"],
-            allowedHeaders: ["authorization", "content-type"]
-        })) return;
-        res.set("Cache-Control", "no-store, max-age=0");
-        if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed." });
-        const actorUid = await authorizeActiveAdmin(req, res, {
-            verifyIdToken,
-            getRole: getCallerRole,
-            roleErrorMessage: "Unable to reset Operator password."
-        });
-        if (!actorUid) return;
-        const uid = typeof req.body?.uid === "string" ? req.body.uid : "";
-        if (Object.keys(req.body || {}).sort().join(",") !== "uid"
-            || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) {
-            return res.status(400).json({ error: "Invalid Operator account." });
-        }
-
-        const roleRef = db.collection("userRoles").doc(uid);
-        try {
-            const [roleSnapshot, user] = await Promise.all([roleRef.get(), operatorAuth.getUser(uid)]);
-            const role = roleSnapshot.exists ? roleSnapshot.data() : null;
-            if (!role || role.role !== "operator" || role.status !== "active"
-                || typeof user.email !== "string") {
-                return res.status(404).json({ error: "An active Operator account was not found." });
-            }
-            const issuedPassword = temporaryPassword();
-            await operatorAuth.updateUser(uid, { disabled: true });
-            const mayReset = await db.runTransaction(async transaction => {
-                const current = await transaction.get(roleRef);
-                if (!current.exists || current.data().role !== "operator"
-                    || current.data().status !== "active"
-                    || current.data().policeStationId !== role.policeStationId) return false;
-                transaction.update(roleRef, {
-                    mustChangePassword: true,
-                    updatedAt: FieldValue.serverTimestamp()
-                });
-                return true;
-            });
-            if (!mayReset) return res.status(409).json({ error: "The Operator account changed. Refresh Users and try again." });
-            await operatorAuth.updateUser(uid, { password: issuedPassword, disabled: false });
-            const currentRole = await roleRef.get();
-            if (!currentRole.exists || currentRole.data().role !== "operator"
-                || currentRole.data().status !== "active") {
-                await operatorAuth.updateUser(uid, { disabled: true });
-                return res.status(409).json({ error: "The Operator account changed during reset. Review its current status." });
-            }
-            return res.status(200).json({
-                operator: { uid, email: user.email, role: "operator", status: "active", policeStationId: role.policeStationId },
-                temporaryPassword: issuedPassword
-            });
-        } catch (error) {
-            console.error("Operator temporary password reset failed.", error?.code || "unknown");
-            return res.status(503).json({ error: "A temporary password could not be issued. Retry after refreshing Users." });
-        }
-    }
+    createSecureResetEndpoints().reset
 );
+exports.getPasswordResetOperation = onRequest({ region: "us-central1" }, createSecureResetEndpoints().status);
+exports.reconcilePasswordResetOperation = onRequest({ region: "us-central1" }, createSecureResetEndpoints().reconcile);
+
+function createSecureResetEndpoints() {
+    return createPasswordResetEndpoints({
+        security: createPasswordResetSecurity({ db, auth: operatorAuth, fieldValue: FieldValue, coordinatedWritersReady }),
+        cors: applyCorsAndPreflight,
+        authorize: (req, res) => authorizeActiveAdmin(req, res, {
+            verifyIdToken, getRole: getCallerRole, roleErrorMessage: "Unable to verify password reset authority."
+        })
+    });
+}
 exports.completeOperatorFirstPasswordChange = onRequest(
     { region: "us-central1" },
     async (req, res) => {
@@ -1227,21 +1185,29 @@ exports.completeOperatorFirstPasswordChange = onRequest(
             return res.status(503).json({ error: "Password change is temporarily unavailable." });
         }
 
+        let firstChange;
         try {
-            await operatorAuth.updateUser(uid, { password });
-            const roleRef = db.collection("userRoles").doc(uid);
-            const completed = await db.runTransaction(async transaction => {
-                const current = await transaction.get(roleRef);
-                if (!current.exists || !["admin", "operator"].includes(current.data().role)
-                    || current.data().status !== "active"
-                    || current.data().mustChangePassword !== true) return false;
-                transaction.update(roleRef, {
-                    mustChangePassword: false,
-                    updatedAt: FieldValue.serverTimestamp()
-                });
-                return true;
+            const account=await operatorAuth.getUser(uid);accountSecurity.check(!account.disabled,'ineligible_caller',403);
+            const operationId=randomUUID(),executionId=randomUUID();
+            const roleRef=db.collection('userRoles').doc(uid),lockRef=db.collection('accountSecurityOperations').doc(uid);
+            await db.runTransaction(async tx=>{
+                const [current,parent,setup]=await Promise.all([tx.get(roleRef),tx.get(lockRef),tx.get(db.collection('operatorSetupActionCodes').doc(uid))]);
+                const r=current.data();accountSecurity.check(accountSecurity.roleProof(r)&&r.status==='active'&&['admin','operator'].includes(r.role)&&r.mustChangePassword===true);
+                accountSecurity.check(accountSecurity.setupAllowsReset(setup),'setup_in_progress');
+                if(r.passwordResetGateOwner){const reset=await tx.get(db.collection('passwordResetOperations').doc(r.passwordResetGateOwner.operationId));accountSecurity.check(reset.data()?.phase==='completed'&&reset.data()?.executionId===r.passwordResetGateOwner.executionId&&reset.data()?.securityEpoch===r.passwordResetGateOwner.securityEpoch,'account_security_hold');}
+                const owned=accountSecurity.acquire(parent,{operationId,executionId,actorUid:uid,operationKind:'first_password_change'},()=>FieldValue.serverTimestamp());
+                firstChange={operationId,executionId,actorUid:uid,operationKind:'first_password_change',securityEpoch:owned.epoch,securityRevision:accountSecurity.revision(r)};
+                tx.set(lockRef,owned);tx.update(roleRef,{securityRevision:firstChange.securityRevision,updatedAt:FieldValue.serverTimestamp()});
             });
-            if (!completed) return res.status(409).json({ error: "This account changed during password setup. Sign in again or contact an Admin." });
+            await db.runTransaction(async tx=>{const [parent,current]=await Promise.all([tx.get(lockRef),tx.get(roleRef)]);accountSecurity.check(accountSecurity.owns(parent.data(),firstChange)&&current.data()?.status==='active'&&current.data()?.mustChangePassword===true&&current.data()?.securityRevision===firstChange.securityRevision,'ownership_lost');});
+            await operatorAuth.updateUser(uid, { password });
+            const completed = await db.runTransaction(async tx => {
+                const [current,parent]=await Promise.all([tx.get(roleRef),tx.get(lockRef)]);
+                if(!accountSecurity.owns(parent.data(),firstChange)||current.data()?.status!=='active'||current.data()?.securityRevision!==firstChange.securityRevision||current.data()?.mustChangePassword!==true)return false;
+                tx.update(roleRef,{mustChangePassword:false,passwordResetGateOwner:null,securityRevision:accountSecurity.revision(current.data()),updatedAt:FieldValue.serverTimestamp()});
+                tx.set(lockRef,accountSecurity.idle(parent.data(),uid,()=>FieldValue.serverTimestamp()));return true;
+            });
+            if(!completed)return res.status(409).json({error:'Account changed; security review required.'});
             return res.status(200).json({ changed: true });
         } catch (error) {
             if (["auth/invalid-password", "auth/weak-password"].includes(error?.code)) {
@@ -1252,3 +1218,5 @@ exports.completeOperatorFirstPasswordChange = onRequest(
         }
     }
 );
+
+exports.changeOwnPassword=onRequest({region:"us-central1"},createSelfPasswordEndpoint({security:accountSecurity.createSelfPasswordSecurity({db,auth:operatorAuth,fieldValue:FieldValue}),verifyIdToken,cors:applyCorsAndPreflight}));

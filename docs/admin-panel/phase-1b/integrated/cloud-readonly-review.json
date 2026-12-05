@@ -1,0 +1,18 @@
+{
+  "project": "casetrack-97a4e",
+  "mode": "read-only Rules release/ruleset and project IAM metadata",
+  "rules": {
+    "status": "BLOCKED",
+    "reason": "authenticated-read-only-review-unavailable",
+    "stage": "select-existing-cli-account",
+    "errorType": "Error",
+    "accountAvailable": false
+  },
+  "iam": {
+    "status": "BLOCKED",
+    "reason": "authenticated-read-only-review-unavailable",
+    "stage": "select-existing-cli-account",
+    "errorType": "Error",
+    "accountAvailable": false
+  }
+}

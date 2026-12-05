@@ -1,0 +1,264 @@
+
+> test
+> node --test tests/*.test.cjs
+
+﹣ Authenticated real HTTP exported handlers and direct Auth bypass under a security hold (11.5737ms) # SKIP
+✔ R1 actual self-password engine: durable intent, original execution and metadata replay (41.7803ms)
+✔ R1 missing authentication denied (1.9423ms)
+✔ R1 future authentication denied (1.9292ms)
+✔ R1 stale authentication denied (0.9424ms)
+✔ R1 provider authentication denied (1.4666ms)
+✔ R1 rejects password length 0 (2.555ms)
+✔ R1 rejects password length 11 (17.9876ms)
+✔ R1 rejects password length 129 (0.9122ms)
+✔ R1 role eligibility {"status":"revoked"} (1.4822ms)
+✔ R1 role eligibility {"mustChangePassword":true} (2.8554ms)
+✔ R1 role eligibility {"role":"admin","policeStationId":"synthetic-station"} (7.0256ms)
+✔ GP/RA reserved-only closure original gate false, pre_auth_stalled (21.4753ms)
+✔ GP/RA reserved-only closure original gate false, pre_auth_failure (11.2901ms)
+✔ GP/RA reserved-only closure original gate true, pre_auth_stalled (23.1953ms)
+✔ GP/RA reserved-only closure original gate true, pre_auth_failure (8.3178ms)
+✔ GP rejects mismatched gate marker operationId (5.7443ms)
+✔ GP rejects mismatched gate marker executionId (4.0634ms)
+✔ GP rejects mismatched gate marker securityEpoch (6.4118ms)
+✔ GP newer role mutation refuses closure {"securityRevision":99} (4.2175ms)
+✔ GP newer role mutation refuses closure {"role":"admin"} (3.7356ms)
+✔ GP newer role mutation refuses closure {"status":"revoked"} (57.3302ms)
+✔ GP newer role mutation refuses closure {"policeStationId":"other-station"} (5.5102ms)
+✔ GP newer role mutation refuses closure {"mustChangePassword":false} (3.3877ms)
+✔ RA refuses non-enum reason 9 (4.4883ms)
+✔ RA refuses non-enum reason 17 (2.2924ms)
+✔ RA refuses non-enum reason 17 (3.1667ms)
+✔ RA refuses non-enum reason 22 (2.3821ms)
+✔ SA malformed/disabled authority {"enabled":false} (2.6961ms)
+✔ SA malformed/disabled authority {"authorizedAdminUids":[]} (4.1859ms)
+✔ SA malformed/disabled authority {"authorizedAdminUids":["synthetic-admin","synthetic-admin"]} (20.042ms)
+✔ SA malformed/disabled authority {"revision":0} (5.2244ms)
+✔ SA malformed/disabled authority {"approvalReference":"bad whitespace"} (2.917ms)
+✔ SA malformed/disabled authority {"extra":true} (3.0111ms)
+✔ SA bootstrap/emergency revoke audit uses independently verified executor (3.0264ms)
+✔ PI prolonged post-intent hold cannot be reconciled or redispatched (5.2915ms)
+✔ overflow epoch fails closed (1.8969ms)
+✔ overflow securityRevision fails closed (1.0003ms)
+✔ CC actual promote writer blocked by held reset (8.2571ms)
+✔ CC actual demote writer blocked by held reset (8.738ms)
+✔ CC actual reactivate writer blocked by held reset (4.3823ms)
+✔ CC14 actual suspension writer invalidates held reset and preserves disabled target (5.9614ms)
+✔ CC actual promote then demote preserves governance and increments revision (5.0497ms)
+✔ CC16 actual last-Admin protection remains authoritative (1.8378ms)
+✔ ST actual registry: issued reset block, claim journal, no consuming release, atomic finalization (56.5071ms)
+✔ S1 missing required field operationId (0.7061ms)
+✔ S1 missing required field executionId (0.4024ms)
+✔ S1 missing required field actorUid (0.4347ms)
+✔ S1 missing required field targetUid (0.4124ms)
+✔ S1 missing required field securityEpoch (0.3842ms)
+✔ S1 missing required field operationKind (0.323ms)
+✔ S1 missing required field phase (0.3653ms)
+✔ S1 missing required field passwordOutcome (0.3718ms)
+✔ S1 missing required field createdAt (0.4331ms)
+✔ S1 missing required field updatedAt (0.4684ms)
+✔ S1 missing required field completedAt (0.7053ms)
+✔ S1 missing required field failureCode (0.3418ms)
+✔ S1 missing required field schemaVersion (0.4031ms)
+✔ production list handler + query: 0 users, canonical tokens and bounded pages (150.9171ms)
+✔ production list handler + query: 1 users, canonical tokens and bounded pages (8.8167ms)
+✔ production list handler + query: 49 users, canonical tokens and bounded pages (31.8959ms)
+✔ production list handler + query: 50 users, canonical tokens and bounded pages (10.3332ms)
+✔ production list handler + query: 51 users, canonical tokens and bounded pages (13.6415ms)
+✔ production list handler + query: 100 users, canonical tokens and bounded pages (12.1865ms)
+✔ production list handler + query: 101 users, canonical tokens and bounded pages (13.3777ms)
+✔ production list handler + query: 250 users, canonical tokens and bounded pages (18.7429ms)
+✔ invalid tokens and limits return controlled 400 before any query; fresh request recovers (15.8865ms)
+✔ unauthenticated, Operator, revoked Admin and password-change-required Admin remain denied (35.3096ms)
+﹣ Firestore Emulator serializes concurrent token claims and persists token state (3.8708ms) # Set FIRESTORE_EMULATOR_HOST to a localhost Firestore Emulator to run this isolated test.
+✔ Operator create accepts no password and rejects password-bearing requests (7.7583ms)
+✔ setup email uses a random custom token without creating a Firebase Auth reset action code (4.0211ms)
+✔ delivery failure is surfaced without logging or returning the setup token (3.5923ms)
+✔ setup token purpose is required, allowlisted, and included in every newly issued record (44.9885ms)
+✔ token purpose/epoch replacement, legacy denial and consuming-release prohibition (22.3118ms)
+✔ concurrent setup token claims have one winner (3.9623ms)
+✔ setup email generates an unpredictable-format token when no test token factory is supplied (4.1047ms)
+✔ password setup URL rejects untrusted schemes, credentials, and non-handler paths (1.6798ms)
+✔ saveFirMaster server authorization enforces pending password gate for Admin and Operator (34.3497ms)
+✔ CC-01 different resets for same UID: one owner and one application dispatch (73.58ms)
+✔ CC-02 concurrent same-ID requests: replay does not resume an existing intent (25.8242ms)
+✔ CC-03 different UIDs make progress while another Auth request is pending (12.3156ms)
+✔ CC-13 stale execution ID cannot finalize or clear a changed ownership record (4.1794ms)
+✔ CC-14 suspension adapter invalidates in-flight reset, preserves hold and disabled state (6.2606ms)
+✔ CC-15 actor authority loss before password intent prevents password dispatch (3.536ms)
+✔ CC-18 retryable transaction callback never contains an Auth mutation (24.873ms)
+✔ shared availability guard rejects active and unresolved ownership without releasing it (4.6703ms)
+✔ existing consuming setup blocks reservation; other setup states remain policy-blocked (3.7388ms)
+✔ new audit cannot overwrite a reserved-event collision (4.8547ms)
+✔ HTTP success, metadata-only replay, legacy contract and idempotency mismatch (88.3168ms)
+✔ PR-22 reconciliation is unavailable even to an active Admin; no state changes (2.2094ms)
+✔ actual root status/reset/reconciliation authorization rejects missing (25.7107ms)
+✔ actual root status/reset/reconciliation authorization rejects revoked-token (18.9828ms)
+✔ actual root status/reset/reconciliation authorization rejects operator (7.1394ms)
+✔ actual root status/reset/reconciliation authorization rejects inactive-admin (38.6927ms)
+✔ actual root status/reset/reconciliation authorization rejects password-pending-admin (6.9433ms)
+✔ actual production root reset stays cutover-blocked, while authorized status is safe (20.7795ms)
+✔ PR-01 successful password-only reset, explicit revocation, exact schemas and measured overhead (88.7181ms)
+✔ PR-02 initially disabled target is never enabled or mutated (3.4993ms)
+✔ PR-03 failure before reservation has no mutations (3.9837ms)
+✔ PR-04 injected reserved transaction/audit failure before commit (2.6613ms)
+✔ PR-05 injected reserved transaction/audit failure after commit (5.5288ms)
+✔ PR-10 injected password_update_confirmed transaction/audit failure before commit (7.7389ms)
+✔ PR-12 injected finalized transaction/audit failure before commit (12.899ms)
+✔ PR-13 injected finalized transaction/audit failure before commit (12.2067ms)
+✔ PR-06 revocation rejection/timeout never reaches password (8.0182ms)
+✔ PR-07 revocation rejection/timeout never reaches password (7.2599ms)
+✔ PR-08 password failure/ambiguity is never retried (10.9176ms)
+✔ PR-09 password failure/ambiguity is never retried (5.7538ms)
+✔ PR-11 final caller authorization loss prevents success and credential delivery (5.5928ms)
+✔ PR-14 failure recording unavailable leaves durable unknown intent and existing hold (10.6079ms)
+✔ PR-15/23 completed response lost: replay metadata only, no credential regeneration (52.9141ms)
+✔ PR-16 new request ID cannot bypass an unresolved hold (3.3679ms)
+✔ PR-17/18 interrupted intent cannot be resumed by a duplicate worker (4.7355ms)
+✔ PR-19 interrupted password intent cannot be replayed (3.9042ms)
+✔ PR-17 worker paused after reservation cannot be taken over or release its gate (2.7255ms)
+✔ PR-20/21 active Admin, target role and immutable bindings are enforced (8.3886ms)
+✔ PR-24 no credential in durable state and no disabled property in any Auth dispatch (5.2617ms)
+✔ uncertain final commit is positively read back without another password update (22.8372ms)
+✔ schemas reject arbitrary fields, missing fields and unsafe epochs (11.3565ms)
+✔ cutover remains closed and cannot be bypassed by calling the production readiness function (2.4886ms)
+﹣ isolated real Firestore/Auth emulator: reset, contention, replay, disabled target (5.6856ms) # Requires explicit demo project and loopback Auth/Firestore emulators
+﹣ Password Setup completion is one-time and fail-closed with Auth/Firestore emulators (9.6566ms) # Set both Auth and Firestore emulator hosts to localhost to run this isolated test.
+﹣ Password Setup validation uses real Auth/Firestore emulators and rate limits persist (6.9026ms) # Set both Auth and Firestore emulator hosts to localhost to run this isolated test.
+✔ rate-limit keys coalesce IPv4 /24, IPv6 /56, and mapped loopback addresses (27.641ms)
+✔ persistent limiter enforces a fixed window and survives limiter reconstruction (12.6733ms)
+✔ concurrent limiter attempts cannot exceed the configured threshold (9.6577ms)
+✔ validation uses server-stored purpose and returns only frontend metadata (9.767ms)
+✔ validation fails generically for invalid or purpose-less tokens and rejects client purpose (1.8077ms)
+✔ method, content type, payload size, CORS preflight, and origin are checked (2.1877ms)
+✔ limiter failures fail closed and validation logs never include token material (2.4377ms)
+✔ server password rule matches the documented 12–128 Unicode code-point policy (1.0669ms)
+✔ completion succeeds for both stored purposes and performs claim, Auth update, then finalization (5.7722ms)
+✔ completion rejects invalid, missing-purpose, wrong-purpose, and ineligible tokens generically (3.1573ms)
+✔ completion validates all required fields and password length before rate limiting (2.3881ms)
+✔ claim failure never calls Auth; concurrent completions make exactly one claim and password update (4.2ms)
+✔ Auth and Firestore failures retain consuming claims and never release or retry (4.0835ms)
+✔ completion limiter and HTTP controls fail closed without exposing credential details (3.061ms)
+✖ trusted aggregate recomputes from linked proceedings and enforces role, station and unresolved states (3384.6149ms)
+✖ admin-only FIR migration previews, confirms atomically, detects stale and repeated requests (120.9928ms)
+✖ FIR Master writer ignores caller aggregate status and protected provenance fields (79.0701ms)
+ℹ tests 140
+ℹ suites 0
+ℹ pass 132
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 5
+ℹ todo 0
+ℹ duration_ms 40645.936
+
+✖ failing tests:
+
+test at tests\phase-2d-3.firestore-emulator.test.cjs:53:1
+✖ trusted aggregate recomputes from linked proceedings and enforces role, station and unresolved states (3384.6149ms)
+  Error: 16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+      at callErrorFromStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\call.js:32:19)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:193:76)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:367:141)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:327:181)
+      at E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\resolving-call.js:155:78
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+  for call at
+      at ServiceClientImpl.makeUnaryRequest (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:161:32)
+      at ServiceClientImpl.<anonymous> (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\make-client.js:105:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore-api\build\src\v1\firestore_client.js:257:29
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\timeout.js:44:16
+      at repeat (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:121:25)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:163:13
+      at OngoingCallPromise.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\call.js:70:27)
+      at NormalApiCaller.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\normalApiCaller.js:34:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\createApiCall.js:170:37
+  Caused by: Error
+      at _firestore._traceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:442:35)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30
+      at NoopContextManager.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\context\NoopContextManager.js:14:19)
+      at ContextAPI.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\api\context.js:51:46)
+      at NoopTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\NoopTracer.js:54:31)
+      at ProxyTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\ProxyTracer.js:27:24)
+      at EnabledTraceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:117:28)
+      at WriteBatch.commit (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:440:43)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\reference\document-reference.js:353:31
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30 {
+    code: 16,
+    details: 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.',
+    metadata: { internalRepr: Map(2) { 'www-authenticate' => [Array], 'x-debug-tracking-id' => [Array] }, options: {} },
+    note: 'Exception occurred in retry method that was not classified as transient'
+  }
+
+test at tests\phase-2d-3.firestore-emulator.test.cjs:115:1
+✖ admin-only FIR migration previews, confirms atomically, detects stale and repeated requests (120.9928ms)
+  Error: 16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+      at callErrorFromStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\call.js:32:19)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:193:76)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:367:141)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:327:181)
+      at E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\resolving-call.js:155:78
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+  for call at
+      at ServiceClientImpl.makeUnaryRequest (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:161:32)
+      at ServiceClientImpl.<anonymous> (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\make-client.js:105:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore-api\build\src\v1\firestore_client.js:257:29
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\timeout.js:44:16
+      at repeat (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:121:25)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:163:13
+      at OngoingCallPromise.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\call.js:70:27)
+      at NormalApiCaller.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\normalApiCaller.js:34:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\createApiCall.js:170:37
+      at runNextTicks (node:internal/process/task_queues:65:5)
+  Caused by: Error
+      at _firestore._traceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:442:35)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30
+      at NoopContextManager.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\context\NoopContextManager.js:14:19)
+      at ContextAPI.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\api\context.js:51:46)
+      at NoopTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\NoopTracer.js:54:31)
+      at ProxyTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\ProxyTracer.js:27:24)
+      at EnabledTraceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:117:28)
+      at WriteBatch.commit (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:440:43)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\reference\document-reference.js:353:31
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30 {
+    code: 16,
+    details: 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.',
+    metadata: { internalRepr: Map(2) { 'www-authenticate' => [Array], 'x-debug-tracking-id' => [Array] }, options: {} },
+    note: 'Exception occurred in retry method that was not classified as transient'
+  }
+
+test at tests\phase-2d-3.firestore-emulator.test.cjs:193:1
+✖ FIR Master writer ignores caller aggregate status and protected provenance fields (79.0701ms)
+  Error: 16 UNAUTHENTICATED: Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+      at callErrorFromStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\call.js:32:19)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:193:76)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:367:141)
+      at Object.onReceiveStatus (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client-interceptors.js:327:181)
+      at E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\resolving-call.js:155:78
+      at process.processTicksAndRejections (node:internal/process/task_queues:85:11)
+  for call at
+      at ServiceClientImpl.makeUnaryRequest (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\client.js:161:32)
+      at ServiceClientImpl.<anonymous> (E:\Projects\Case Management Codex\functions\node_modules\@grpc\grpc-js\build\src\make-client.js:105:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore-api\build\src\v1\firestore_client.js:257:29
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\timeout.js:44:16
+      at repeat (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:121:25)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\retries.js:163:13
+      at OngoingCallPromise.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\call.js:70:27)
+      at NormalApiCaller.call (E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\normalCalls\normalApiCaller.js:34:19)
+      at E:\Projects\Case Management Codex\functions\node_modules\google-gax\build\src\createApiCall.js:170:37
+      at runNextTicks (node:internal/process/task_queues:65:5)
+  Caused by: Error
+      at _firestore._traceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:442:35)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30
+      at NoopContextManager.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\context\NoopContextManager.js:14:19)
+      at ContextAPI.with (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\api\context.js:51:46)
+      at NoopTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\NoopTracer.js:54:31)
+      at ProxyTracer.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@opentelemetry\api\build\src\trace\ProxyTracer.js:27:24)
+      at EnabledTraceUtil.startActiveSpan (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:117:28)
+      at WriteBatch.commit (E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\write-batch.js:440:43)
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\reference\document-reference.js:353:31
+      at E:\Projects\Case Management Codex\functions\node_modules\@google-cloud\firestore\build\src\telemetry\enabled-trace-util.js:125:30 {
+    code: 16,
+    details: 'Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.',
+    metadata: { internalRepr: Map(2) { 'www-authenticate' => [Array], 'x-debug-tracking-id' => [Array] }, options: {} },
+    note: 'Exception occurred in retry method that was not classified as transient'
+  }

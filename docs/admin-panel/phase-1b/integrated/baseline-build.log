@@ -1,0 +1,125 @@
+
+> case-management-codex@3.1.0 build
+> vite build
+
+vite v8.3.0 building client environment for production...
+transforming...
+✓ 119 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/pages/password-change.html                                  2.09 kB │ gzip:   0.76 kB
+dist/pages/password-setup.html                                   2.14 kB │ gzip:   0.79 kB
+dist/pages/login.html                                            2.96 kB │ gzip:   1.02 kB
+dist/pages/manage-io.html                                        3.13 kB │ gzip:   1.02 kB
+dist/pages/fir-index.html                                        5.63 kB │ gzip:   1.80 kB
+dist/pages/fir-register.html                                     5.64 kB │ gzip:   1.73 kB
+dist/pages/po-cases.html                                         5.94 kB │ gzip:   1.84 kB
+dist/pages/all-judges.html                                       6.05 kB │ gzip:   1.56 kB
+dist/index.html                                                  6.19 kB │ gzip:   1.98 kB
+dist/pages/ai-assistant-prototype.html                           6.42 kB │ gzip:   2.08 kB
+dist/pages/disposed-cases.html                                   7.28 kB │ gzip:   2.17 kB
+dist/pages/report.html                                           8.43 kB │ gzip:   1.85 kB
+dist/pages/fir-statusmap.html                                    8.60 kB │ gzip:   2.31 kB
+dist/pages/settings.html                                        11.85 kB │ gzip:   2.41 kB
+dist/pages/register-diary.html                                  11.88 kB │ gzip:   2.51 kB
+dist/pages/cases.html                                           12.55 kB │ gzip:   2.84 kB
+dist/pages/admin-panel.html                                     13.22 kB │ gzip:   2.72 kB
+dist/pages/dashboard.html                                       22.55 kB │ gzip:   5.01 kB
+dist/assets/background-light-tablet-landscape-BNqXQKKf.webp     29.98 kB
+dist/assets/background-light-laptop-BEyBdcpe.webp               30.67 kB
+dist/assets/background-light-tablet-portrait-CUE1MXFn.webp      31.70 kB
+dist/assets/background-tablet-landscape-C-02ynGI.webp           42.73 kB
+dist/assets/background-laptop-DSOsXNB_.webp                     43.65 kB
+dist/assets/background-tablet-portrait-B43y4ax8.webp            44.64 kB
+dist/assets/background-light-desktop-CqtHwML5.webp              49.86 kB
+dist/assets/background-light-mobile-BdWYjCrT.webp               52.44 kB
+dist/assets/background-desktop-BerMErbA.webp                    71.15 kB
+dist/assets/background-mobile-BnWIfmH1.webp                     71.41 kB
+dist/assets/background-light-4k-BKwWE8Hy.webp                  152.87 kB
+dist/assets/background-4k-C3N-w39v.webp                        201.69 kB
+dist/assets/casetrack-icon-light-C4PbjyHo.webp                 278.66 kB
+dist/assets/casetrack-icon-dark-C00rAKVj.webp                  312.77 kB
+dist/assets/dashboard-courthouse-lush-gardens-BRs-rErk.webp    321.61 kB
+dist/assets/casetrack-logo-light-CckAK4DM.webp                 487.04 kB
+dist/assets/casetrack-logo-dark-Bug-0Cev.webp                  564.31 kB
+dist/assets/NotoSansDevanagari-BjSVrBet.ttf                    641.94 kB
+dist/assets/profile-avatar-male-ReCJoqCk.png                 2,252.09 kB
+dist/assets/profile-avatar-female-CSk_RAbX.png               2,341.77 kB
+dist/assets/main-DWFwQxtn.css                                    1.09 kB │ gzip:   0.36 kB
+dist/assets/export-dialog-iMRw1UFC.css                           1.60 kB │ gzip:   0.59 kB
+dist/assets/report-BA9Uji30.css                                  2.39 kB │ gzip:   0.91 kB
+dist/assets/page-hero-standardization-DeG7jd55.css               3.36 kB │ gzip:   0.82 kB
+dist/assets/adminPanel-KfABJ6U2.css                              3.80 kB │ gzip:   1.08 kB
+dist/assets/login-DZlQbjDg.css                                   4.57 kB │ gzip:   1.49 kB
+dist/assets/dashboard-DXFKFaou.css                               5.20 kB │ gzip:   1.25 kB
+dist/assets/settings-DIt2Bs4F.css                                6.20 kB │ gzip:   1.69 kB
+dist/assets/landing-B3iFGYHX.css                                 6.36 kB │ gzip:   2.06 kB
+dist/assets/po-cases-mpsgAZwx.css                                9.49 kB │ gzip:   2.48 kB
+dist/assets/aiAssistantPrototype-C3TTA-sZ.css                    9.79 kB │ gzip:   2.88 kB
+dist/assets/firStatusMap-B9gVvJyc.css                           11.31 kB │ gzip:   2.72 kB
+dist/assets/firIndex-COYU88uR.css                               13.88 kB │ gzip:   3.31 kB
+dist/assets/disposedCases-sSkp_svG.css                          16.46 kB │ gzip:   3.94 kB
+dist/assets/cases-D2lW6gyZ.css                                  23.05 kB │ gzip:   4.99 kB
+dist/assets/registerDiary-u-wwReec.css                          26.37 kB │ gzip:   5.77 kB
+dist/assets/fir-register-CAapZwRh.css                           27.17 kB │ gzip:   5.61 kB
+dist/assets/add-case-WWT-aS-o.css                               40.75 kB │ gzip:   7.23 kB
+dist/assets/shared-layout-CJ9oBNyR.css                          92.52 kB │ gzip:  18.15 kB
+dist/assets/shared-DX01jVtN.css                                 94.90 kB │ gzip:  16.87 kB
+dist/assets/cases-X7gqJa2V.js                                    0.07 kB │ gzip:   0.08 kB
+dist/assets/firebase-config-iDqbAYGi.js                          0.07 kB │ gzip:   0.09 kB
+dist/assets/NotoSansDevanagari-DJf96VGX.js                       0.07 kB │ gzip:   0.09 kB
+dist/assets/firebase-functions-CRrb6gpU.js                       0.17 kB │ gzip:   0.15 kB
+dist/assets/pwa-CHVS3a13.js                                      0.25 kB │ gzip:   0.20 kB
+dist/assets/fir-status-presentation-DhQCGb-R.js                  0.62 kB │ gzip:   0.34 kB
+dist/assets/modulepreload-polyfill-P2Xu9kJm.js                   0.67 kB │ gzip:   0.38 kB
+dist/assets/owner-access-CGSJuxOH.js                             0.85 kB │ gzip:   0.50 kB
+dist/assets/rolldown-runtime-W7wSyTde.js                         0.97 kB │ gzip:   0.56 kB
+dist/assets/firebase-project-policy-iRLLQeIT.js                  1.00 kB │ gzip:   0.64 kB
+dist/assets/preload-helper-BMt4lE1w.js                           1.22 kB │ gzip:   0.69 kB
+dist/assets/passwordChange-EgyZ6K5E.js                           2.15 kB │ gzip:   1.05 kB
+dist/assets/passwordSetup-Cz4NkGfG.js                            2.21 kB │ gzip:   1.08 kB
+dist/assets/index.esm-CZ70HR5M.js                                2.75 kB │ gzip:   1.14 kB
+dist/assets/login-NIe87TLR.js                                    2.93 kB │ gzip:   1.28 kB
+dist/assets/poCases-2RmM3w8z.js                                  3.00 kB │ gzip:   1.35 kB
+dist/assets/manageIo-B_opJEh5.js                                 3.73 kB │ gzip:   1.67 kB
+dist/assets/report-C56hBAvi.js                                   5.77 kB │ gzip:   2.28 kB
+dist/assets/export-dialog-Cq8Blw-w.js                            5.93 kB │ gzip:   2.79 kB
+dist/assets/dashboard-kpi-model-C5mKNOKa.js                      6.32 kB │ gzip:   2.49 kB
+dist/assets/disposedCases-OOldE2BX.js                            6.67 kB │ gzip:   2.50 kB
+dist/assets/allJudges-D7u91j7z.js                                6.79 kB │ gzip:   2.30 kB
+dist/assets/settings-C2FsKqC-.js                                 7.24 kB │ gzip:   2.53 kB
+dist/assets/aiAssistantPrototype-DU3E_ido.js                     7.49 kB │ gzip:   2.69 kB
+dist/assets/firIndex-YAm-C_x4.js                                 8.24 kB │ gzip:   3.01 kB
+dist/assets/firStatusMap-CQWSeIok.js                            13.15 kB │ gzip:   4.63 kB
+dist/assets/firRegister-B-d_ZHW_.js                             15.90 kB │ gzip:   5.72 kB
+dist/assets/cases-ro8FM_kn.js                                   25.99 kB │ gzip:   8.17 kB
+dist/assets/adminPanel-2eKw0mT9.js                              26.34 kB │ gzip:   7.99 kB
+dist/assets/shared-utils-DlJ06nZ7.js                            26.45 kB │ gzip:   9.21 kB
+dist/assets/registerDiary-W80OxZd0.js                           33.08 kB │ gzip:   9.99 kB
+dist/assets/dashboard-DbQqQ13w.js                               40.92 kB │ gzip:  13.04 kB
+dist/assets/index.esm-DtBYFLXA.js                              153.77 kB │ gzip:  44.61 kB
+dist/assets/shared-layout-5o1Fqyos.js                          168.26 kB │ gzip:  41.32 kB
+dist/assets/firebase-config-DXXLQnlJ.js                        447.26 kB │ gzip: 131.41 kB
+dist/assets/pdfmake-Cytuxcdn.js                                771.18 kB │ gzip: 289.21 kB
+dist/assets/exceljs.min-oOmTiXfY.js                            929.56 kB │ gzip: 256.44 kB
+
+✓ built in 3.22s
+node.exe : [plugin builtin:vite-reporter] 
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([plugin builtin:vite-reporter] :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: 
+https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[33m[PLUGIN_TIMINGS] [0mPlugin hooks ran for 2.2s of this 3.2s build (69%).
+2 hooks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. 
+To find their cost, profile the build with `node --cpu-prof`:
+  - vite:build-html transform (18 calls)
+  - vite:css transform (24 calls)
+See https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.
+

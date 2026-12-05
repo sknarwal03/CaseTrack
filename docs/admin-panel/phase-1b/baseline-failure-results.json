@@ -1,0 +1,1053 @@
+{
+  "purpose": "Current-source baseline diagnostics, NOT hardened workflow acceptance",
+  "sourceSha256": {
+    "backend": "f0edceaa6e824d2e3c05ed92f3d2c34e2cdfa82fcf6a293bdaa449654c0f734c",
+    "frontendWithoutImports": "49208bad82b07164e8425c5323d9357ef66935b76d22f7b2f3cd9a7d4ea19621"
+  },
+  "credentialPolicy": "Synthetic credential exists only in VM memory and mocked approved response; no password bytes are persisted.",
+  "cases": [
+    {
+      "id": "PR-01",
+      "description": "Enabled account success",
+      "injectedFailure": {},
+      "expectedHardenedOutcome": "Complete once; audited and session-secure",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-02",
+      "description": "Previously disabled target",
+      "injectedFailure": {
+        "disabled": true
+      },
+      "expectedHardenedOutcome": "Reject without enabling or changing password",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": true,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-03",
+      "description": "Read fails before disable",
+      "injectedFailure": {
+        "beforeDisable": true
+      },
+      "expectedHardenedOutcome": "Fail without mutation",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-04",
+      "description": "Disable rejected before applying",
+      "injectedFailure": {
+        "disableFails": true
+      },
+      "expectedHardenedOutcome": "Fail without mutation; ambiguous disable handled separately",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-05",
+      "description": "Transaction fails after disable",
+      "injectedFailure": {
+        "transactionFails": true
+      },
+      "expectedHardenedOutcome": "Recover safely or record explicit unresolved state",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": true,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-06",
+      "description": "Password update rejected after disable",
+      "injectedFailure": {
+        "passwordFails": true
+      },
+      "expectedHardenedOutcome": "Distinguish known failure and recover or reconcile safely",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": true,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-07",
+      "description": "Password succeeds; final role read fails",
+      "injectedFailure": {
+        "afterPasswordRead": true
+      },
+      "expectedHardenedOutcome": "No credential replay/re-rotation; record post-password unresolved state",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-08",
+      "description": "State restoration fails",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED",
+      "technicalJustification": "No separate restoration/compensation operation exists; the combined password+enable call failure is covered by PR-06. Corrected recovery injection awaits an approved design.",
+      "initial": "Scenario cannot be instantiated in absent workflow",
+      "injectedFailure": "NOT EXECUTED",
+      "expectedHardenedOutcome": "Fail closed and retain operation/security fence for intervention",
+      "finalAuth": "NOT EXECUTED",
+      "finalFirestore": "NOT EXECUTED",
+      "auditHistory": "NOT EXECUTED",
+      "sessionSecurity": "NOT EXECUTED"
+    },
+    {
+      "id": "PR-09",
+      "description": "Audit-history write fails",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED",
+      "technicalJustification": "Current reset has no audit-history write to inject; corrected audit implementation requires approved schema.",
+      "initial": "Scenario cannot be instantiated in absent workflow",
+      "injectedFailure": "NOT EXECUTED",
+      "expectedHardenedOutcome": "Fail closed and retain operation/security fence for intervention",
+      "finalAuth": "NOT EXECUTED",
+      "finalFirestore": "NOT EXECUTED",
+      "auditHistory": "NOT EXECUTED",
+      "sessionSecurity": "NOT EXECUTED"
+    },
+    {
+      "id": "PR-10",
+      "description": "Session revocation fails",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED",
+      "technicalJustification": "No explicit revokeRefreshTokens call exists. Automatic Firebase effects are not proven by these mocks; proposed explicit step awaits owner approval.",
+      "initial": "Scenario cannot be instantiated in absent workflow",
+      "injectedFailure": "NOT EXECUTED",
+      "expectedHardenedOutcome": "Fail closed and retain operation/security fence for intervention",
+      "finalAuth": "NOT EXECUTED",
+      "finalFirestore": "NOT EXECUTED",
+      "auditHistory": "NOT EXECUTED",
+      "sessionSecurity": "NOT EXECUTED"
+    },
+    {
+      "id": "PR-11",
+      "description": "Timeout before password update",
+      "injectedFailure": {
+        "transactionFails": true
+      },
+      "expectedHardenedOutcome": "Preserve unknown step and expose recovery-required state",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": true,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-12",
+      "description": "Timeout after password update applies",
+      "injectedFailure": {
+        "passwordTimeout": true
+      },
+      "expectedHardenedOutcome": "Do not blindly retry a possibly applied password mutation",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-13",
+      "description": "Same reset request replayed",
+      "injectedFailure": {},
+      "expectedHardenedOutcome": "One password change for one operation ID",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 2
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password",
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-14",
+      "description": "Two concurrent resets",
+      "injectedFailure": {},
+      "expectedHardenedOutcome": "One target-level reservation; reject competing reset",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 2
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "auth-disabled",
+        "transaction-enter",
+        "transaction-enter",
+        "role-flag-committed",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-15",
+      "description": "Concurrent suspension",
+      "injectedFailure": {
+        "authOnlySuspension": true
+      },
+      "expectedHardenedOutcome": "Suspension must not be overwritten by reset",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "intentional-auth-suspension",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false,
+      "additionalRoleSuspensionProbe": {
+        "initial": {
+          "auth": {
+            "disabled": false,
+            "passwordChanges": 0
+          },
+          "role": {
+            "role": "operator",
+            "status": "active",
+            "policeStationId": "synthetic-station",
+            "mustChangePassword": false
+          }
+        },
+        "finalAuth": {
+          "disabled": true,
+          "passwordChanges": 1
+        },
+        "finalFirestore": {
+          "role": {
+            "role": "operator",
+            "status": "revoked",
+            "policeStationId": "synthetic-station",
+            "mustChangePassword": true,
+            "updatedAt": "synthetic-server-time"
+          },
+          "operation": "absent"
+        },
+        "auditHistory": "No reset audit write exists",
+        "sessionSecurity": {
+          "explicitRevocationCalls": 0,
+          "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+        },
+        "httpStatus": 409,
+        "credentialsReturned": false,
+        "events": [
+          "auth-disabled",
+          "transaction-enter",
+          "role-flag-committed",
+          "password-update-attempt",
+          "intentional-role-suspension",
+          "auth-enabled-with-password",
+          "auth-disabled"
+        ],
+        "credentialLeakDetected": false
+      }
+    },
+    {
+      "id": "PR-16",
+      "description": "Stale recovery operation",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED",
+      "technicalJustification": "No recovery operation, durable fence, or recovery endpoint exists.",
+      "initial": "Scenario cannot be instantiated in absent workflow",
+      "injectedFailure": "NOT EXECUTED",
+      "expectedHardenedOutcome": "Fail closed and retain operation/security fence for intervention",
+      "finalAuth": "NOT EXECUTED",
+      "finalFirestore": "NOT EXECUTED",
+      "auditHistory": "NOT EXECUTED",
+      "sessionSecurity": "NOT EXECUTED"
+    },
+    {
+      "id": "PR-17",
+      "description": "Interruption after disable",
+      "injectedFailure": {
+        "interrupted": true
+      },
+      "expectedHardenedOutcome": "Durable operation enables controlled reconciliation",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": true,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": null,
+      "credentialsReturned": false,
+      "events": [
+        "auth-disabled",
+        "transaction-enter"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-18",
+      "description": "Operator caller",
+      "injectedFailure": {
+        "callerRole": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "expectedHardenedOutcome": "Deny before mutation",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 403,
+      "credentialsReturned": false,
+      "events": [],
+      "credentialLeakDetected": false,
+      "additionalChecks": [
+        "Missing bearer token: 401, no mutation",
+        "Revoked ID token: 401, no mutation"
+      ]
+    },
+    {
+      "id": "PR-19",
+      "description": "Nonexistent target",
+      "injectedFailure": {
+        "missing": true
+      },
+      "expectedHardenedOutcome": "Controlled rejection without mutation",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 503,
+      "credentialsReturned": false,
+      "events": [],
+      "credentialLeakDetected": false,
+      "additionalChecks": [
+        "Invalid UID: 400, no mutation; missing Auth target currently returns generic 503"
+      ]
+    },
+    {
+      "id": "PR-20",
+      "description": "Admin target protected",
+      "injectedFailure": {
+        "role": {
+          "role": "admin"
+        }
+      },
+      "expectedHardenedOutcome": "Reject protected target without mutation",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "admin",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 0
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "admin",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 404,
+      "credentialsReturned": false,
+      "events": [],
+      "credentialLeakDetected": false,
+      "additionalChecks": [
+        "Revoked target rejected: 404; last-Admin target is excluded by Operator-only eligibility"
+      ]
+    },
+    {
+      "id": "PR-21",
+      "description": "Recovery operation fails",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED",
+      "technicalJustification": "No recovery operation exists; implementation and failure injection await schema/security approval.",
+      "initial": "Scenario cannot be instantiated in absent workflow",
+      "injectedFailure": "NOT EXECUTED",
+      "expectedHardenedOutcome": "Fail closed and retain operation/security fence for intervention",
+      "finalAuth": "NOT EXECUTED",
+      "finalFirestore": "NOT EXECUTED",
+      "auditHistory": "NOT EXECUTED",
+      "sessionSecurity": "NOT EXECUTED"
+    },
+    {
+      "id": "PR-22",
+      "description": "UI double-click on same button",
+      "initial": "Synthetic active Admin, enabled target",
+      "injectedFailure": "Rapid same-button duplicate call",
+      "expectedHardenedOutcome": "One target reset operation across buttons/refreshes",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED — owner approval required",
+      "actual": {
+        "fetchCount": 1,
+        "credentialDialogDisplays": 1,
+        "buttonDisabledAfter": false,
+        "authChangedBeforeResponse": false,
+        "secretPersistedByFixture": false
+      },
+      "finalAuth": "Not mutated; UI-only mock",
+      "finalFirestore": "Not mutated; UI-only mock",
+      "auditHistory": "Not exercised",
+      "sessionSecurity": "Synthetic UI session only"
+    },
+    {
+      "id": "PR-23",
+      "description": "UI delayed response after sign-out",
+      "initial": "Synthetic active Admin, enabled target",
+      "injectedFailure": "Sign-out before response resolves",
+      "expectedHardenedOutcome": "Ignore stale result; never display credentials in a changed session",
+      "baselineAssessment": "FAIL",
+      "correctedWorkflowVerification": "BLOCKED — owner approval required",
+      "actual": {
+        "fetchCount": 1,
+        "credentialDialogDisplays": 1,
+        "buttonDisabledAfter": false,
+        "authChangedBeforeResponse": true,
+        "secretPersistedByFixture": false
+      },
+      "finalAuth": "Not mutated; UI-only mock",
+      "finalFirestore": "Not mutated; UI-only mock",
+      "auditHistory": "Not exercised",
+      "sessionSecurity": "Synthetic UI session only"
+    },
+    {
+      "id": "PR-24",
+      "description": "Synthetic secret containment",
+      "injectedFailure": {},
+      "expectedHardenedOutcome": "No secret in Firestore, logs or diagnostics; response only through approved UI mechanism",
+      "baselineAssessment": "BLOCKED",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    },
+    {
+      "id": "PR-25",
+      "description": "Existing successful reset behavior",
+      "injectedFailure": {},
+      "expectedHardenedOutcome": "Enabled active Operator remains same role/station and must change password",
+      "baselineAssessment": "PASS",
+      "correctedWorkflowVerification": "BLOCKED — schema/security decisions require owner approval",
+      "initial": {
+        "auth": {
+          "disabled": false,
+          "passwordChanges": 0
+        },
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": false
+        }
+      },
+      "finalAuth": {
+        "disabled": false,
+        "passwordChanges": 1
+      },
+      "finalFirestore": {
+        "role": {
+          "role": "operator",
+          "status": "active",
+          "policeStationId": "synthetic-station",
+          "mustChangePassword": true,
+          "updatedAt": "synthetic-server-time"
+        },
+        "operation": "absent"
+      },
+      "auditHistory": "No reset audit write exists",
+      "sessionSecurity": {
+        "explicitRevocationCalls": 0,
+        "automaticFirebaseRevocation": "NOT MODELLED; real SDK/backend verification BLOCKED"
+      },
+      "httpStatus": 200,
+      "credentialsReturned": true,
+      "events": [
+        "auth-disabled",
+        "transaction-enter",
+        "role-flag-committed",
+        "password-update-attempt",
+        "auth-enabled-with-password"
+      ],
+      "credentialLeakDetected": false
+    }
+  ]
+}

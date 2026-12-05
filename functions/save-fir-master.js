@@ -71,7 +71,7 @@ function assertAuthorizedRole(roleSnapshot, stationSnapshot, identity, HttpsErro
         throw new HttpsError("permission-denied", "An active Admin or Operator role is required.");
     }
     const role = roleSnapshot.data();
-    if (role.status !== "active" || !["admin", "operator"].includes(role.role)) {
+    if (role.status !== "active" || role.mustChangePassword === true || !["admin", "operator"].includes(role.role)) {
         throw new HttpsError("permission-denied", "An active Admin or Operator role is required.");
     }
     if (role.role === "admin" && role.policeStationId != null) {

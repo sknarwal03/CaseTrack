@@ -8,6 +8,7 @@ const form = document.getElementById("policeStationForm");
 const nameInput = document.getElementById("policeStationName");
 const saveButton = document.getElementById("policeStationSave");
 const status = document.getElementById("policeStationStatus");
+const retryButton = document.getElementById("policeStationRetry");
 const tableBody = document.getElementById("policeStationTableBody");
 
 let activeUser = null;
@@ -68,12 +69,13 @@ async function stationRequest(user, generation, method, body) {
     return response;
 }
 
-async function loadStations() {
+async function loadStations(restoreFocus = false) {
     if (!activeUser || requestInProgress) return;
     const user = activeUser;
     const generation = sessionGeneration;
     requestInProgress = true;
     saveButton.disabled = true;
+    retryButton.disabled = true;
     setStatus("Loading police stations…");
     renderMessage("Loading police stations…");
 
@@ -92,11 +94,15 @@ async function loadStations() {
         }
         if (!isCurrentSession(user, generation)) return;
         renderStations(payload.stations);
+        const retryHadFocus = restoreFocus && (document.activeElement === retryButton || document.activeElement === document.body);
+        retryButton.hidden = true;
+        if (retryHadFocus) { status.tabIndex = -1; status.focus({ preventScroll: true }); }
         setStatus(`${payload.stations.length} police station${payload.stations.length === 1 ? "" : "s"}.`);
         return payload.stations.length;
     } catch (error) {
         if (!isCurrentSession(user, generation)) return;
         renderMessage("Police stations could not be loaded.");
+        retryButton.hidden = false;
         setStatus(error?.message === "admin-required"
             ? "An active admin account is required to manage police stations."
             : error?.message === "sign-in-required"
@@ -107,6 +113,7 @@ async function loadStations() {
         if (isCurrentSession(user, generation)) {
             requestInProgress = false;
             saveButton.disabled = false;
+            retryButton.disabled = false;
         }
     }
 }
@@ -119,6 +126,7 @@ form.addEventListener("submit", async event => {
     const generation = sessionGeneration;
     requestInProgress = true;
     saveButton.disabled = true;
+    retryButton.disabled = true;
     setStatus("Creating police station…");
 
     try {
@@ -130,6 +138,7 @@ form.addEventListener("submit", async event => {
         if (!response.ok) throw new Error("create-failed");
 
         const payload = await response.json();
+        if (!isCurrentSession(user, generation)) return;
         if (!payload?.station || typeof payload.station.id !== "string"
             || typeof payload.station.name !== "string") {
             throw new Error("invalid-response");
@@ -143,6 +152,8 @@ form.addEventListener("submit", async event => {
         const stationCount = await loadStations();
         if (stationCount !== null && isCurrentSession(user, generation)) {
             setStatus(`Created ${payload.station.name}. ${stationCount} police station${stationCount === 1 ? "" : "s"} available.`);
+        } else if (isCurrentSession(user, generation)) {
+            setStatus(`Created ${payload.station.name}, but the station list could not be refreshed. Check connectivity and reload the list.`);
         }
     } catch (error) {
         if (!isCurrentSession(user, generation)) return;
@@ -152,19 +163,26 @@ form.addEventListener("submit", async event => {
                 ? "An active admin account is required to manage police stations."
                 : error?.message === "sign-in-required"
                     ? "Sign in again to manage police stations."
-                    : "The police station could not be created. Retry the request.");
+                    : "Station creation could not be confirmed. Check the station list before retrying.");
     } finally {
         if (isCurrentSession(user, generation)) {
             requestInProgress = false;
             saveButton.disabled = false;
+            retryButton.disabled = false;
         }
     }
+});
+
+retryButton.addEventListener("click", () => {
+    if (activeUser && !requestInProgress) void loadStations(document.activeElement === retryButton);
 });
 
 onAuthStateChanged(auth, user => {
     sessionGeneration += 1;
     activeUser = user;
     requestInProgress = false;
+    retryButton.hidden = true;
+    retryButton.disabled = false;
     saveButton.disabled = !user;
     tableBody.replaceChildren();
 

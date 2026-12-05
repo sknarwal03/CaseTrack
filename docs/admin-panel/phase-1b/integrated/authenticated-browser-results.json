@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "environment": "actual Vite application pages/shared layout/JS + Firebase client Auth/Firestore emulators + exported HTTP handlers; no auth/fetch mocks",
+  "project": "demo-only",
+  "login": "real form sign-in",
+  "adminList": "PASS",
+  "productionResetGate": "503; no credential displayed",
+  "reloadPersistence": "PASS",
+  "settingsReauthenticationAndChange": "PASS",
+  "credentialCleanup": "PASS",
+  "screenshots": [
+    "authenticated-browser/admin-reset-disabled.png",
+    "authenticated-browser/settings-cleared.png"
+  ],
+  "limits": "Reset/reconciliation success paths remain disabled; real production/PWA worker/assistive technology not certified"
+}

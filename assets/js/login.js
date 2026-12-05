@@ -10,6 +10,9 @@ const loginForm = document.querySelector("#loginForm");
 const loginError = document.querySelector("#loginError");
 const passwordInput = document.querySelector("#password");
 const togglePassword = document.querySelector("#togglePassword");
+const emailInput = document.querySelector("#email");
+const submitBtn = document.querySelector(".login-btn");
+let loginInProgress = false;
 
 togglePassword?.addEventListener("click", () => {
     const showingPassword = passwordInput.type === "password";
@@ -30,6 +33,8 @@ if (redirectReason === "access-denied") {
 
 loginForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
+    if (loginInProgress) return;
+    loginInProgress = true;
     
     const email = document.querySelector("#email").value;
     const password = document.querySelector("#password").value;
@@ -74,6 +79,7 @@ loginForm?.addEventListener("submit", async (e) => {
             submitBtn.disabled = false;
             submitBtn.textContent = "Sign In";
         }
+        loginInProgress = false;
     } catch (error) {
         console.error("Login or role verification failed:", error?.code || "unknown");
         
@@ -99,10 +105,19 @@ loginForm?.addEventListener("submit", async (e) => {
             submitBtn.disabled = false;
             submitBtn.textContent = "Sign In";
         }
+        loginInProgress = false;
     }
 });
 
 forgotLink?.addEventListener("click", async event => {
     event.preventDefault();
-    loginError.textContent = "Contact an active Admin to reset your password.";
+    loginError.textContent = "Forgot your password? Password recovery is currently unavailable. Contact your office administrator for assistance.";
 });
+
+// Enable credential entry only after Firebase imports and the submit guard exist.
+if (loginForm && loginError && emailInput && passwordInput && submitBtn && auth) {
+    if (!["access-denied", "verification-failed", "password-changed"].includes(redirectReason)) loginError.textContent = "";
+    emailInput.disabled = false;
+    passwordInput.disabled = false;
+    submitBtn.disabled = false;
+}

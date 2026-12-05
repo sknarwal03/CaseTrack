@@ -1,0 +1,59 @@
+{
+  "environment": "actual service/store implementations with instrumented deterministic Firestore adapter",
+  "rootAuthorizationExcluded": true,
+  "transactionRetries": 0,
+  "successfulReset": {
+    "reads": 36,
+    "writes": 12,
+    "transactions": 8,
+    "retries": 0
+  },
+  "resetStatus": {
+    "reads": 3,
+    "writes": 0,
+    "transactions": 0,
+    "retries": 0
+  },
+  "initiallyDisabledReset": {
+    "reads": 2,
+    "writes": 0,
+    "transactions": 0,
+    "retries": 0
+  },
+  "settingsPasswordChange": {
+    "reads": 21,
+    "writes": 8,
+    "transactions": 5,
+    "retries": 0
+  },
+  "setupIssuance": {
+    "reads": 3,
+    "writes": 3,
+    "transactions": 1,
+    "retries": 0
+  },
+  "setupClaim": {
+    "reads": 4,
+    "writes": 4,
+    "transactions": 1,
+    "retries": 0
+  },
+  "setupCompletionMetadata": {
+    "reads": 16,
+    "writes": 7,
+    "transactions": 4,
+    "retries": 0
+  },
+  "reservedOnlyReconciliation": {
+    "reads": 7,
+    "writes": 4,
+    "transactions": 1,
+    "retries": 0
+  },
+  "authorityChange": {
+    "reads": 2,
+    "writes": 2,
+    "transactions": 1,
+    "retries": 0
+  }
+}

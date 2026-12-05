@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "environment": "actual Settings JS/markup; synthetic browser auth/fetch, not authenticated Firebase browser",
+  "checks": [
+    "reauthentication",
+    "force-refresh-token",
+    "12–128 HTML constraints",
+    "current-password-not-sent",
+    "no-store",
+    "matching-idempotency-header",
+    "duplicate-submission-blocked",
+    "input-cleanup",
+    "stale-auth-response-discarded"
+  ]
+}

@@ -60,15 +60,15 @@
                                 <h2 id="adminUsersTitle">Users</h2>
                             </div>
                         </div>
-                        <p>Role records only. Firebase Authentication profiles without a role are not listed.</p>
+                        <p>Role records only. Firebase Authentication profiles without a role are not listed. UID identifies the account when profile details are unavailable.</p>
                         <div class="po-table-wrap admin-users-table-wrap" tabindex="0" role="region" aria-label="Admin Users table; scroll horizontally to view all columns">
                             <table class="po-table admin-users-table" aria-describedby="adminUsersStatus">
                                 <thead>
                                     <tr>
-                                        <th scope="col">UID</th>
+                                        <th scope="col">User (UID)</th>
                                         <th scope="col">Role</th>
                                         <th scope="col">Status</th>
-                                        <th scope="col">Police Station ID</th>
+                                        <th scope="col">Police Station</th>
                                         <th scope="col">Actions</th>
                                     </tr>
                                 </thead>
@@ -76,6 +76,7 @@
                             </table>
                             <p class="admin-users-scroll-hint" aria-hidden="true">Scroll horizontally to view all columns</p>
                         </div>
+                        <p id="adminResetUnavailable">Password recovery is currently unavailable.</p>
                         <p id="adminUsersStatus" role="status" aria-live="polite"></p>
                         <div class="po-toolbar">
                             <button type="button" class="po-filter" id="adminUsersRetry" hidden>Retry</button>
@@ -96,6 +97,7 @@
                                 <label for="roleManagementReason">Reason (required)</label>
                                 <textarea id="roleManagementReason" name="reason" maxlength="500" required></textarea>
                                 <p id="roleManagementStatus" role="status" aria-live="polite"></p>
+                                <button type="button" class="po-filter" id="roleStationRetry" hidden>Retry loading stations</button>
                                 <div class="role-management-actions">
                                     <button type="button" class="po-filter" id="roleManagementCancel">Cancel</button>
                                     <button type="submit" class="po-filter" id="roleManagementSubmit">Apply change</button>
@@ -123,6 +125,7 @@
                             <button id="operatorCreate" class="po-filter" type="submit" disabled>Create Operator credentials</button>
                         </form>
                         <p id="operatorStatus" role="status" aria-live="polite"></p>
+                        <button type="button" class="po-filter" id="operatorStationRetry" hidden>Retry loading stations</button>
                         <button type="button" class="po-filter" id="operatorResetRequest" hidden>
                             Start a new request after reviewing the prior conflict
                         </button>
@@ -145,6 +148,7 @@
                             </div>
                         </form>
                         <p id="policeStationStatus" role="status" aria-live="polite"></p>
+                        <button type="button" class="po-filter" id="policeStationRetry" hidden>Retry loading stations</button>
                         <div class="station-master-table-wrap">
                             <table class="station-master-table">
                                 <thead>
